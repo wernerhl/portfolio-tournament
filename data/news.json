@@ -1,7 +1,7 @@
 {
  "cadence": "intraday",
- "as_of": "2026-11-30",
- "fetched_at": "2026-11-30T23:27:03-05:00",
+ "as_of": "2026-12-01",
+ "fetched_at": "2026-12-02T07:16:03-05:00",
  "window_hours": 24,
  "stored_days": 7,
  "rule": "primary sources first: Tier 1 = the issuer's own release (Fed, BEA, BLS, Census, DOL, SEC EDGAR filings, company investor relations); Tier 2 = secondary headline feeds, labeled; bodies never stored; summaries system-written",
@@ -61,37 +61,599 @@
   "fed_speeches": "ok n=1 (parsed 15)",
   "bea": "ok n=2 (parsed 50)",
   "bea_release_day": "skipped: primary feed ok",
-  "bls_release_day": "ok n=0 (constructed 0)",
+  "bls_release_day": "ok n=1 (constructed 1)",
   "census": "ok n=2 (parsed 18)",
-  "dol": "ok n=1 (parsed 10)",
-  "edgar": "ok n=50 (parsed 43 names)",
+  "dol": "ok n=0 (parsed 10)",
+  "edgar": "ok n=32 (parsed 43 names)",
   "ir_avgo": "failed: HTTPError: HTTP Error 403: Forbidden",
-  "ir_nvda": "ok n=2 (parsed 20)",
-  "ir_gev": "ok n=0 (parsed 20)",
+  "ir_nvda": "ok n=8 (parsed 20)",
+  "ir_gev": "ok n=1 (parsed 20)",
   "ir_goog": "skipped: no feed found (checked 2026-09-30)",
   "ir_bmnr": "skipped: no feed found (checked 2026-09-30)",
   "ir_mu": "skipped: blocked: 403 to automated clients (checked 2026-09-30)",
   "ir_anet": "skipped: blocked: 403 to automated clients (checked 2026-09-30)",
   "yahoo_headlines:GEV": "ok n=5 (parsed 10)",
-  "yahoo_headlines:NVDA": "ok n=6 (parsed 10)",
-  "yahoo_headlines:AVGO": "ok n=6 (parsed 10)",
+  "yahoo_headlines:NVDA": "ok n=8 (parsed 10)",
+  "yahoo_headlines:AVGO": "ok n=7 (parsed 10)",
   "yahoo_headlines:GOOG": "ok n=3 (parsed 10)",
-  "yahoo_headlines:BMNR": "ok n=3 (parsed 10)"
+  "yahoo_headlines:BMNR": "ok n=2 (parsed 10)"
  },
  "excluded": {
   "vocabulary_rule": 0,
-  "directive_rule": 1,
+  "directive_rule": 0,
   "irrelevant": 30,
-  "out_of_window": 29393,
+  "out_of_window": 29401,
   "unparseable": 0
  },
  "counts": {
-  "items": 130,
-  "tier1": 60,
+  "items": 119,
+  "tier1": 49,
   "tier2": 70,
-  "last24h": 33
+  "last24h": 28
  },
  "items": [
+  {
+   "id": "016fc03789cf76c4747c7a713bf572c512533783",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Dow Jones Futures Rise, Techs Fall As Lawmakers Rip Nvidia CEO Jensen Huang; Warren Buffett Dies At 96",
+   "source": "Investor's Business Daily",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-nvidia-bloom-energy-lead-ai-rebound-okta/?src=A00220&yptr=yahoo",
+   "timestamp": "2026-12-02T07:09:14-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Investor's Business Daily · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "0600b76b88bbd2dfa27b73fc8b929e7726efa086",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Nvidia shares fall premarket as lawmakers accuse Huang of \"willful blindness\"",
+   "source": "Investing.com",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-shares-fall-premarket-lawmakers-120122048.html",
+   "timestamp": "2026-12-02T07:01:22-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Investing.com · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "b9f72d46d1291024e1b83cd282fdf48a36ff118c",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Nvidia, Alphabet, Oracle, and Meta Platforms Are Rattling Wall Street With This $20 Billion Warning",
+   "source": "Motley Fool",
+   "source_id": "yahoo_headlines:GOOG",
+   "url": "https://www.fool.com/investing/2026/12/02/nvidia-alphabet-oracle-and-meta-platforms-rattle-wall-street-with-20-billion-warning/",
+   "timestamp": "2026-12-02T05:26:02-05:00",
+   "tickers": [
+    "GOOG",
+    "META",
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Motley Fool · about GOOG, META, NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "1b88dac20bb71fe2135f866ec188055f477073a1",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Cathie Wood, George Soros and Another Famous Investor Own Broadcom. Here’s Who Bought and Sold Recently",
+   "source": "TIKR",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://www.tikr.com/blog/cathie-wood-george-soros-and-another-famous-investor-own-broadcom-heres-who-bought-and-sold-recently?ref=yahoofinance&tlnk=yf-261202-c8j4f976",
+   "timestamp": "2026-12-02T04:45:35-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · TIKR · about AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "9ba87345b723f6f81b52344700ce8565e913754a",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Broadcom Stock Just Fell 4 Months in a Row for Only the 4th Time Since 2009. History Says What Came Next.",
+   "source": "Motley Fool",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://www.fool.com/investing/2026/12/02/broadcom-stock-just-fell-4-months-in-a-row-for-only-the-4th-time-since-2009-history-says-what-came-next/",
+   "timestamp": "2026-12-02T04:43:01-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Motley Fool · about AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "3b0184faffa35e70e4927eb33b427bc4a46eea71",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Cathie Wood Just Bought $8 Million of Alphabet",
+   "source": "TIKR",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://www.tikr.com/blog/cathie-wood-just-bought-8-million-of-alphabet?ref=yahoofinance&tlnk=yf-261202-g2c3phf3",
+   "timestamp": "2026-12-02T04:16:22-05:00",
+   "tickers": [
+    "GOOG"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · TIKR · about GOOG",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "f844e9b072110bb7bdb351489277fec99fe46bc5",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "GE Vernova’s $9 Billion Grid Deal Could Close in 2027. Its Delivery Schedule Matters Now",
+   "source": "Insider Monkey",
+   "source_id": "yahoo_headlines:GEV",
+   "url": "https://finance.yahoo.com/energy/articles/ge-vernova-9-billion-grid-002720381.html",
+   "timestamp": "2026-12-01T19:27:20-05:00",
+   "tickers": [
+    "GEV"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Insider Monkey · about GEV",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "52241376692b5c1f8ce16e47b57489c7ffa1f104",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by SCHWAB CHARLES CORP",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/316709/000187997426000020/xslF345X06/wk-form4_1796170876.xml",
+   "timestamp": "2026-12-01T19:21:19-05:00",
+   "tickers": [
+    "SCHW"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-01 · FORM 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "5965ba78c1514459a8b89274b7c574382e132120",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Broadcom Sees $21.7 Billion in Quarterly AI Chip Sales. What About Margins?",
+   "source": "Insider Monkey",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-sees-21-7-billion-001721827.html",
+   "timestamp": "2026-12-01T19:17:21-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Insider Monkey · about AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "7cadcf71ea18cc1276e3d11478dcd1a996868a85",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Morgan Stanley’s Mike Wilson: “The Next Leg of the Bull Market Is Beginning.” Broadcom, Not Nvidia, Leads It",
+   "source": "TIKR",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://www.tikr.com/blog/morgan-stanleys-mike-wilson-the-next-leg-of-the-bull-market-is-beginning-broadcom-not-nvidia-leads-it?ref=yahoofinance&tlnk=yf-261201-32358888",
+   "timestamp": "2026-12-01T18:45:46-05:00",
+   "tickers": [
+    "AVGO",
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · TIKR · about AVGO, NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "5f5ed1dba83e1396bb7b00799db705688e2f2c13",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Nvidia wants to shake up its board. Replacing Jensen Huang's inner circle won't be easy.",
+   "source": "Yahoo Finance",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/markets/article/nvidia-wants-to-shake-up-its-board-replacing-jensen-huangs-inner-circle-wont-be-easy-230000375.html",
+   "timestamp": "2026-12-01T18:00:00-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "8d613db352aba138f8f5bf6769a2249256d8f311",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Nvidia is playing nice with Washington: Microsoft shows the risk",
+   "source": "Yahoo Finance Video",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/video/nvidia-is-playing-nice-with-washington-microsoft-shows-the-risk-222250211.html",
+   "timestamp": "2026-12-01T17:22:50-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "0ee40c40f26093cebc84d322236a10ebd61488b0",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Nvidia can't have it both ways: Fmr. Trump official weighs in on Jensen Huang hearing",
+   "source": "Yahoo Finance Video",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/video/nvidia-cant-have-it-both-ways-fmr-trump-official-weighs-in-on-jensen-huang-hearing-220826795.html",
+   "timestamp": "2026-12-01T17:08:26-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "413e859014494bd3a53063d66b085435d1d4ef99",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by ADOBE INC.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000158480526000003/xslF345X06/wk-form4_1796162824.xml",
+   "timestamp": "2026-12-01T17:07:07-05:00",
+   "tickers": [
+    "ADBE"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-01 · FORM 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "32b7275ac27e2a80e018372047c68d73120b9236",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "8-K/A filed by ADOBE INC.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000175/adbe-20260902.htm",
+   "timestamp": "2026-12-01T17:03:25-05:00",
+   "tickers": [
+    "ADBE"
+   ],
+   "topics": [],
+   "summary": "EDGAR 8-K/A · filed 2026-12-01 · 8-K/A",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "e754517ca0007ef43fd5fa821dce27527a5c1ada",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by BITMINE IMMERSION TECHNOLOGIES, INC.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226054862/xslF345X06/ownership.xml",
+   "timestamp": "2026-12-01T17:00:00-05:00",
+   "tickers": [
+    "BMNR"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-01 · 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "c8a9a091823b249d3ede6f8119f7ffaa79bc39ee",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "10-Q filed by NetApp, Inc.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/1002047/000119312526483827/ntap-20261030.htm",
+   "timestamp": "2026-12-01T16:48:27-05:00",
+   "tickers": [
+    "NTAP"
+   ],
+   "topics": [],
+   "summary": "EDGAR 10-Q · filed 2026-12-01 · 10-Q",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "d4dfd2dcd86b3c0d0df47e0de967de216eb7677e",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Is Jensen Huang Nvidia's biggest risk?",
+   "source": "Yahoo Finance Video",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/video/is-jensen-huang-nvidias-biggest-risk-214435983.html",
+   "timestamp": "2026-12-01T16:44:35-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "b4e02a9ce5c7f951606cd9064d8dcc4e8a289443",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Nvidia plays nice: A closer look at the Cerebras deal, Jensen Huang, & more",
+   "source": "Yahoo Finance Video",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/video/nvidia-plays-nice-a-closer-look-at-the-cerebras-deal-jensen-huang--more-213346108.html",
+   "timestamp": "2026-12-01T16:33:46-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "d722fac7b7261688099f9f7118fe57508a4e5a30",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "BTM power sector outlook: GE Vernova, Vertiv, Williams and Liberty Energy compared",
+   "source": "Investing.com",
+   "source_id": "yahoo_headlines:GEV",
+   "url": "https://finance.yahoo.com/energy/articles/btm-power-sector-outlook-ge-212007581.html",
+   "timestamp": "2026-12-01T16:20:07-05:00",
+   "tickers": [
+    "GEV"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Investing.com · about GEV",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "ed71235a9a9f393fa75c0735d9a33737f0ab2029",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by Fortinet, Inc.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/1262039/000182100826000009/xslF345X06/form4-12012026_041204.xml",
+   "timestamp": "2026-12-01T16:15:11-05:00",
+   "tickers": [
+    "FTNT"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-01 · 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "355051f38691293ccc41ce60d603c6c82e10d4d5",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "8-K filed by NetApp, Inc.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/1002047/000119312526483686/ntap-20261201.htm",
+   "timestamp": "2026-12-01T16:05:15-05:00",
+   "tickers": [
+    "NTAP"
+   ],
+   "topics": [],
+   "summary": "EDGAR 8-K · filed 2026-12-01 · 8-K",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "cbcaa1ffd1177ac5fd929fee6d21190de706cc33",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments…",
+   "source": "Federal Reserve Board press release",
+   "source_id": "fed_press",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm",
+   "timestamp": "2026-12-01T16:00:00-05:00",
+   "tickers": [],
+   "topics": [],
+   "summary": "Tier 1 · Federal Reserve Board press release · Other Announcements · topics: none",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "ef91440656957b302ffe04e6a582976a6a60a0f5",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Nvidia, Broadcom lead $500B rally as chips get their best start to December in nearly 30 years",
+   "source": "Yahoo Finance",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/markets/article/nvidia-broadcom-lead-500b-rally-as-chips-get-their-best-start-to-december-in-nearly-30-years-211320709.html",
+   "timestamp": "2026-12-01T15:23:46-05:00",
+   "tickers": [
+    "NVDA",
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance · about NVDA, AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "19c36d1c2bc3d9c6297aef4520382f6c2fcb76cd",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "What Just Happened To GE Vernova Stock?",
+   "source": "Trefis",
+   "source_id": "yahoo_headlines:GEV",
+   "url": "https://www.trefis.com/stock/gev/articles/630121/what-just-happened-to-ge-vernova-stock/2026-12-01",
+   "timestamp": "2026-12-01T14:21:39-05:00",
+   "tickers": [
+    "GEV"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Trefis · about GEV",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "271a35358482ef19d3adc7ce3409632c195a3f04",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "GE Vernova to Host Innovators Play Land at Boston’s Museum of Science on December 8",
+   "source": "GE Vernova investor relations",
+   "source_id": "ir_gev",
+   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-host-innovators-play-land-bostons-museum-science-december-8",
+   "timestamp": "2026-12-01T12:30:00-05:00",
+   "tickers": [
+    "GEV"
+   ],
+   "topics": [],
+   "summary": "Tier 1 · issuer press release · GEV · GE Vernova investor relations",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "8bc2790266b533dcb36016b124537d6483104e8c",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Steve Eisman Tells Bernie Sanders a Data Center Halt Means a “Recession Immediately.” Nvidia Has the Most at Stake",
+   "source": "TIKR",
+   "source_id": "yahoo_headlines:GEV",
+   "url": "https://www.tikr.com/blog/steve-eisman-tells-bernie-sanders-a-data-center-halt-means-a-recession-immediately-nvidia-has-the-most-at-stake?ref=yahoofinance&tlnk=yf-261201-j2v65pmx",
+   "timestamp": "2026-12-01T10:03:45-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · TIKR · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "0e428c846d61b8c6e4bf216806459c0aea617dc4",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "BLS release: Job Openings and Labor Turnover (October 2026)",
+   "source": "BLS (release page)",
+   "source_id": "bls_release_day",
+   "url": "https://www.bls.gov/news.release/jolts.nr0.htm#2026-12-01",
+   "timestamp": "2026-12-01T10:00:00-05:00",
+   "tickers": [],
+   "topics": [
+    "JOLTS"
+   ],
+   "summary": "scheduled release at 10:00 ET; print not fetched",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "fed0290858eb7b992ec8d23db3eda12c71a9a37d",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "NVIDIA and US Technology Leaders Make Agents Faster and Safer",
+   "source": "NVIDIA investor relations",
+   "source_id": "ir_nvda",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer",
+   "timestamp": "2026-12-01T05:00:00-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 1 · issuer press release · NVDA · NVIDIA investor relations",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "f0ae51f431b78b21731608c5ab47c9391f5a3e5b",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX",
+   "source": "NVIDIA investor relations",
+   "source_id": "ir_nvda",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex",
+   "timestamp": "2026-12-01T05:00:00-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 1 · issuer press release · NVDA · NVIDIA investor relations",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "ce6342e306103c0050331e18f21db9013e9078d1",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "NVIDIA Open Models Advance Frontier for Enterprises and Industries",
+   "source": "NVIDIA investor relations",
+   "source_id": "ir_nvda",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
+   "timestamp": "2026-12-01T05:00:00-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 1 · issuer press release · NVDA · NVIDIA investor relations",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "ae13d18283f0fea25e59cc3b343ceae57a024ad4",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers",
+   "source": "NVIDIA investor relations",
+   "source_id": "ir_nvda",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers",
+   "timestamp": "2026-12-01T05:00:00-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 1 · issuer press release · NVDA · NVIDIA investor relations",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "ad238333505b64a0d37589a7a21b099d1754456c",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "NVIDIA Accelerates US Leadership With Infrastructure Across Energy, Robotics, Healthcare and Quantum Research",
+   "source": "NVIDIA investor relations",
+   "source_id": "ir_nvda",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-accelerates-us-leadership-with-infrastructure-across-energy-robotics-healthcare-and-quantum-research",
+   "timestamp": "2026-12-01T05:00:00-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 1 · issuer press release · NVDA · NVIDIA investor relations",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "9cefd5adce93bd71efa753f02c456785119b771c",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference",
+   "source": "NVIDIA investor relations",
+   "source_id": "ir_nvda",
+   "url": "https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference",
+   "timestamp": "2026-12-01T05:00:00-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 1 · issuer press release · NVDA · NVIDIA investor relations",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "dc713aae1c0d83492e7bd13abaef68450b8ed660",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "The Zacks Analyst Blog Highlights Tesla, GE Vernova, Vertex and United Bancorp",
+   "source": "Zacks",
+   "source_id": "yahoo_headlines:GEV",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-tesla-082500960.html",
+   "timestamp": "2026-12-01T03:25:00-05:00",
+   "tickers": [
+    "GEV"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Zacks · about GEV",
+   "disclosure_lag_label": null
+  },
   {
    "id": "d3a65c0e679397b466586461f18fad585ca9ee8e",
    "tier": 2,
@@ -1433,813 +1995,73 @@
    "topics": [],
    "summary": "Tier 1 · Federal Reserve speech · Speech · topics: none",
    "disclosure_lag_label": null
-  },
-  {
-   "id": "679a154e9cfaa74e97d81bcf36790c3289a7df08",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Unemployment Insurance Weekly Claims Report",
-   "source": "Department of Labor release",
-   "source_id": "dol",
-   "url": "http://www.dol.gov/newsroom/releases/eta/eta20261125",
-   "timestamp": "2026-11-25T07:00:00-05:00",
-   "tickers": [],
-   "topics": [
-    "CLAIMS"
-   ],
-   "summary": "Tier 1 · Department of Labor release · topics: CLAIMS",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "c4072ac218efdda00b874fa6e2f5663058847bf9",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Can GE Vernova's Trench Deal Accelerate Its Electrification Growth?",
-   "source": "Zacks",
-   "source_id": "yahoo_headlines:GEV",
-   "url": "https://finance.yahoo.com/energy/articles/ge-vernovas-trench-deal-accelerate-105400869.html",
-   "timestamp": "2026-11-25T05:54:00-05:00",
-   "tickers": [
-    "GEV"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Zacks · about GEV",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "8f5345bc2f918ae13f6b6f860e50a45a44068835",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by Palantir Technologies Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1321655/000121106026000012/xslF345X06/form4-11252026_011156.xml",
-   "timestamp": "2026-11-24T20:43:01-05:00",
-   "tickers": [
-    "PLTR"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-11-24 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "7c534bf0aed2eab6a3e9a6d063b2d64738b5c85c",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by Palantir Technologies Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1321655/000182392326000017/xslF345X06/wk-form4_1795568813.xml",
-   "timestamp": "2026-11-24T20:06:56-05:00",
-   "tickers": [
-    "PLTR"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-11-24 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "7a894e6aa819595c29628b24c61a39eb11bf7617",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by Palantir Technologies Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1321655/000182415926000021/xslF345X06/wk-form4_1795568778.xml",
-   "timestamp": "2026-11-24T20:06:21-05:00",
-   "tickers": [
-    "PLTR"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-11-24 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "aa24946226801792aad1461cf5d8fa3c45a46870",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by Palantir Technologies Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1321655/000182395126000013/xslF345X06/wk-form4_1795568742.xml",
-   "timestamp": "2026-11-24T20:05:45-05:00",
-   "tickers": [
-    "PLTR"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-11-24 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "b7e35c40be08a69ae11e418aec8e810b1ca41320",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by Palantir Technologies Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1321655/000182395126000011/xslF345X06/wk-form4_1795568677.xml",
-   "timestamp": "2026-11-24T20:04:41-05:00",
-   "tickers": [
-    "PLTR"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-11-24 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "facfd5d94bc813679619d5de40a0cbfe3ffa9513",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by Palantir Technologies Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1321655/000182394026000014/xslF345X06/wk-form4_1795568616.xml",
-   "timestamp": "2026-11-24T20:03:39-05:00",
-   "tickers": [
-    "PLTR"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-11-24 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "8f76c94ac7763a76332adf381396ffc54a046e02",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by Palantir Technologies Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1321655/000170518926000019/xslF345X06/wk-form4_1795568535.xml",
-   "timestamp": "2026-11-24T20:02:19-05:00",
-   "tickers": [
-    "PLTR"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-11-24 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "dcd4436e9d84110051a2ca5ab25f9c7f6cf46017",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by INTUIT INC.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/896878/000162828026075841/xslF345X06/wk-form4_1795566954.xml",
-   "timestamp": "2026-11-24T19:35:56-05:00",
-   "tickers": [
-    "INTU"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-11-24 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "c565ca129b1561618288cec68c9de13ba4c80b67",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "A scandal like the one haunting Nvidia just reached AMD, its biggest rival",
-   "source": "TheStreet",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://www.thestreet.com/investing/stocks/scandal-like-one-haunting-nvidia-just-reached-amd-its-biggest-rival",
-   "timestamp": "2026-11-24T18:17:00-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · TheStreet · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "4accafe52dbe6fa646858c02424b5fa13d9dd6e2",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "California AG Sees 'Bright Red Flags' Regarding Nvidia",
-   "source": "Bloomberg",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://finance.yahoo.com/video/california-ag-sees-bright-red-230340002.html",
-   "timestamp": "2026-11-24T18:03:40-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Bloomberg · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "68f25263ee26084823be1af56935b7ecb0f4bc97",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Dow Jones Futures: Nvidia, Anthropic Lead AI Retreat But Many Sectors Strong; Fed Inflation Data Due",
-   "source": "Investor's Business Daily",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-nvidia-anthropic-ai-retreat-fed-inflation-data/?src=A00220&yptr=yahoo",
-   "timestamp": "2026-11-24T18:02:58-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Investor's Business Daily · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "22a773a6d66d757724ea23247e1753213315a17f",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "In Response to the Turmoil at Nvidia, Bitcoin Drops Below $70,000. Is This a Buy-the-Dip Opportunity?",
-   "source": "Motley Fool",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://www.fool.com/investing/2026/11/24/in-response-to-the-turmoil-at-nvidia-bitcoin-drops-below-usd70-000-is-this-a-buy-the-dip-opportunity/",
-   "timestamp": "2026-11-24T18:01:02-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Motley Fool · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "070e754fa0e0919d431d824318e806e7a683c69b",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Stock Market Today, Nov. 24: Bitmine Shares Sink 8.6% as Confidence Wanes",
-   "source": "Motley Fool",
-   "source_id": "yahoo_headlines:BMNR",
-   "url": "https://www.fool.com/coverage/stock-market-today/2026/11/24/stock-market-today-nov-24-bitmine-shares-sink-8-6-as-confidence-wanes/",
-   "timestamp": "2026-11-24T17:56:12-05:00",
-   "tickers": [
-    "BMNR"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Motley Fool · about BMNR",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "02baa5284cc712ce4a7fd645ca680b1ef4a343f3",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Why Trump wanted Jensen Huang back at the helm of Nvidia",
-   "source": "Yahoo Finance",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://finance.yahoo.com/markets/article/why-trump-wanted-jensen-huang-back-at-the-helm-of-nvidia-224325153.html",
-   "timestamp": "2026-11-24T17:43:25-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Yahoo Finance · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "7c0c2a59decfdda68f6c6ecd4fdc83e5552fc16b",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Billionaire Charlie Munger’s Protege Li Lu: Himalaya Capital Has 45% of Its $3.78 Billion Portfolio in Alphabet",
-   "source": "24/7 Wall St.",
-   "source_id": "yahoo_headlines:GOOG",
-   "url": "https://247wallst.com/investing/2026/11/24/billionaire-charlie-mungers-protege-li-lu-himalaya-capital-has-45-of-its-3-78-billion-portfolio-in-alphabet/",
-   "timestamp": "2026-11-24T16:58:58-05:00",
-   "tickers": [
-    "GOOG"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · 24/7 Wall St. · about GOOG",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "34f136483daf85daeab4f2a31d7124a1adb0135f",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Stock Market Today, Nov. 24: Nvidia Gives Back $240 Billion in Market Value Despite Wall Street Upgrade Signaling 29% Upside",
-   "source": "Motley Fool",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://www.fool.com/coverage/stock-market-today/2026/11/24/stock-market-today-nov-24-nvidia-gives-back-usd240-billion-in-market-value-despite-wall-street-upgrade-signaling-29-upside/",
-   "timestamp": "2026-11-24T16:49:49-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Motley Fool · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "5d37ec03cefd3bdf171a427717247179c8596673",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "8-K filed by Alphabet Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/d91615d8k.htm",
-   "timestamp": "2026-11-24T16:49:44-05:00",
-   "tickers": [
-    "GOOG"
-   ],
-   "topics": [],
-   "summary": "EDGAR 8-K · filed 2026-11-24 · 8-K",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "9f601098a802de11933f5eac951dedebe9f595ba",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Anthropic falls below IPO price as Nvidia gives back gains",
-   "source": "Yahoo Finance Video",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://finance.yahoo.com/video/anthropic-falls-below-ipo-price-as-nvidia-gives-back-gains-214558309.html",
-   "timestamp": "2026-11-24T16:45:58-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "26e6fd525d3d353fca417cdf6eb2cd08fc3bf3d1",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by RAYMOND JAMES FINANCIAL INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/720005/000122520826009158/xslF345X06/doc4.xml",
-   "timestamp": "2026-11-24T16:43:46-05:00",
-   "tickers": [
-    "RJF"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-11-24 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "1fabfa91c609360a40ff725c6efdfcdec0e9d2b8",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Why Nvidia is 'bar none' the 'cheapest growth stock in the market'",
-   "source": "Yahoo Finance Video",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://finance.yahoo.com/video/why-nvidia-is-bar-none-the-cheapest-growth-stock-in-the-market-213425021.html",
-   "timestamp": "2026-11-24T16:34:25-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "6b1a6414d8e2f7d0d81f410831b4df589ff75798",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by Fortinet, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1262039/000147558726000017/xslF345X06/form4-11242026_041101.xml",
-   "timestamp": "2026-11-24T16:30:08-05:00",
-   "tickers": [
-    "FTNT"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-11-24 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "d01c60fd552ab0b0bfe4cee9bbdf4af1fe1db750",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "10-Q filed by WILLIAMS SONOMA INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/719955/000071995526000248/wsm-20261101.htm",
-   "timestamp": "2026-11-24T16:28:06-05:00",
-   "tickers": [
-    "WSM"
-   ],
-   "topics": [],
-   "summary": "EDGAR 10-Q · filed 2026-11-24 · 10-Q",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "3bbedfe6b5406e3cabc87cdadb7812917be03278",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by DoorDash, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1792789/000183355226000020/xslF345X06/form4-11242026_091125.xml",
-   "timestamp": "2026-11-24T16:24:29-05:00",
-   "tickers": [
-    "DASH"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-11-24 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "65b99a51a5ecc74227ff51e52a5e4bc8f0e60a9f",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by DoorDash, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1792789/000183261426000042/xslF345X06/form4-11242026_091152.xml",
-   "timestamp": "2026-11-24T16:23:57-05:00",
-   "tickers": [
-    "DASH"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-11-24 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "12fa6f1e658a178055bf4809393df1d4713cd0c2",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by DoorDash, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1792789/000189968826000018/xslF345X06/form4-11242026_091104.xml",
-   "timestamp": "2026-11-24T16:23:09-05:00",
-   "tickers": [
-    "DASH"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-11-24 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "c5996cfb317479c6af57d5867ebcc2d32df9a5f3",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by DoorDash, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1792789/000163564826000018/xslF345X06/form4-11242026_091111.xml",
-   "timestamp": "2026-11-24T16:22:15-05:00",
-   "tickers": [
-    "DASH"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-11-24 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "95d96065236d92a3cf3868c41ad0713f0d98587b",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by DoorDash, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1792789/000184970926000024/xslF345X06/form4-11242026_091112.xml",
-   "timestamp": "2026-11-24T16:21:16-05:00",
-   "tickers": [
-    "DASH"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-11-24 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "7d560d356bec2bbce61d603c224e1f65e95b09f7",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by DoorDash, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1792789/000183261226000022/xslF345X06/form4-11242026_091125.xml",
-   "timestamp": "2026-11-24T16:20:30-05:00",
-   "tickers": [
-    "DASH"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-11-24 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "eca26806c91ec1065f1efd6ff0181653e9db6838",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by DoorDash, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1792789/000183239026000031/xslF345X06/form4-11242026_091111.xml",
-   "timestamp": "2026-11-24T16:19:16-05:00",
-   "tickers": [
-    "DASH"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-11-24 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "a7a1cec35c4974fef31990a1de8bebe79527d9a0",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "10-K filed by RAYMOND JAMES FINANCIAL INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/720005/000072000526000086/rjf-20260930.htm",
-   "timestamp": "2026-11-24T16:08:15-05:00",
-   "tickers": [
-    "RJF"
-   ],
-   "topics": [],
-   "summary": "EDGAR 10-K · filed 2026-11-24 · 10-K",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "6c9028e9ab7c46e06dbcd4fb0fe1009a58f00e1e",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "8-K filed by Autodesk, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939726000069/adsk-20261124.htm",
-   "timestamp": "2026-11-24T16:05:29-05:00",
-   "tickers": [
-    "ADSK"
-   ],
-   "topics": [],
-   "summary": "EDGAR 8-K · filed 2026-11-24 · 8-K",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "2f096f3f23fa1c03c18302e8df871e4eb4b44ec3",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "10-Q filed by Workday, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000058/wday-20261031.htm",
-   "timestamp": "2026-11-24T16:03:21-05:00",
-   "tickers": [
-    "WDAY"
-   ],
-   "topics": [],
-   "summary": "EDGAR 10-Q · filed 2026-11-24 · 10-Q",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "69b6ead73130c0e9bf57e3e136919e3348882b1b",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "8-K filed by Workday, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000057/wday-20261124.htm",
-   "timestamp": "2026-11-24T16:01:55-05:00",
-   "tickers": [
-    "WDAY"
-   ],
-   "topics": [],
-   "summary": "EDGAR 8-K · filed 2026-11-24 · 8-K",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "c6f1919bd172169fcf7afa3aa491281b1ede5383",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "8-K filed by CF Industries Holdings, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1324404/000110465926131497/tm2630563d1_8k.htm",
-   "timestamp": "2026-11-24T14:49:53-05:00",
-   "tickers": [
-    "CF"
-   ],
-   "topics": [],
-   "summary": "EDGAR 8-K · filed 2026-11-24 · FORM 8-K",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "010d614c214e3e9be5bd8c3d501ae489df93cd16",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "$10,000 in GE Vernova on Its First Day of Trading Is Worth How Much Today?",
-   "source": "Motley Fool",
-   "source_id": "yahoo_headlines:GEV",
-   "url": "https://www.fool.com/investing/2026/11/24/10000-in-ge-vernova-on-its-first-day-of-trading-is-worth-how-much-today/",
-   "timestamp": "2026-11-24T14:35:02-05:00",
-   "tickers": [
-    "GEV"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Motley Fool · about GEV",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "082ccadafa703e7b05e0ed930779f80277bf0b4e",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Intuit vs. Palo Alto Networks: Which Technology Stock Is a Better Buy for 2027?",
-   "source": "Motley Fool",
-   "source_id": "yahoo_headlines:GOOG",
-   "url": "https://www.fool.com/coverage/better-buy/2026/11/24/intuit-vs-palo-alto-networks-which-technology-stock-is-a-better-buy-for-2027/",
-   "timestamp": "2026-11-24T14:20:02-05:00",
-   "tickers": [
-    "INTU"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Motley Fool · about INTU",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "04af64fc022b290249ba99aa4f25f9181f4f1d0d",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
-   "source": "Federal Reserve Board press release",
-   "source_id": "fed_press",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
-   "timestamp": "2026-11-24T14:00:00-05:00",
-   "tickers": [],
-   "topics": [],
-   "summary": "Tier 1 · Federal Reserve Board press release · Monetary Policy · topics: none",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "474099860cfea3dc585ceee03294c1addcbc3f3b",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by MCCORMICK & CO INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/63754/000006375426000347/xslF345X06/form4.xml",
-   "timestamp": "2026-11-24T11:01:12-05:00",
-   "tickers": [
-    "MKC"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-11-24 · STATEMENT OF CHANGES IN BENEFICIAL OWNERSHIP OF SECURITIES",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "324d80225544b5b99cc952ef3a3d687917071194",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Nvidia, AMD, Broadcom lead chip stocks lower as AI trade comes under pressure",
-   "source": "Yahoo Finance",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://finance.yahoo.com/markets/article/nvidia-amd-broadcom-lead-chip-stocks-lower-as-ai-trade-comes-under-pressure-141635463.html",
-   "timestamp": "2026-11-24T09:16:35-05:00",
-   "tickers": [
-    "AVGO",
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Yahoo Finance · about AVGO, NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "b9e3e7d84551e2543b04317bcf1cd1f77e2f7131",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "What Bitmine’s Ethereum Buying Cap Could Mean For BMNR Stock",
-   "source": "Simply Wall St.",
-   "source_id": "yahoo_headlines:BMNR",
-   "url": "https://finance.yahoo.com/markets/crypto/articles/bitmine-ethereum-buying-cap-could-121616580.html",
-   "timestamp": "2026-11-24T07:16:16-05:00",
-   "tickers": [
-    "BMNR"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Simply Wall St. · about BMNR",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "ba5823d01cc157b5bf2182f50d28004c2743d06d",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Nvidia Slides Premarket: Here Are the Other Stocks Getting Hit",
-   "source": "The Wall Street Journal",
-   "source_id": "yahoo_headlines:GEV",
-   "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-11-24-2026/card/nvidia-slides-premarket-here-are-the-other-stocks-getting-hit-2R0qWbxfvCRdzfMv9ASw?siteid=yhoof2&yptr=yahoo",
-   "timestamp": "2026-11-24T06:46:56-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · The Wall Street Journal · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "4bc08d51870b351b7304cb0178ce1cad8bf28bb9",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Bitmine Stock: Tom Lee Calls ETH ‘Hard Money’ – But BMNR Share Count Jumps 164%",
-   "source": "Coinspeaker",
-   "source_id": "yahoo_headlines:BMNR",
-   "url": "https://www.coinspeaker.com/bitmine-stock-tom-lee-hard-money-shares/",
-   "timestamp": "2026-11-24T04:44:52-05:00",
-   "tickers": [
-    "BMNR"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Coinspeaker · about BMNR",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "b1a9c44dd08bc56b4078fe3d5dd98a4b29724d0f",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Stock market today: Dow rises, S&P 500 and Nasdaq decline as chip sector tumbles, Nvidia stock falls 6%",
-   "source": "Yahoo Finance",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-november-24-dow-sp-500-nasdaq-chip-stocks-nvidia-140629923.html",
-   "timestamp": "2026-11-24T04:06:14-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Yahoo Finance · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "01b402a7e440f716f729ebe408ef39cc6a051b73",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Bitmine's Ethereum Purchases Slip Into The Red Again, But Retail Traders Are Questioning ‘Transparency’ On Capital Allocation",
-   "source": "Stocktwits",
-   "source_id": "yahoo_headlines:BMNR",
-   "url": "https://stocktwits.com/news-articles/markets/equity/bitmine-ethereum-holdings-losses-capital-allocation/cNbrUJiR9kR",
-   "timestamp": "2026-11-24T00:49:37-05:00",
-   "tickers": [
-    "BMNR"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Stocktwits · about BMNR",
-   "disclosure_lag_label": null
   }
  ],
  "per_name": {
   "GEV": [
-   "35a4d33cd0d10660321a15f208c20c171b7a58c9",
-   "92fea29eeb0fcc983227da40bea2fa2b7a5f453e",
-   "30bc4258fa04f6ec5f322ae8840743aa62e2a8c0",
-   "e0d82fcb403164b2af9570c85c19e7a60c583fd3",
-   "bdf71c2cf28ab3116ae625b713a567a68b8bcfd3"
+   "f844e9b072110bb7bdb351489277fec99fe46bc5",
+   "d722fac7b7261688099f9f7118fe57508a4e5a30",
+   "19c36d1c2bc3d9c6297aef4520382f6c2fcb76cd",
+   "271a35358482ef19d3adc7ce3409632c195a3f04",
+   "dc713aae1c0d83492e7bd13abaef68450b8ed660"
   ],
   "NVDA": [
-   "d3a65c0e679397b466586461f18fad585ca9ee8e",
-   "418fef5f71c0e5162b6fb08561faba79685d9e6f",
-   "82c0b34772344319984eaf943d1479e7ca1a725d",
-   "64c33cea254479b936d767472b8de74b260aba36",
-   "c0be6de0f773baf0123ab4bd95c4072554800617"
+   "016fc03789cf76c4747c7a713bf572c512533783",
+   "0600b76b88bbd2dfa27b73fc8b929e7726efa086",
+   "b9f72d46d1291024e1b83cd282fdf48a36ff118c",
+   "7cadcf71ea18cc1276e3d11478dcd1a996868a85",
+   "5f5ed1dba83e1396bb7b00799db705688e2f2c13"
   ],
   "AVGO": [
-   "b4fc7decc26622e7d4e45c072faf4b12119fd3c9",
-   "0d4576ba8554f21349a5ec1267bacf1f9bc9afe0",
-   "82c0b34772344319984eaf943d1479e7ca1a725d",
-   "fba59ceb57ade92b8ceac8c59a655a74d2209861",
-   "d799ea4baec33f0276132b3a2b6da14371284144"
+   "1b88dac20bb71fe2135f866ec188055f477073a1",
+   "9ba87345b723f6f81b52344700ce8565e913754a",
+   "5965ba78c1514459a8b89274b7c574382e132120",
+   "7cadcf71ea18cc1276e3d11478dcd1a996868a85",
+   "ef91440656957b302ffe04e6a582976a6a60a0f5"
   ],
   "GOOG": [
+   "b9f72d46d1291024e1b83cd282fdf48a36ff118c",
+   "3b0184faffa35e70e4927eb33b427bc4a46eea71",
    "418fef5f71c0e5162b6fb08561faba79685d9e6f",
    "2f121bf8ad5cbfa0b7123f01d1c3fa0fe3f5bf31",
-   "db71613a743df01a74a2ea2b9a206de454ad4516",
-   "0924eab4480e72aff1855541736ad472ef9df654",
-   "397f5336998d03c21d880386d858c414942313fa"
+   "db71613a743df01a74a2ea2b9a206de454ad4516"
   ],
   "BMNR": [
+   "e754517ca0007ef43fd5fa821dce27527a5c1ada",
    "178495dad8c8c2895827a10c4da602a845f7d306",
    "c0a33407f811a7f1cb1e9beb471891c97971109e",
    "e0db41465b54cf718b197b768a4e6ffcb736913f",
-   "92436a7a37840a323efcfce1d3d55ed73883a01b",
-   "070e754fa0e0919d431d824318e806e7a683c69b"
+   "92436a7a37840a323efcfce1d3d55ed73883a01b"
   ]
  },
  "last24h": [
-  "2f121bf8ad5cbfa0b7123f01d1c3fa0fe3f5bf31",
-  "db71613a743df01a74a2ea2b9a206de454ad4516",
-  "0924eab4480e72aff1855541736ad472ef9df654",
-  "397f5336998d03c21d880386d858c414942313fa",
-  "410357a1526872d7b9773838b35b08a8b85cb7ee",
-  "4c05446a9c0ffa97f14f78625da74f75bf1ef945",
-  "8c87c060bfc3ea0080ab752108a62de8b2a19212",
-  "86e355bdd352d71af81f2e0dc95f80c5b3f54863",
-  "3e1c1aa9827c90f0261ba60ad0cf361495b680d3",
-  "4a6bce6adaf622a8c5991b9dd4bd307eb3a62400",
-  "cd3cd744e8f7e318349ee64ff787a0aa0607ed72",
-  "39a86e72edfc88d024a3dd7488fd46d9e6ea2ec0",
-  "5f048030b85f35627a74f03952b1cc921a4b9911",
-  "e0db41465b54cf718b197b768a4e6ffcb736913f",
-  "fb920ed85bdcd08eb01f82ba572e0f28573e7a63",
-  "d3a65c0e679397b466586461f18fad585ca9ee8e",
-  "b4fc7decc26622e7d4e45c072faf4b12119fd3c9",
-  "418fef5f71c0e5162b6fb08561faba79685d9e6f",
-  "35a4d33cd0d10660321a15f208c20c171b7a58c9",
-  "178495dad8c8c2895827a10c4da602a845f7d306",
-  "0d4576ba8554f21349a5ec1267bacf1f9bc9afe0",
-  "0a4086b585798d77c35a469252abde92b3730ef4",
-  "82c0b34772344319984eaf943d1479e7ca1a725d",
-  "fba59ceb57ade92b8ceac8c59a655a74d2209861",
-  "92fea29eeb0fcc983227da40bea2fa2b7a5f453e",
-  "64c33cea254479b936d767472b8de74b260aba36",
-  "c0be6de0f773baf0123ab4bd95c4072554800617",
-  "fc2c3437cb126d9ae438d92bd06310fc587c3fbe",
-  "93cacd05d91e938896d36328cdb7e4aa1a372e7e",
-  "e9ce29c672b74a9bcfb32646e393a33b9d48a082",
-  "bfd995ff6f60920cfbae80a95142660f9de06cb3",
-  "c0a33407f811a7f1cb1e9beb471891c97971109e",
-  "382392e0da290f40e3f50430c740a5620f1677e4"
+  "52241376692b5c1f8ce16e47b57489c7ffa1f104",
+  "413e859014494bd3a53063d66b085435d1d4ef99",
+  "32b7275ac27e2a80e018372047c68d73120b9236",
+  "e754517ca0007ef43fd5fa821dce27527a5c1ada",
+  "c8a9a091823b249d3ede6f8119f7ffaa79bc39ee",
+  "ed71235a9a9f393fa75c0735d9a33737f0ab2029",
+  "355051f38691293ccc41ce60d603c6c82e10d4d5",
+  "cbcaa1ffd1177ac5fd929fee6d21190de706cc33",
+  "271a35358482ef19d3adc7ce3409632c195a3f04",
+  "0e428c846d61b8c6e4bf216806459c0aea617dc4",
+  "016fc03789cf76c4747c7a713bf572c512533783",
+  "0600b76b88bbd2dfa27b73fc8b929e7726efa086",
+  "b9f72d46d1291024e1b83cd282fdf48a36ff118c",
+  "1b88dac20bb71fe2135f866ec188055f477073a1",
+  "9ba87345b723f6f81b52344700ce8565e913754a",
+  "3b0184faffa35e70e4927eb33b427bc4a46eea71",
+  "f844e9b072110bb7bdb351489277fec99fe46bc5",
+  "5965ba78c1514459a8b89274b7c574382e132120",
+  "7cadcf71ea18cc1276e3d11478dcd1a996868a85",
+  "5f5ed1dba83e1396bb7b00799db705688e2f2c13",
+  "8d613db352aba138f8f5bf6769a2249256d8f311",
+  "0ee40c40f26093cebc84d322236a10ebd61488b0",
+  "d4dfd2dcd86b3c0d0df47e0de967de216eb7677e",
+  "b4e02a9ce5c7f951606cd9064d8dcc4e8a289443",
+  "d722fac7b7261688099f9f7118fe57508a4e5a30",
+  "ef91440656957b302ffe04e6a582976a6a60a0f5",
+  "19c36d1c2bc3d9c6297aef4520382f6c2fcb76cd",
+  "8bc2790266b533dcb36016b124537d6483104e8c"
  ]
 }
