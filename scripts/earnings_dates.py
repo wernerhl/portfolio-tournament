@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -134,7 +135,13 @@ def main() -> int:
             names[tk] = {**resolve(tk, prov + [dict(s) for s in srcs], today), "retrieved_at": names[tk].get("retrieved_at")}
     keep = {tk: v for tk, v in names.items() if tk in set(allt)}
     conflicts = {tk: v["conflict_text"] for tk, v in keep.items() if v.get("conflict")}
-    payload = {"cadence": "daily", "as_of": today.isoformat(), "computed_at": now,
+    # 6-Dec-2026: as_of is the session the nightly publishes, never the wall-clock day. The served-file stamp turns
+    # as_of into session_date, and on the first weekend publish (Sunday 6 December) the file declared 2026-12-06, a
+    # non-trading day: CRITICAL tournament:calendar (phantom session) blocked the publish. `today` still bounds the
+    # window of upcoming dates above.
+    from trading_calendar import last_completed_session
+    session = os.environ.get("PUBLISH_SESSION") or last_completed_session()
+    payload = {"cadence": "daily", "as_of": session, "computed_at": now,
                "order": "Execution Order: Revision of the Entry-State Indicator (6 October 2026), section 5",
                "rule": "the company's investor-relations announcement decides once published; otherwise the provider's dated stamp; a disagreement among sources is flagged and every source shown",
                "refreshed_this_run": len(todo), "conflicts": conflicts, "names": keep}
