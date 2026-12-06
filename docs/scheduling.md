@@ -18,6 +18,8 @@ The primary trigger is a **Cloudflare Worker** (`scheduler/worker/`). Its cron t
 | 10:10, 12:10, 14:10, 16:10 | `intraday_analytics.yml` | the book and bond panels recomputed on the live tape |
 | 09:50, then every 30 min at :20 and :50 until 15:50 | `intraday.yml` | the intraday refresh (shock watch) |
 
+**The crypto monitor (6 December 2026).** GitHub delivered 1 to 5 of `crypto-monitor`'s 24 hourly runs a day from 6 November to 6 December, so its hourly tables were 5 to 20 hours old. The Worker's second cron trigger (`7,25,40 * * * *`, UTC) dispatches `hourly.yml` at minute 7 of every hour, `daily.yml` at 01:25 UTC and `weekly.yml` at 02:40 UTC on Sundays, every day of the week (`UTC_ROUTES` in `src/index.js`). Each trigger dispatches only its own table. The crypto workflows keep their GitHub crons as a backup; a duplicate run waits in their `data-write` queue and repeats the same job.
+
 The last three deploy GitHub Pages through one shared concurrency group. That group keeps a single pending deploy and cancels the rest, so the routes are staggered: no two deploying dispatches fall within 10 minutes of each other. A test enforces it.
 
 The routes live in `scheduler/worker/src/index.js` (`ROUTES`) and are written in Eastern time. The Worker converts its scheduled UTC time to America/New_York, so nothing changes at the daylight-saving switches. Its single cron trigger (`wrangler.toml`) is `0,5,10,20,40,46,50,52 13-21 * * mon-fri` UTC. That wakes it on every minute a route can fall on. A new route must use one of those minutes, and a test in `scheduler/worker/test/` fails if it does not. Market holidays are not in the Worker: the workflows exit on a closed market.
@@ -32,7 +34,7 @@ The agent wrote the Worker and these instructions. The operator creates the toke
 
 1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token.
 2. Name: `portfolio-tournament-scheduler`. Expiration: 90 days (put the expiry date in the calendar; see Rotation).
-3. Resource owner: `wernerhl`. Repository access: **Only select repositories** → `portfolio-tournament`.
+3. Resource owner: `wernerhl`. Repository access: **Only select repositories** → `portfolio-tournament` and `crypto-monitor` (6 Dec 2026: the Worker also dispatches the crypto monitor's jobs).
 4. Repository permissions: **Actions → Read and write**. Leave everything else at No access; Metadata (read-only) is added automatically and is required.
 5. Generate, and copy the token straight into step 2.4 below. Do not save it in a file, a note or this repository.
 
@@ -42,7 +44,7 @@ The agent wrote the Worker and these instructions. The operator creates the toke
 2. On the Mac: `npm install -g wrangler`, then `wrangler login` (opens the browser).
 3. `cd scheduler/worker && wrangler deploy`. Wrangler prints the Worker name and the cron trigger.
 4. `wrangler secret put GH_TOKEN` and paste the token at the prompt. The secret is stored encrypted in Cloudflare; it is not in `wrangler.toml` and not in git.
-5. In the Cloudflare dashboard → Workers → `portfolio-tournament-scheduler` → Settings → Triggers, check that the cron reads `0,5,10,20,40,46,50,52 13-21 * * mon-fri`.
+5. In the Cloudflare dashboard → Workers → `portfolio-tournament-scheduler` → Settings → Triggers, check that there are two crons: `0,5,10,20,40,46,50,52 13-21 * * mon-fri` and `7,25,40 * * * *`.
 
 ### 3. Check that it works
 
