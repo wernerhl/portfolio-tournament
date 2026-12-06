@@ -5,6 +5,7 @@ Runs after score_universe.py.
 """
 from __future__ import annotations
 import json
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -66,9 +67,30 @@ def select_for_tier(scored: pd.DataFrame, spec: dict) -> list[str]:
     return picks
 
 
+def stale_inputs(max_lag: int = 1) -> str | None:
+    """6-Dec-2026: the reconstitution refuses scores built on a stale price store. On 2 December the monthly run
+    selected the December tiers from the 19 November store (the nightly could not publish from 20 November to
+    4 December) and nothing said so. Returns the reason, or None when the store is current."""
+    from trading_calendar import last_completed_session, prev_trading_day
+    try:
+        store = str(pd.Timestamp(pd.read_parquet(DATA / "source" / "prices_daily.parquet").index.max()).date())
+    except Exception as e:  # noqa: BLE001
+        return f"price store unreadable ({type(e).__name__})"
+    last = last_completed_session()
+    lag, d = 0, last
+    while d > store and lag <= 60:
+        d = prev_trading_day(d); lag += 1
+    return None if lag <= max_lag else f"price store ends {store}, {lag} sessions behind the last completed session {last}"
+
+
 def main():
     from trading_calendar import require_trading_day  # SEPT AUDIT [2.4]
     require_trading_day("select_tiers")
+    why = stale_inputs()
+    if why and "--allow-stale" not in sys.argv:
+        print(f"::error::select_tiers refuses to reconstitute: {why}. Nothing written; the workflow retries on the "
+              f"following days (monthly_rebalance.yml), or dispatch it once the nightly has published.", flush=True)
+        sys.exit(3)
     with open(REPO / "config.json") as f:
         cfg = json.load(f)
     tier_specs = cfg["tier_specs"]

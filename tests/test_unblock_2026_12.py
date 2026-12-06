@@ -14,6 +14,7 @@ nothing is fetched and nothing under data/ is written.
       removes other new files
   P1  referee: post-publish state files (alert_state.json) trail the publish and are HIGH at most
   M1  rates: the served-file stamp in series_meta.json no longer crashes the fetch's summary or the panel build
+  S1  select_tiers: the reconstitution refuses a price store more than one session behind (exit 3, nothing written)
 
     python tests/test_unblock_2026_12.py
 """
@@ -209,20 +210,39 @@ def r1_restore_keeps_new_snapshot():
 
 # ── P1 ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 def p1_post_publish_files_never_block():
-    out = referee_output()
-    rows = [l for l in out.splitlines() if "alert_state.json" in l and ":freshness" in l]
-    assert rows and all(l.startswith("[HIGH") for l in rows), rows                # 10 sessions behind: HIGH, not CRITICAL
-    assert not any(l.startswith("[CRITICAL") and "audit_findings_state.json" in l for l in out.splitlines())
+    with tempfile.TemporaryDirectory() as t:
+        data = Path(t) / "data"
+        shutil.copytree(REPO / "data", data, ignore=shutil.ignore_patterns("*.parquet", "vintages", "snapshots"))
+        for sub in ("source", "options/vintages", "analyst/snapshots"):                 # read-only: link the big trees
+            (data / sub).parent.mkdir(parents=True, exist_ok=True)
+            if (data / sub).exists():
+                shutil.rmtree(data / sub)
+            os.symlink(REPO / "data" / sub, data / sub)
+        for f in ("alert_state.json", "audit_findings_state.json"):
+            p = data / f
+            if p.exists():
+                d = json.loads(p.read_text())
+                for k in ("session_date", "session"):
+                    if k in d:
+                        d[k] = "2026-11-05"
+                p.write_text(json.dumps(d))
+        buf = io.StringIO()
+        argv = sys.argv; sys.argv = ["audit_nightly.py", str(data), str(data / "screen")]
+        try:
+            with contextlib.redirect_stdout(buf):
+                try:
+                    runpy.run_path(str(REPO / "scripts" / "audit_nightly.py"), run_name="__main__")
+                except SystemExit:
+                    pass
+        finally:
+            sys.argv = argv
+        out = buf.getvalue()
+    rows = [l for l in out.splitlines() if ("alert_state.json" in l or "audit_findings_state.json" in l) and ":freshness" in l]
+    assert rows and all(l.startswith("[HIGH") for l in rows), rows                     # many sessions behind: HIGH, not CRITICAL
 
 
 # ── M1 ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 def m1_stamp_in_series_meta():
-    meta = json.loads((REPO / "data" / "rates" / "series_meta.json").read_text())
-    assert any(not isinstance(v, dict) for v in meta.values()), "the committed file carries the served-file stamp"
-    # the expressions of fetch_global_rates.main() and build_global_rates.main(), on the committed file
-    fails = [k for k, v in meta.items() if isinstance(v, dict) and v.get("error")]
-    as_of = max(((v.get("as_of") or "") for v in meta.values() if isinstance(v, dict)), default="")
-    assert as_of >= "2026-11-19" and "us10" in fails
     for f in ("fetch_global_rates.py", "build_global_rates.py"):
         src = (REPO / "scripts" / "rates" / f).read_text()
         assert "isinstance(v, dict)" in src, f
@@ -230,18 +250,52 @@ def m1_stamp_in_series_meta():
         import build_global_rates as b
         b = importlib.reload(b)
         rates = Path(t) / "rates"; shutil.copytree(REPO / "data" / "rates", rates)
+        meta = json.loads((rates / "series_meta.json").read_text())
+        meta["cadence"] = "daily"; meta["session_date"] = "2026-10-06"         # the served-file stamp that crashed both scripts
+        (rates / "series_meta.json").write_text(json.dumps(meta))
+        newest = max((v.get("as_of") or "") for v in meta.values() if isinstance(v, dict))
         b.RATES = rates; b.CONFIG = rates / "global_rates_config.json"; b.META = rates / "series_meta.json"
         b.AUCTIONS = rates / "auctions.json"; b.OUT = rates / "global_rates.json"
         for name in dir(b):                                                    # any other path constant under data/rates
             v = getattr(b, name)
             if isinstance(v, Path) and str(v).startswith(str(REPO / "data" / "rates")):
                 setattr(b, name, rates / Path(v).relative_to(REPO / "data" / "rates"))
+        served = (REPO / "data" / "rates" / "global_rates.json").read_bytes()
         with contextlib.redirect_stdout(io.StringIO()):
             rc = b.main()
         assert rc in (0, None), rc
         g = json.loads((rates / "global_rates.json").read_text())
-        assert g["as_of"] >= "2026-11-19", g["as_of"]
-        assert json.loads((REPO / "data" / "rates" / "global_rates.json").read_text())["as_of"] == "2026-10-06"   # untouched
+        assert g["as_of"] == newest[:10], (g["as_of"], newest)
+        assert (REPO / "data" / "rates" / "global_rates.json").read_bytes() == served               # the repository untouched
+
+
+# ── S1 ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+def s1_select_tiers_refuses_stale_store():
+    import pandas as pd
+    import select_tiers as st
+    st = importlib.reload(st)
+    store_end = str(pd.read_parquet(REPO / "data" / "source" / "prices_daily.parquet").index.max().date())
+    if store_end != "2026-11-19":                                       # later publishes moved the store: use a fake one
+        st.pd = pd
+        real = pd.read_parquet
+        st.pd = type("P", (), {"read_parquet": staticmethod(lambda *a, **k: real(*a, **k).loc[:"2026-11-19"]),
+                               "Timestamp": pd.Timestamp})()
+    env = dict(os.environ)
+    try:
+        os.environ["NOW_ET_OVERRIDE"] = "2026-11-20T17:00"            # store ends 19 Nov: one session behind, allowed
+        assert st.stale_inputs() is None
+        os.environ["NOW_ET_OVERRIDE"] = "2026-12-02T10:00"            # the 2-December run: 7 sessions behind (26 Nov closed)
+        why = st.stale_inputs()
+        assert why and "2026-11-19" in why and "7 sessions" in why, why
+        if store_end != "2026-11-19":
+            return
+        before = (REPO / "data" / "tier_holdings.json").read_bytes()
+        r = subprocess.run([sys.executable, str(REPO / "scripts" / "select_tiers.py")], cwd=REPO, capture_output=True, text=True,
+                           env={**os.environ, "NOW_ET_OVERRIDE": "2026-12-02T10:00"})
+        assert r.returncode == 3 and "refuses to reconstitute" in r.stdout, (r.returncode, r.stdout[-400:], r.stderr[-400:])
+        assert (REPO / "data" / "tier_holdings.json").read_bytes() == before
+    finally:
+        os.environ.clear(); os.environ.update(env)
 
 
 if __name__ == "__main__":
@@ -251,7 +305,8 @@ if __name__ == "__main__":
                   ("G1 closed day: run for PUBLISH_SESSION; exit without it; intraday exits", g1_publish_session_on_a_closed_day),
                   ("R1 the restore keeps a new analyst snapshot and restores the rest", r1_restore_keeps_new_snapshot),
                   ("P1 post-publish state files are HIGH at most", p1_post_publish_files_never_block),
-                  ("M1 the served-file stamp in series_meta.json is skipped", m1_stamp_in_series_meta)):
+                  ("M1 the served-file stamp in series_meta.json is skipped", m1_stamp_in_series_meta),
+                  ("S1 select_tiers refuses a stale price store", s1_select_tiers_refuses_stale_store)):
         check(n, fn)
     n_fail = sum(1 for _, ok in RESULTS if not ok)
     print(f"\n{len(RESULTS) - n_fail} passed, {n_fail} failed")
