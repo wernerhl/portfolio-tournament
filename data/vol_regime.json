@@ -1,9 +1,9 @@
 {
-  "updated": "2026-11-20T12:14:45.400985",
-  "as_of": "2026-11-19",
-  "session_date": "2026-11-19",
+  "updated": "2026-12-06T11:49:09.322495",
+  "as_of": "2026-12-04",
+  "session_date": "2026-12-04",
   "cadence": "daily",
-  "tradable_at": "2026-11-20",
+  "tradable_at": "2026-12-07",
   "history_backfill": [
     {
       "d": "2026-07-20",
@@ -532,6 +532,66 @@
       "state": "backwardation",
       "spread": 1.41,
       "source": "cboe"
+    },
+    {
+      "d": "2026-11-20",
+      "state": "backwardation",
+      "spread": 4.95,
+      "source": "cboe"
+    },
+    {
+      "d": "2026-11-23",
+      "state": "backwardation",
+      "spread": 1.12,
+      "source": "cboe"
+    },
+    {
+      "d": "2026-11-24",
+      "state": "backwardation",
+      "spread": 0.89,
+      "source": "cboe"
+    },
+    {
+      "d": "2026-11-25",
+      "state": "backwardation",
+      "spread": 2.0,
+      "source": "cboe"
+    },
+    {
+      "d": "2026-11-27",
+      "state": "flattening",
+      "spread": -0.01,
+      "source": "cboe"
+    },
+    {
+      "d": "2026-11-30",
+      "state": "flattening",
+      "spread": -0.67,
+      "source": "cboe"
+    },
+    {
+      "d": "2026-12-01",
+      "state": "contango",
+      "spread": -1.52,
+      "source": "cboe"
+    },
+    {
+      "d": "2026-12-02",
+      "state": "contango",
+      "spread": -1.87,
+      "source": "cboe"
+    },
+    {
+      "d": "2026-12-03",
+      "state": "contango",
+      "spread": -1.85,
+      "source": "cboe"
+    },
+    {
+      "d": "2026-12-04",
+      "state": "flattening",
+      "spread": -0.87,
+      "source": "cboe"
     }
   ],
   "backfill_note": "2026-07-20 onward recomputed from the repaired canonical closes (Cboe official history overlaid on vol_indicators); source recorded per day",
@@ -551,17 +611,17 @@
     "reversion_X_sigma": 0.5,
     "futures_spread_status": "not_run (CBOE VX1/VX2 EOD settlements not sourced)"
   },
-  "state": "backwardation",
+  "state": "flattening",
   "state_age": 1,
-  "spread": 1.41,
-  "delta_spread": 1.14,
-  "sigma_threshold": 1.418,
-  "trigger_fired": false,
+  "spread": -0.87,
+  "delta_spread": 0.98,
+  "sigma_threshold": 1.526,
+  "trigger_fired": true,
   "entry": {
-    "current_entry_dspread": 1.14,
-    "state_mean_entry": 1.766,
-    "state_sigma_entry": 1.552,
-    "entry_zscore": -0.4,
+    "current_entry_dspread": 0.98,
+    "state_mean_entry": 0.259,
+    "state_sigma_entry": 1.183,
+    "entry_zscore": 0.61,
     "atypical_entry": false,
     "rule": "Atypical when |entry \u0394spread \u2212 state mean| > 2\u03c3. Caveat: pooled transition stats may not describe a shock-entered episode."
   },
@@ -581,39 +641,39 @@
       "entry_dspread_n": 216
     },
     "contango": {
-      "n_episodes": 445,
+      "n_episodes": 446,
       "p25_sessions": 1,
       "median_sessions": 3,
       "p75_sessions": 7,
       "next_state_distribution": {
-        "flattening": 217,
+        "flattening": 218,
         "deep_contango": 215,
         "backwardation": 13
       },
-      "entry_dspread_mean": -0.09359550784678942,
-      "entry_dspread_sigma": 0.848044197841427,
-      "entry_dspread_n": 445
+      "entry_dspread_mean": -0.09529148204444236,
+      "entry_dspread_sigma": 0.8478476699835025,
+      "entry_dspread_n": 446
     },
     "flattening": {
-      "n_episodes": 309,
+      "n_episodes": 311,
       "p25_sessions": 1,
       "median_sessions": 2,
       "p75_sessions": 4,
       "next_state_distribution": {
-        "contango": 227,
+        "contango": 228,
         "backwardation": 82
       },
-      "entry_dspread_mean": 0.26388348613356316,
-      "entry_dspread_sigma": 1.1787252747861958,
-      "entry_dspread_n": 309
+      "entry_dspread_mean": 0.2588745891166271,
+      "entry_dspread_sigma": 1.1826824274325454,
+      "entry_dspread_n": 311
     },
     "backwardation": {
       "n_episodes": 97,
       "p25_sessions": 1,
-      "median_sessions": 1,
+      "median_sessions": 2,
       "p75_sessions": 4,
       "next_state_distribution": {
-        "flattening": 90,
+        "flattening": 91,
         "deep_contango": 1,
         "contango": 5
       },
@@ -623,68 +683,63 @@
     }
   },
   "curve": {
-    "spot_vix": 28.44,
-    "vix1d": 32.06,
-    "vix3m": 27.03,
-    "spread_spot_3m": 1.41,
+    "spot_vix": 21.67,
+    "vix1d": 21.0,
+    "vix3m": 22.54,
+    "spread_spot_3m": -0.87,
     "headline_spread": "spot \u2212 3M (VIX \u2212 VIX3M); 1-day VIX1D is event-vol context, plotted but NOT in the spread definition."
   },
   "next_event": {
-    "date": "2026-11-20",
+    "date": "2026-12-07",
     "types": [
-      "EARNINGS",
-      "OPEX"
+      "TREASURY"
     ],
     "sessions_away": 1
   },
   "event_today": [
-    "CLAIMS",
-    "EARNINGS",
-    "EARNINGS"
+    "NFP"
   ],
   "conditioning": {
     "event_flag": true,
     "event_types": [
-      "CLAIMS",
-      "EARNINGS",
-      "EARNINGS"
+      "NFP"
     ],
-    "delta_2y_bps": -4.8,
+    "delta_2y_bps": -6.1,
     "delta_2y_source": "ZT 2Y futures, prior settle \u2192 current (spans 08:30 ET release)",
     "delta_2y_fred_t1": null,
     "front_end_repriced": false,
-    "held_close_proxy": 1.0,
-    "held_close": true
+    "held_close_proxy": 0.23,
+    "held_close": false
   },
   "attribution": {
-    "primary_driver": "no_trigger",
-    "primary_reversion": "n/a",
-    "equity_drag": false,
+    "primary_driver": "event_bump",
+    "primary_reversion": "high",
+    "equity_drag": true,
     "equity_drag_inputs": {
-      "smh_1d_return": -0.026,
-      "breadth_delta_pp": -0.19,
+      "smh_1d_return": -0.06,
+      "breadth_delta_pp": 0.65,
       "breadth_holds": true,
-      "breadth_delta_sigma_1y_pp": 4.756,
-      "breadth_z": -0.04,
+      "breadth_delta_sigma_1y_pp": 5.173,
+      "breadth_z": 0.13,
       "rule": "breadth holds when \u0394breadth \u2265 \u2212k\u03c3 of 1y daily \u0394 distribution (k = 1.0)"
     }
   },
   "overlay_scalar": {
-    "value": -1.0,
+    "value": 0.0,
     "label": "DIAGNOSTIC",
     "caption": "Regime-sized overlay scalar. Gated as DIAGNOSTIC until backtest shows regime-conditional sizing beats static sizing on risk-adjusted return. Do not execute on this value."
   },
   "validation": {
     "today_excluded": true,
     "walk_forward": {
-      "today_excluded_from_metrics": "2026-11-19",
+      "today_excluded_from_metrics": "2026-12-04",
       "all_triggers_reversion": {
-        "n": 805,
-        "n_reverted": 691,
-        "hit_rate": 0.8583850931677018,
+        "n": 806,
+        "n_reverted": 692,
+        "hit_rate": 0.858560794044665,
         "wilson_95ci": [
-          0.8325945993212073,
-          0.8807712809698162
+          0.8327988748841983,
+          0.8809209439050563
         ],
         "horizon_sessions": 10,
         "threshold_sigma": 0.5,
@@ -692,75 +747,25 @@
         "small_n_caveat": null
       },
       "event_day_only_reversion": {
-        "n": 29,
-        "n_reverted": 26,
-        "hit_rate": 0.896551724137931,
+        "n": 30,
+        "n_reverted": 27,
+        "hit_rate": 0.9,
         "wilson_95ci": [
-          0.7361455275293085,
-          0.9641857596186989
+          0.7437855868473339,
+          0.9654007400402839
         ],
         "horizon_sessions": 10,
         "threshold_sigma": 0.5,
-        "small_n": true,
-        "small_n_caveat": "n < 30 \u2014 hit rate and CI are indicative only"
+        "small_n": false,
+        "small_n_caveat": null
       },
-      "event_day_caveat": "event-day n = 29 \u2192 95% CI 73\u201396%; not yet evidence",
+      "event_day_caveat": null,
       "note": "`all_triggers_reversion` measures all fired triggers with a fully elapsed N-session horizon \u2014 the right denominator for the spread-spike reversion question. `event_day_only_reversion` is the event-day subsample; by construction it has handful-per-year n."
     },
     "no_lookahead_passed": true,
     "canonical_close_check": "PASS"
   },
   "history_recent": [
-    {
-      "d": "2025-11-19",
-      "state": "flattening",
-      "spread": -0.33
-    },
-    {
-      "d": "2025-11-20",
-      "state": "backwardation",
-      "spread": 0.66
-    },
-    {
-      "d": "2025-11-21",
-      "state": "flattening",
-      "spread": -0.53
-    },
-    {
-      "d": "2025-11-24",
-      "state": "contango",
-      "spread": -1.33
-    },
-    {
-      "d": "2025-11-25",
-      "state": "contango",
-      "spread": -2.17
-    },
-    {
-      "d": "2025-11-26",
-      "state": "contango",
-      "spread": -2.83
-    },
-    {
-      "d": "2025-11-28",
-      "state": "deep_contango",
-      "spread": -3.29
-    },
-    {
-      "d": "2025-12-01",
-      "state": "contango",
-      "spread": -2.98
-    },
-    {
-      "d": "2025-12-02",
-      "state": "deep_contango",
-      "spread": -3.25
-    },
-    {
-      "d": "2025-12-03",
-      "state": "deep_contango",
-      "spread": -3.63
-    },
     {
       "d": "2025-12-04",
       "state": "deep_contango",
@@ -1970,21 +1975,59 @@
       "d": "2026-11-19",
       "state": "backwardation",
       "spread": 1.41
+    },
+    {
+      "d": "2026-11-20",
+      "state": "backwardation",
+      "spread": 4.95
+    },
+    {
+      "d": "2026-11-23",
+      "state": "backwardation",
+      "spread": 1.12
+    },
+    {
+      "d": "2026-11-24",
+      "state": "backwardation",
+      "spread": 0.89
+    },
+    {
+      "d": "2026-11-25",
+      "state": "backwardation",
+      "spread": 2.0
+    },
+    {
+      "d": "2026-11-27",
+      "state": "flattening",
+      "spread": -0.01
+    },
+    {
+      "d": "2026-11-30",
+      "state": "flattening",
+      "spread": -0.67
+    },
+    {
+      "d": "2026-12-01",
+      "state": "contango",
+      "spread": -1.52
+    },
+    {
+      "d": "2026-12-02",
+      "state": "contango",
+      "spread": -1.87
+    },
+    {
+      "d": "2026-12-03",
+      "state": "contango",
+      "spread": -1.85
+    },
+    {
+      "d": "2026-12-04",
+      "state": "flattening",
+      "spread": -0.87
     }
   ],
   "past_spikes": [
-    {
-      "d": "2026-06-10",
-      "delta_spread": 0.77,
-      "state": "flattening",
-      "event": "CPI"
-    },
-    {
-      "d": "2026-07-13",
-      "delta_spread": 1.06,
-      "state": "contango",
-      "event": null
-    },
     {
       "d": "2026-07-17",
       "delta_spread": 1.0,
@@ -2092,6 +2135,18 @@
       "delta_spread": 1.21,
       "state": "flattening",
       "event": "EARNINGS"
+    },
+    {
+      "d": "2026-11-20",
+      "delta_spread": 3.54,
+      "state": "backwardation",
+      "event": "EARNINGS"
+    },
+    {
+      "d": "2026-12-04",
+      "delta_spread": 0.98,
+      "state": "flattening",
+      "event": "NFP"
     }
   ]
 }

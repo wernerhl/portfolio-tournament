@@ -1,111 +1,106 @@
 {
   "cadence": "daily",
-  "session_date": "2026-11-19",
-  "as_of": "2026-11-19",
-  "computed_at": "2026-11-20T08:56:12-05:00",
+  "session_date": "2026-12-04",
+  "as_of": "2026-12-04",
+  "computed_at": "2026-12-06T06:58:04-05:00",
   "color": "RED",
   "rules_fired": [
     {
       "id": "R1",
       "text": "regime label elevated or higher",
-      "evidence": "regime label HIGH RISK"
+      "evidence": "regime label ELEVATED"
     },
     {
       "id": "R2",
       "text": "shock active",
-      "evidence": "VIX +16%; SPX -2.0%; VIX term backwardated"
-    },
-    {
-      "id": "R3",
-      "text": "S&P 500 down more than 2 percent on the day",
-      "evidence": "S&P 500 -2.02%"
+      "evidence": "VIX +17%"
     },
     {
       "id": "R6",
       "text": "a held name closes below its Chandelier level and its 200-day average on the same day",
-      "evidence": "below both levels: GEV, NVDA, GOOG, BMNR"
-    },
-    {
-      "id": "Y2",
-      "text": "a high-impact macro release or a held-name earnings release within the next two sessions",
-      "evidence": "BMNR earnings 2026-11-20"
+      "evidence": "below both levels: NVDA, BMNR"
     },
     {
       "id": "Y4",
       "text": "10-year yield above 5 percent or up more than 15 basis points on the day",
-      "evidence": "10-year 5.07% (2026-11-18)"
+      "evidence": "10-year 5.08% (2026-12-03)"
+    },
+    {
+      "id": "Y5",
+      "text": "book down 1.5 to 3 percent on the day",
+      "evidence": "book -2.02%"
     }
   ],
-  "entry_id": "brief-2026-11-19-1",
-  "payload_sha256": "125a4fff8080dc22f6b3339b1204562fc4ed57d48c9f9f5b72dab928b657bced",
-  "text": "2026-11-19: S&P 500 -2.02%, VIX 28.44 (+15.8%), SKEW 140.9; regime HIGH RISK (R 0.535); 10-year 5.07%; book -0.81% (NVDA -3.30%); next: BMNR 2026-11-20.",
+  "entry_id": "brief-2026-12-04-1",
+  "payload_sha256": "321cb3240c79f35b4e872374323031bbd88526102fa3aee3c547f2952651c167",
+  "text": "2026-12-04: S&P 500 -1.47%, VIX 21.67 (+17.4%), SKEW 152.2; regime ELEVATED (R 0.5164); 10-year 5.08%; book -2.02% (GEV -6.68%); next: AVGO 2026-12-09.",
   "text_source": "template",
   "payload": {
-    "session": "2026-11-19",
+    "session": "2026-12-04",
     "indices": {
       "S&P 500": {
-        "close": 7175.83,
-        "change_pct": -2.02
+        "close": 7297.07,
+        "change_pct": -1.47
       },
       "SPY": {
-        "close": 715.87,
-        "change_pct": -1.96
+        "close": 728.08,
+        "change_pct": -1.5
       },
       "QQQ": {
-        "close": 645.04,
-        "change_pct": -2.19
+        "close": 654.41,
+        "change_pct": -2.64
       },
       "IWM": {
-        "close": 264.22,
-        "change_pct": -2.18
+        "close": 275.8,
+        "change_pct": -0.33
       },
       "SMH": {
-        "close": 447.48,
-        "change_pct": -2.62
+        "close": 440.79,
+        "change_pct": -6.05
       }
     },
     "sectors": {
-      "Technology": -1.9,
-      "Financials": -1.49,
-      "Energy": -0.65,
-      "Health care": -2.05,
-      "Industrials": -2.0,
-      "Consumer discretionary": -2.79,
-      "Consumer staples": -1.45,
-      "Utilities": -1.24,
-      "Materials": -2.06,
-      "Real estate": -1.7,
-      "Communication services": -2.67
+      "Technology": -3.76,
+      "Financials": -0.27,
+      "Energy": 0.13,
+      "Health care": 1.57,
+      "Industrials": -0.96,
+      "Consumer discretionary": -0.68,
+      "Consumer staples": 1.0,
+      "Utilities": -0.54,
+      "Materials": 0.75,
+      "Real estate": 1.07,
+      "Communication services": -0.55
     },
     "sectors_weakest": [
       [
-        "Consumer discretionary",
-        -2.79
+        "Technology",
+        -3.76
       ],
       [
-        "Communication services",
-        -2.67
+        "Industrials",
+        -0.96
       ]
     ],
     "sectors_strongest": [
       [
-        "Energy",
-        -0.65
+        "Health care",
+        1.57
       ],
       [
-        "Utilities",
-        -1.24
+        "Real estate",
+        1.07
       ]
     ],
     "regime": {
-      "R": 0.535,
-      "label": "HIGH RISK",
+      "R": 0.5164,
+      "label": "ELEVATED",
       "label_basis": "tournament row",
-      "series_date": "2026-11-19",
-      "prev_R": 0.5198,
-      "rising_streak_sessions": 4,
-      "published_R": 0.535,
-      "published_label": "HIGH RISK"
+      "series_date": "2026-12-04",
+      "prev_R": 0.4506,
+      "rising_streak_sessions": 1,
+      "published_R": 0.5164,
+      "published_label": "ELEVATED"
     },
     "flags": {
       "complacency": false,
@@ -113,80 +108,96 @@
       "source": "recomputed from the canonical closes (intraday.json not reconciled to the session)",
       "complacency_reason": null,
       "shock_reasons": [
-        "VIX +16%",
-        "SPX -2.0%",
-        "VIX term backwardated"
+        "VIX +17%"
       ]
     },
     "volatility": {
-      "vix": 28.44,
-      "vix_prev": 24.56,
-      "vix_change_pct": 15.8,
-      "vix3m": 27.03,
-      "skew": 140.9,
-      "vvix": 127.1
+      "vix": 21.67,
+      "vix_prev": 18.46,
+      "vix_change_pct": 17.4,
+      "vix3m": 22.54,
+      "skew": 152.2,
+      "vvix": 101.44
     },
     "rates": {
-      "us10y_pct": 5.07,
-      "us10y_date": "2026-11-18",
-      "us10y_change_bp": -3.0,
-      "us10y_lag_note": "latest FRED observation 2026-11-18 (published with a lag)"
+      "us10y_pct": 5.08,
+      "us10y_date": "2026-12-03",
+      "us10y_change_bp": 1.0,
+      "us10y_lag_note": "latest FRED observation 2026-12-03 (published with a lag)"
     },
     "credit": {
       "ig_state": "wide",
       "hy_state": "wide",
-      "hy_oas_bps": 347.0,
+      "hy_oas_bps": 348.0,
       "ig_oas_bps": 93.0,
-      "as_of": "2026-11-18"
+      "as_of": "2026-12-03"
     },
     "book": {
-      "nav": 215743.0,
-      "nav_prev": 217499.0,
-      "change_pct": -0.81,
-      "change_dollars": -1756.0,
+      "nav": 214250.0,
+      "nav_prev": 218657.0,
+      "change_pct": -2.02,
+      "change_dollars": -4408.0,
       "top_contributor": {
-        "ticker": "NVDA",
-        "dollars": -499.0,
-        "change_pct": -3.3
+        "ticker": "GEV",
+        "dollars": -1406.0,
+        "change_pct": -6.68
       },
       "held_moves": [
         {
           "ticker": "GEV",
-          "close": 756.28,
-          "change_pct": -2.06,
-          "dollars": -398.0
+          "close": 785.17,
+          "change_pct": -6.68,
+          "dollars": -1406.0
         },
         {
           "ticker": "NVDA",
-          "close": 145.98,
-          "change_pct": -3.3,
-          "dollars": -499.0
+          "close": 138.81,
+          "change_pct": -7.81,
+          "dollars": -1178.0
         },
         {
           "ticker": "AVGO",
-          "close": 346.65,
-          "change_pct": -2.09,
-          "dollars": -370.0
+          "close": 317.18,
+          "change_pct": -7.82,
+          "dollars": -1345.0
         },
         {
           "ticker": "GOOG",
-          "close": 271.02,
-          "change_pct": -2.93,
-          "dollars": -409.0
+          "close": 281.75,
+          "change_pct": -2.08,
+          "dollars": -299.0
         },
         {
           "ticker": "BMNR",
-          "close": 15.07,
-          "change_pct": -2.59,
-          "dollars": -80.0
+          "close": 12.27,
+          "change_pct": -6.83,
+          "dollars": -180.0
         }
       ],
       "moves_over_3pct": [
         {
+          "ticker": "GEV",
+          "close": 785.17,
+          "change_pct": -6.68,
+          "dollars": -1406.0
+        },
+        {
           "ticker": "NVDA",
-          "close": 145.98,
-          "change_pct": -3.3,
-          "dollars": -499.0
+          "close": 138.81,
+          "change_pct": -7.81,
+          "dollars": -1178.0
+        },
+        {
+          "ticker": "AVGO",
+          "close": 317.18,
+          "change_pct": -7.82,
+          "dollars": -1345.0
+        },
+        {
+          "ticker": "BMNR",
+          "close": 12.27,
+          "change_pct": -6.83,
+          "dollars": -180.0
         }
       ],
       "holdings_as_of": "2026-09-30",
@@ -196,114 +207,109 @@
     "held_levels": [
       {
         "ticker": "GEV",
-        "close": 756.28,
-        "ma200": 949.74,
-        "ma200_dist_pct": -20.37,
-        "chandelier": 759.43,
+        "close": 785.17,
+        "ma200": 948.53,
+        "ma200_dist_pct": -17.22,
+        "chandelier": 710.8,
         "chandelier_source": "OHLC (provider)",
-        "below_chandelier": true,
+        "below_chandelier": false,
         "below_ma200": true,
-        "prev_close": 772.22,
+        "prev_close": 841.39,
         "rulebook_trailing_level": 1033.88
       },
       {
         "ticker": "NVDA",
-        "close": 145.98,
-        "ma200": 203.36,
-        "ma200_dist_pct": -28.21,
-        "chandelier": 192.36,
+        "close": 138.81,
+        "ma200": 201.61,
+        "ma200_dist_pct": -31.15,
+        "chandelier": 166.46,
         "chandelier_source": "OHLC (provider)",
         "below_chandelier": true,
         "below_ma200": true,
-        "prev_close": 150.96,
+        "prev_close": 150.57,
         "rulebook_trailing_level": 196.18
       },
       {
         "ticker": "AVGO",
-        "close": 346.65,
-        "ma200": 367.25,
-        "ma200_dist_pct": -5.61,
-        "chandelier": 315.4,
+        "close": 317.18,
+        "ma200": 366.84,
+        "ma200_dist_pct": -13.54,
+        "chandelier": 305.56,
         "chandelier_source": "OHLC (provider)",
         "below_chandelier": false,
         "below_ma200": true,
-        "prev_close": 354.05,
+        "prev_close": 344.08,
         "rulebook_trailing_level": 423.78
       },
       {
         "ticker": "GOOG",
-        "close": 271.02,
-        "ma200": 335.11,
-        "ma200_dist_pct": -19.13,
-        "chandelier": 300.87,
+        "close": 281.75,
+        "ma200": 333.17,
+        "ma200_dist_pct": -15.43,
+        "chandelier": 267.77,
         "chandelier_source": "OHLC (provider)",
-        "below_chandelier": true,
+        "below_chandelier": false,
         "below_ma200": true,
-        "prev_close": 279.2,
+        "prev_close": 287.74,
         "rulebook_trailing_level": 351.16
       },
       {
         "ticker": "BMNR",
-        "close": 15.07,
-        "ma200": 20.26,
-        "ma200_dist_pct": -25.62,
-        "chandelier": 20.29,
+        "close": 12.27,
+        "ma200": 19.92,
+        "ma200_dist_pct": -38.42,
+        "chandelier": 18.19,
         "chandelier_source": "OHLC (provider)",
         "below_chandelier": true,
         "below_ma200": true,
-        "prev_close": 15.47,
+        "prev_close": 13.17,
         "rulebook_trailing_level": 35.55
       }
     ],
     "releases_today": [
       {
-        "type": "CLAIMS",
-        "name": "Unemployment Insurance Weekly Claims",
-        "impact": "low",
+        "type": "NFP",
+        "name": "Nonfarm Payrolls",
+        "impact": "high",
         "time_et": "08:30",
         "print": {
-          "value": 203000.0,
-          "unit": "thousands",
-          "period": "2026-11-14"
+          "value": -6.0,
+          "unit": "thousands, change",
+          "period": "2026-11-01"
         },
         "print_note": "FRED at run time"
       }
     ],
     "upcoming_two_sessions": {
       "sessions": [
-        "2026-11-20",
-        "2026-11-23"
+        "2026-12-07",
+        "2026-12-08"
       ],
       "high_impact_macro": [],
-      "held_earnings": [
-        {
-          "date": "2026-11-20",
-          "ticker": "BMNR"
-        }
-      ]
+      "held_earnings": []
     },
     "next_events": [
       {
-        "date": "2026-11-20",
+        "date": "2026-12-09",
         "type": "EARNINGS",
-        "label": "BMNR",
-        "name": "Earnings · BMNR",
+        "label": "AVGO",
+        "name": "Earnings · AVGO",
         "impact": "high",
-        "ticker": "BMNR"
+        "ticker": "AVGO"
       },
       {
-        "date": "2026-11-25",
-        "type": "GDP",
-        "label": "GDP",
-        "name": "GDP, 3rd Quarter 2026 (Second Estimate)",
-        "impact": "medium",
+        "date": "2026-12-09",
+        "type": "FOMC",
+        "label": "FOMC",
+        "name": "FOMC Statement",
+        "impact": "high",
         "ticker": null
       },
       {
-        "date": "2026-11-25",
-        "type": "PCE",
-        "label": "PCE",
-        "name": "Personal Income and Outlays, October 2026",
+        "date": "2026-12-10",
+        "type": "CPI",
+        "label": "CPI",
+        "name": "Consumer Price Index",
         "impact": "high",
         "ticker": null
       }
@@ -342,9 +348,54 @@
       "SPY"
     ],
     "notes": [
-      "10-year yield: latest FRED observation 2026-11-18 (published with a lag)"
+      "10-year yield: latest FRED observation 2026-12-03 (published with a lag)"
     ],
     "entry_state_changes": [
+      {
+        "ticker": "AMP",
+        "from": "WATCH",
+        "to": "READY",
+        "reason": "a passing trend gate",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "AMP",
+        "from": "READY",
+        "to": "WATCH",
+        "reason": "capped by the long-term ceiling at 575.13 until a close above it",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "AON",
+        "from": "READY",
+        "to": "WATCH",
+        "reason": "capped by the long-term ceiling at 393.31 until a close above it",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "AON",
+        "from": "WATCH",
+        "to": "READY",
+        "reason": "a passing trend gate",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "APA",
+        "from": "READY",
+        "to": "WATCH",
+        "reason": "capped by the long-term ceiling at 52.82 until a close above it",
+        "groups": [
+          "board"
+        ]
+      },
       {
         "ticker": "APA",
         "from": "WATCH",
@@ -355,19 +406,182 @@
         ]
       },
       {
-        "ticker": "PAYX",
+        "ticker": "APA",
         "from": "READY",
-        "to": "READY-HALF",
-        "reason": "a passing trend gate (earnings within 20 sessions: half size)",
+        "to": "WATCH",
+        "reason": "capped by the long-term ceiling at 52.82 until a close above it",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "APP",
+        "from": "AVOID",
+        "to": "READY",
+        "reason": "a passing trend gate",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "APP",
+        "from": "READY",
+        "to": "AVOID",
+        "reason": "trend gate failed: below the 200-day average with negative 12-month momentum",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "BX",
+        "from": "AVOID",
+        "to": "READY",
+        "reason": "a passing trend gate",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "BX",
+        "from": "READY",
+        "to": "AVOID",
+        "reason": "trend gate failed: below the 200-day average with negative 12-month momentum",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "BX",
+        "from": "AVOID",
+        "to": "READY",
+        "reason": "a passing trend gate",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "DXCM",
+        "from": "WATCH",
+        "to": "READY",
+        "reason": "a passing trend gate",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "GOOG",
+        "from": "READY",
+        "to": "AVOID",
+        "reason": "trend gate failed: below the 200-day average with negative 12-month momentum",
+        "groups": [
+          "held",
+          "board"
+        ]
+      },
+      {
+        "ticker": "HIG",
+        "from": "READY",
+        "to": "AVOID",
+        "reason": "trend gate failed: below the 200-day average with negative 12-month momentum",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "HIG",
+        "from": "AVOID",
+        "to": "READY",
+        "reason": "a passing trend gate",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "HIG",
+        "from": "READY",
+        "to": "AVOID",
+        "reason": "trend gate failed: below the 200-day average with negative 12-month momentum",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "HIG",
+        "from": "AVOID",
+        "to": "READY",
+        "reason": "a passing trend gate",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "ISRG",
+        "from": "AVOID",
+        "to": "READY",
+        "reason": "a passing trend gate",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "ISRG",
+        "from": "READY",
+        "to": "AVOID",
+        "reason": "trend gate failed: below the 200-day average with negative 12-month momentum",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "META",
+        "from": "READY",
+        "to": "AVOID",
+        "reason": "trend gate failed: below the 200-day average with negative 12-month momentum",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "NOC",
+        "from": "AVOID",
+        "to": "READY",
+        "reason": "a passing trend gate",
         "groups": [
           "board"
         ]
       },
       {
         "ticker": "RJF",
-        "from": "WATCH",
+        "from": "AVOID",
+        "to": "WATCH",
+        "reason": "capped by the long-term ceiling at 181.18 until a close above it",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "SCHW",
+        "from": "AVOID",
+        "to": "READY",
+        "reason": "a passing trend gate",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "SCHW",
+        "from": "READY",
         "to": "AVOID",
         "reason": "trend gate failed: below the 200-day average with negative 12-month momentum",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "UHS",
+        "from": "AVOID",
+        "to": "READY",
+        "reason": "a passing trend gate",
         "groups": [
           "board"
         ]
@@ -376,38 +590,32 @@
     "entry_state_label": "DIAGNOSTIC",
     "global_rates": {
       "us10": {
-        "value": 5.28,
-        "date": "2026-10-02",
-        "chg_1d_pp": 0.04
+        "value": 5.08,
+        "date": "2026-12-03",
+        "chg_1d_pp": 0.01
       },
       "us_real10": {
-        "value": 2.92,
-        "date": "2026-10-02"
+        "value": 2.95,
+        "date": "2026-12-03"
       },
       "us_breakeven10": {
-        "value": 2.36,
-        "date": "2026-10-05"
+        "value": 2.11,
+        "date": "2026-12-04"
       },
       "us_term_premium_kw": {
-        "value": 1.0203,
-        "date": "2026-09-25"
+        "value": 0.8733,
+        "date": "2026-11-27"
       },
       "japan10": {
-        "value": 3.103,
-        "date": "2026-10-06"
+        "value": 2.81,
+        "date": "2026-12-03"
       },
       "brent": {
-        "value": 101.43,
-        "date": "2026-10-06",
+        "value": 91.63,
+        "date": "2026-12-04",
         "label": "front-month future (price provider), same-day value"
       },
-      "weak_auctions_today": [
-        {
-          "date": "2026-10-06",
-          "security": "3-Year Note",
-          "why": "indirect share -8.3 pp against the prior six"
-        }
-      ]
+      "weak_auctions_today": []
     },
     "sources": [
       "data/source/prices_daily.parquet",

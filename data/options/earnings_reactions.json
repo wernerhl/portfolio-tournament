@@ -1,14 +1,14 @@
 {
   "cadence": "daily",
-  "session_date": "2026-12-02",
-  "as_of": "2026-12-03",
-  "computed_at": "2026-12-03T15:52:05-05:00",
+  "session_date": "2026-12-04",
+  "as_of": "2026-12-06",
+  "computed_at": "2026-12-06T06:53:12-05:00",
   "history_years": 6,
   "reaction_rule": "before-open releases: prior close to the release-day close; after-close releases: release-day close to the next close. The timing comes from the company's 8-K (Item 2.02) acceptance time in EDGAR when one was filed on the release day, otherwise from the provider's stamp (hour 12 or later = after the close); each release records its source (order 6-Oct-2026, section 5)",
   "closes_provenance": {
     "store": "data/source/prices_daily.parquet + sector_etfs.parquet",
-    "store_through": "2026-11-19",
-    "overlay": "provider daily closes merged in memory through 2026-12-02 (store ended 2026-11-19; missing in store: none)"
+    "store_through": "2026-12-04",
+    "overlay": null
   },
   "names": {
     "ADBE": {
@@ -655,21 +655,15 @@
     },
     "AON": {
       "next": {
-        "date": "2026-10-30",
+        "date": "2027-01-29",
         "time_of_day": "before_open",
-        "provider_stamp": "2026-10-30T08:00:00"
+        "provider_stamp": "2027-01-29T08:00:00"
       },
       "history": [
         {
-          "date": "2020-10-30",
-          "time_of_day": "before_open",
-          "pre_date": "2020-10-29",
-          "post_date": "2020-10-30",
-          "reaction": -0.0125
-        },
-        {
           "date": "2021-02-05",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:02 ET (before the open)",
           "pre_date": "2021-02-04",
           "post_date": "2021-02-05",
           "reaction": 0.07266
@@ -677,6 +671,7 @@
         {
           "date": "2021-04-30",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:07 ET (before the open)",
           "pre_date": "2021-04-29",
           "post_date": "2021-04-30",
           "reaction": 0.05311
@@ -684,6 +679,7 @@
         {
           "date": "2021-07-30",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:04 ET (before the open)",
           "pre_date": "2021-07-29",
           "post_date": "2021-07-30",
           "reaction": -0.01227
@@ -691,6 +687,7 @@
         {
           "date": "2021-10-29",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:01 ET (before the open)",
           "pre_date": "2021-10-28",
           "post_date": "2021-10-29",
           "reaction": -0.00203
@@ -698,6 +695,7 @@
         {
           "date": "2022-02-04",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:04 ET (before the open)",
           "pre_date": "2022-02-03",
           "post_date": "2022-02-04",
           "reaction": 0.05356
@@ -705,6 +703,7 @@
         {
           "date": "2022-04-29",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:05 ET (before the open)",
           "pre_date": "2022-04-28",
           "post_date": "2022-04-29",
           "reaction": -0.09277
@@ -712,6 +711,7 @@
         {
           "date": "2022-07-29",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:10 ET (before the open)",
           "pre_date": "2022-07-28",
           "post_date": "2022-07-29",
           "reaction": -0.00397
@@ -719,6 +719,7 @@
         {
           "date": "2022-10-28",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:02 ET (before the open)",
           "pre_date": "2022-10-27",
           "post_date": "2022-10-28",
           "reaction": 0.02437
@@ -726,6 +727,7 @@
         {
           "date": "2023-02-03",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:04 ET (before the open)",
           "pre_date": "2023-02-02",
           "post_date": "2023-02-03",
           "reaction": -0.02898
@@ -733,6 +735,7 @@
         {
           "date": "2023-04-28",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:02 ET (before the open)",
           "pre_date": "2023-04-27",
           "post_date": "2023-04-28",
           "reaction": -0.02126
@@ -740,6 +743,7 @@
         {
           "date": "2023-07-28",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:02 ET (before the open)",
           "pre_date": "2023-07-27",
           "post_date": "2023-07-28",
           "reaction": -0.05115
@@ -747,6 +751,7 @@
         {
           "date": "2023-10-27",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:00 ET (before the open)",
           "pre_date": "2023-10-26",
           "post_date": "2023-10-27",
           "reaction": -0.04013
@@ -754,6 +759,7 @@
         {
           "date": "2024-02-02",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:05 ET (before the open)",
           "pre_date": "2024-02-01",
           "post_date": "2024-02-02",
           "reaction": -0.02533
@@ -761,6 +767,7 @@
         {
           "date": "2024-04-26",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:02 ET (before the open)",
           "pre_date": "2024-04-25",
           "post_date": "2024-04-26",
           "reaction": -0.06853
@@ -768,6 +775,7 @@
         {
           "date": "2024-07-26",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:01 ET (before the open)",
           "pre_date": "2024-07-25",
           "post_date": "2024-07-26",
           "reaction": 0.08045
@@ -775,6 +783,7 @@
         {
           "date": "2024-10-25",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:01 ET (before the open)",
           "pre_date": "2024-10-24",
           "post_date": "2024-10-25",
           "reaction": 0.05209
@@ -782,6 +791,7 @@
         {
           "date": "2025-01-31",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:01 ET (before the open)",
           "pre_date": "2025-01-30",
           "post_date": "2025-01-31",
           "reaction": -0.00357
@@ -789,6 +799,7 @@
         {
           "date": "2025-04-25",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:00 ET (before the open)",
           "pre_date": "2025-04-24",
           "post_date": "2025-04-25",
           "reaction": -0.07999
@@ -796,6 +807,7 @@
         {
           "date": "2025-07-25",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:01 ET (before the open)",
           "pre_date": "2025-07-24",
           "post_date": "2025-07-25",
           "reaction": 0.04565
@@ -803,6 +815,7 @@
         {
           "date": "2025-10-31",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:32 ET (before the open)",
           "pre_date": "2025-10-30",
           "post_date": "2025-10-31",
           "reaction": 0.03806
@@ -810,6 +823,7 @@
         {
           "date": "2026-01-30",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:35 ET (before the open)",
           "pre_date": "2026-01-29",
           "post_date": "2026-01-30",
           "reaction": 0.01951
@@ -817,6 +831,7 @@
         {
           "date": "2026-05-01",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:34 ET (before the open)",
           "pre_date": "2026-04-30",
           "post_date": "2026-05-01",
           "reaction": 0.00219
@@ -824,23 +839,32 @@
         {
           "date": "2026-07-29",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:36 ET (before the open)",
           "pre_date": "2026-07-28",
           "post_date": "2026-07-29",
           "reaction": -0.01075
+        },
+        {
+          "date": "2026-10-28",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:35 ET (before the open)",
+          "pre_date": "2026-10-27",
+          "post_date": "2026-10-28",
+          "reaction": 0.0437
         }
       ],
       "stats": {
         "n": 24,
-        "mean_abs": 0.03729,
-        "median_abs": 0.03352,
+        "mean_abs": 0.03859,
+        "median_abs": 0.03909,
         "max_abs": 0.09277,
         "max_date": "2022-04-29",
         "n_last8": 8,
         "median_abs_last8": 0.02878,
-        "mean_abs_last8": 0.03148
+        "mean_abs_last8": 0.03043
       },
       "source": "provider earnings calendar (yfinance Ticker.get_earnings_dates); dates are the provider's, estimated until confirmed",
-      "retrieved_at": "2026-09-26T13:11:11-04:00",
+      "retrieved_at": "2026-12-06T06:53:12-05:00",
       "history_years": 6
     },
     "APO": {
@@ -2329,7 +2353,7 @@
         "mean_abs_last8": 0.03837
       },
       "source": "provider earnings calendar (yfinance Ticker.get_earnings_dates); dates are the provider's, estimated until confirmed",
-      "retrieved_at": "2026-11-17T01:08:28-05:00",
+      "retrieved_at": "2026-12-06T06:53:12-05:00",
       "history_years": 6
     },
     "CDNS": {
@@ -3127,19 +3151,11 @@
     },
     "GDDY": {
       "next": {
-        "date": "2026-10-29",
+        "date": "2027-02-25",
         "time_of_day": "after_close",
-        "provider_stamp": "2026-10-29T16:00:00"
+        "provider_stamp": "2027-02-25T16:00:00"
       },
       "history": [
-        {
-          "date": "2020-11-04",
-          "time_of_day": "after_close",
-          "timing_source": "provider stamp 16:00; 8-K accepted 16:08 ET",
-          "pre_date": "2020-11-04",
-          "post_date": "2020-11-05",
-          "reaction": -0.05039
-        },
         {
           "date": "2021-02-11",
           "time_of_day": "after_close",
@@ -3323,20 +3339,28 @@
           "pre_date": "2026-07-30",
           "post_date": "2026-07-31",
           "reaction": -0.16702
+        },
+        {
+          "date": "2026-10-29",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:11 ET",
+          "pre_date": "2026-10-29",
+          "post_date": "2026-10-30",
+          "reaction": 0.10719
         }
       ],
       "stats": {
         "n": 24,
-        "mean_abs": 0.07024,
-        "median_abs": 0.07003,
+        "mean_abs": 0.07261,
+        "median_abs": 0.07347,
         "max_abs": 0.16702,
         "max_date": "2026-07-30",
         "n_last8": 8,
-        "median_abs_last8": 0.09806,
-        "mean_abs_last8": 0.09146
+        "median_abs_last8": 0.10983,
+        "mean_abs_last8": 0.10084
       },
       "source": "provider earnings calendar (yfinance Ticker.get_earnings_dates); dates are the provider's, estimated until confirmed",
-      "retrieved_at": "2026-10-30T15:52:56-04:00",
+      "retrieved_at": "2026-12-06T06:53:12-05:00",
       "history_years": 6
     },
     "GEV": {
@@ -6590,21 +6614,15 @@
     },
     "PYPL": {
       "next": {
-        "date": "2026-10-27",
+        "date": "2027-02-02",
         "time_of_day": "before_open",
-        "provider_stamp": "2026-10-27T08:00:00"
+        "provider_stamp": "2027-02-02T08:00:00"
       },
       "history": [
         {
-          "date": "2020-11-02",
-          "time_of_day": "after_close",
-          "pre_date": "2020-11-02",
-          "post_date": "2020-11-03",
-          "reaction": -0.04234
-        },
-        {
           "date": "2021-02-03",
           "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:36 ET",
           "pre_date": "2021-02-03",
           "post_date": "2021-02-04",
           "reaction": 0.07356
@@ -6612,6 +6630,7 @@
         {
           "date": "2021-05-05",
           "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:29 ET",
           "pre_date": "2021-05-05",
           "post_date": "2021-05-06",
           "reaction": 0.01867
@@ -6619,6 +6638,7 @@
         {
           "date": "2021-07-28",
           "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:26 ET",
           "pre_date": "2021-07-28",
           "post_date": "2021-07-29",
           "reaction": -0.06229
@@ -6626,6 +6646,7 @@
         {
           "date": "2021-11-08",
           "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:28 ET",
           "pre_date": "2021-11-08",
           "post_date": "2021-11-09",
           "reaction": -0.10461
@@ -6633,6 +6654,7 @@
         {
           "date": "2022-02-01",
           "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:28 ET",
           "pre_date": "2022-02-01",
           "post_date": "2022-02-02",
           "reaction": -0.2459
@@ -6640,6 +6662,7 @@
         {
           "date": "2022-04-27",
           "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:29 ET",
           "pre_date": "2022-04-27",
           "post_date": "2022-04-28",
           "reaction": 0.11476
@@ -6647,6 +6670,7 @@
         {
           "date": "2022-08-02",
           "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:31 ET",
           "pre_date": "2022-08-02",
           "post_date": "2022-08-03",
           "reaction": 0.09249
@@ -6654,6 +6678,7 @@
         {
           "date": "2022-11-03",
           "time_of_day": "after_close",
+          "timing_source": "provider stamp 17:00; 8-K accepted 17:03 ET",
           "pre_date": "2022-11-03",
           "post_date": "2022-11-04",
           "reaction": -0.0179
@@ -6661,6 +6686,7 @@
         {
           "date": "2023-02-09",
           "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:18 ET",
           "pre_date": "2023-02-09",
           "post_date": "2023-02-10",
           "reaction": 0.03035
@@ -6668,6 +6694,7 @@
         {
           "date": "2023-05-08",
           "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:18 ET",
           "pre_date": "2023-05-08",
           "post_date": "2023-05-09",
           "reaction": -0.12732
@@ -6675,6 +6702,7 @@
         {
           "date": "2023-08-02",
           "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:20 ET",
           "pre_date": "2023-08-02",
           "post_date": "2023-08-03",
           "reaction": -0.12322
@@ -6682,6 +6710,7 @@
         {
           "date": "2023-11-01",
           "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:20 ET",
           "pre_date": "2023-11-01",
           "post_date": "2023-11-02",
           "reaction": 0.06581
@@ -6689,6 +6718,7 @@
         {
           "date": "2024-02-07",
           "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:14 ET",
           "pre_date": "2024-02-07",
           "post_date": "2024-02-08",
           "reaction": -0.11243
@@ -6696,6 +6726,7 @@
         {
           "date": "2024-04-30",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:30 ET (before the open)",
           "pre_date": "2024-04-29",
           "post_date": "2024-04-30",
           "reaction": 0.01388
@@ -6703,6 +6734,7 @@
         {
           "date": "2024-07-30",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:01 ET (before the open)",
           "pre_date": "2024-07-29",
           "post_date": "2024-07-30",
           "reaction": 0.08585
@@ -6710,6 +6742,7 @@
         {
           "date": "2024-10-29",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:00 ET (before the open)",
           "pre_date": "2024-10-28",
           "post_date": "2024-10-29",
           "reaction": -0.0396
@@ -6717,6 +6750,7 @@
         {
           "date": "2025-02-04",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:01 ET (before the open)",
           "pre_date": "2025-02-03",
           "post_date": "2025-02-04",
           "reaction": -0.13166
@@ -6724,6 +6758,7 @@
         {
           "date": "2025-04-29",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:01 ET (before the open)",
           "pre_date": "2025-04-28",
           "post_date": "2025-04-29",
           "reaction": 0.02141
@@ -6731,6 +6766,7 @@
         {
           "date": "2025-07-29",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:00 ET (before the open)",
           "pre_date": "2025-07-28",
           "post_date": "2025-07-29",
           "reaction": -0.08655
@@ -6738,6 +6774,7 @@
         {
           "date": "2025-10-28",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:01 ET (before the open)",
           "pre_date": "2025-10-27",
           "post_date": "2025-10-28",
           "reaction": 0.03943
@@ -6745,6 +6782,7 @@
         {
           "date": "2026-02-03",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:08 ET (before the open)",
           "pre_date": "2026-02-02",
           "post_date": "2026-02-03",
           "reaction": -0.20313
@@ -6752,6 +6790,7 @@
         {
           "date": "2026-05-05",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:03 ET (before the open)",
           "pre_date": "2026-05-04",
           "post_date": "2026-05-05",
           "reaction": -0.0774
@@ -6759,23 +6798,32 @@
         {
           "date": "2026-07-28",
           "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:02 ET (before the open)",
           "pre_date": "2026-07-27",
           "post_date": "2026-07-28",
           "reaction": 0.04013
+        },
+        {
+          "date": "2026-10-27",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:02 ET (before the open)",
+          "pre_date": "2026-10-26",
+          "post_date": "2026-10-27",
+          "reaction": 0.02
         }
       ],
       "stats": {
         "n": 24,
-        "mean_abs": 0.08211,
+        "mean_abs": 0.08118,
         "median_abs": 0.07548,
         "max_abs": 0.2459,
         "max_date": "2022-02-01",
         "n_last8": 8,
         "median_abs_last8": 0.05876,
-        "mean_abs_last8": 0.07991
+        "mean_abs_last8": 0.07746
       },
       "source": "provider earnings calendar (yfinance Ticker.get_earnings_dates); dates are the provider's, estimated until confirmed",
-      "retrieved_at": "2026-09-26T13:11:11-04:00",
+      "retrieved_at": "2026-12-06T06:53:12-05:00",
       "history_years": 6
     },
     "RL": {
@@ -9078,23 +9126,15 @@
     },
     "BR": {
       "next": {
-        "date": "2026-11-03",
+        "date": "2027-02-02",
         "time_of_day": "before_open",
-        "provider_stamp": "2026-11-03T07:00:00"
+        "provider_stamp": "2027-02-02T08:00:00"
       },
       "history": [
         {
-          "date": "2020-10-30",
-          "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 12:02 ET",
-          "pre_date": "2020-10-29",
-          "post_date": "2020-10-30",
-          "reaction": -0.00376
-        },
-        {
           "date": "2021-02-02",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 13:01 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 08:01 ET (before the open)",
           "pre_date": "2021-02-01",
           "post_date": "2021-02-02",
           "reaction": 0.00294
@@ -9102,7 +9142,7 @@
         {
           "date": "2021-05-04",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 12:00 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 08:00 ET (before the open)",
           "pre_date": "2021-05-03",
           "post_date": "2021-05-04",
           "reaction": 0.018
@@ -9110,7 +9150,7 @@
         {
           "date": "2021-08-12",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 13:16 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 09:16 ET (before the open)",
           "pre_date": "2021-08-11",
           "post_date": "2021-08-12",
           "reaction": 0.00453
@@ -9118,7 +9158,7 @@
         {
           "date": "2021-11-03",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 11:39 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:39 ET (before the open)",
           "pre_date": "2021-11-02",
           "post_date": "2021-11-03",
           "reaction": -0.05032
@@ -9126,7 +9166,7 @@
         {
           "date": "2022-02-01",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 13:00 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 08:00 ET (before the open)",
           "pre_date": "2022-01-31",
           "post_date": "2022-02-01",
           "reaction": -0.03699
@@ -9134,7 +9174,7 @@
         {
           "date": "2022-05-03",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 12:01 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 08:01 ET (before the open)",
           "pre_date": "2022-05-02",
           "post_date": "2022-05-03",
           "reaction": 0.0222
@@ -9142,7 +9182,7 @@
         {
           "date": "2022-08-12",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 11:59 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:59 ET (before the open)",
           "pre_date": "2022-08-11",
           "post_date": "2022-08-12",
           "reaction": 0.07948
@@ -9150,7 +9190,7 @@
         {
           "date": "2022-11-02",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 12:00 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 08:00 ET (before the open)",
           "pre_date": "2022-11-01",
           "post_date": "2022-11-02",
           "reaction": -0.07935
@@ -9158,7 +9198,7 @@
         {
           "date": "2023-02-02",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 12:59 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:59 ET (before the open)",
           "pre_date": "2023-02-01",
           "post_date": "2023-02-02",
           "reaction": -0.00059
@@ -9166,7 +9206,7 @@
         {
           "date": "2023-05-02",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 11:59 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:59 ET (before the open)",
           "pre_date": "2023-05-01",
           "post_date": "2023-05-02",
           "reaction": 0.06298
@@ -9174,7 +9214,7 @@
         {
           "date": "2023-08-08",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 12:00 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 08:00 ET (before the open)",
           "pre_date": "2023-08-07",
           "post_date": "2023-08-08",
           "reaction": 0.06446
@@ -9182,7 +9222,7 @@
         {
           "date": "2023-11-02",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 12:00 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 08:00 ET (before the open)",
           "pre_date": "2023-11-01",
           "post_date": "2023-11-02",
           "reaction": 0.04855
@@ -9190,7 +9230,7 @@
         {
           "date": "2024-02-01",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 08:00; 8-K accepted 13:00 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 08:00 ET (before the open)",
           "pre_date": "2024-01-31",
           "post_date": "2024-02-01",
           "reaction": -0.01259
@@ -9198,7 +9238,7 @@
         {
           "date": "2024-05-08",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 12:00 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 08:00 ET (before the open)",
           "pre_date": "2024-05-07",
           "post_date": "2024-05-08",
           "reaction": -0.05413
@@ -9206,7 +9246,7 @@
         {
           "date": "2024-08-06",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 11:41 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:41 ET (before the open)",
           "pre_date": "2024-08-05",
           "post_date": "2024-08-06",
           "reaction": 0.0481
@@ -9214,7 +9254,7 @@
         {
           "date": "2024-11-05",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 12:58 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:58 ET (before the open)",
           "pre_date": "2024-11-04",
           "post_date": "2024-11-05",
           "reaction": 0.04131
@@ -9222,7 +9262,7 @@
         {
           "date": "2025-01-31",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 12:59 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:59 ET (before the open)",
           "pre_date": "2025-01-30",
           "post_date": "2025-01-31",
           "reaction": -0.00376
@@ -9230,7 +9270,7 @@
         {
           "date": "2025-05-01",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 11:58 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:58 ET (before the open)",
           "pre_date": "2025-04-30",
           "post_date": "2025-05-01",
           "reaction": -0.05936
@@ -9238,7 +9278,7 @@
         {
           "date": "2025-08-05",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 11:59 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:59 ET (before the open)",
           "pre_date": "2025-08-04",
           "post_date": "2025-08-05",
           "reaction": 0.0679
@@ -9246,7 +9286,7 @@
         {
           "date": "2025-11-04",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 12:59 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:59 ET (before the open)",
           "pre_date": "2025-11-03",
           "post_date": "2025-11-04",
           "reaction": 0.0076
@@ -9254,7 +9294,7 @@
         {
           "date": "2026-02-03",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 12:59 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:59 ET (before the open)",
           "pre_date": "2026-02-02",
           "post_date": "2026-02-03",
           "reaction": -0.06247
@@ -9262,7 +9302,7 @@
         {
           "date": "2026-04-30",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 11:59 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:59 ET (before the open)",
           "pre_date": "2026-04-29",
           "post_date": "2026-04-30",
           "reaction": -0.04212
@@ -9270,24 +9310,32 @@
         {
           "date": "2026-08-04",
           "time_of_day": "before_open",
-          "timing_source": "provider stamp 07:00; 8-K accepted 11:59 ET",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:59 ET (before the open)",
           "pre_date": "2026-08-03",
           "post_date": "2026-08-04",
           "reaction": 0.07036
+        },
+        {
+          "date": "2026-11-03",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 08:10 ET (before the open)",
+          "pre_date": "2026-11-02",
+          "post_date": "2026-11-03",
+          "reaction": -0.0025
         }
       ],
       "stats": {
         "n": 24,
-        "mean_abs": 0.03933,
+        "mean_abs": 0.03927,
         "median_abs": 0.04511,
         "max_abs": 0.07948,
         "max_date": "2022-08-12",
         "n_last8": 8,
         "median_abs_last8": 0.05074,
-        "mean_abs_last8": 0.04436
+        "mean_abs_last8": 0.03951
       },
       "source": "provider earnings calendar (yfinance Ticker.get_earnings_dates); dates are the provider's, estimated until confirmed",
-      "retrieved_at": "2026-10-06T06:31:00-04:00",
+      "retrieved_at": "2026-12-06T06:53:12-05:00",
       "history_years": 6
     },
     "CBOE": {
@@ -11408,9 +11456,9 @@
     },
     "APP": {
       "next": {
-        "date": "2026-11-04",
+        "date": "2027-02-10",
         "time_of_day": "after_close",
-        "provider_stamp": "2026-11-04T16:00:00"
+        "provider_stamp": "2027-02-10T16:00:00"
       },
       "history": [
         {
@@ -11588,20 +11636,28 @@
           "pre_date": "2026-08-05",
           "post_date": "2026-08-06",
           "reaction": -0.19658
+        },
+        {
+          "date": "2026-11-04",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:08 ET",
+          "pre_date": "2026-11-04",
+          "post_date": "2026-11-05",
+          "reaction": 0.3104
         }
       ],
       "stats": {
-        "n": 22,
-        "mean_abs": 0.17001,
-        "median_abs": 0.16658,
+        "n": 23,
+        "mean_abs": 0.17611,
+        "median_abs": 0.18486,
         "max_abs": 0.46265,
         "max_date": "2024-11-06",
         "n_last8": 8,
         "median_abs_last8": 0.15817,
-        "mean_abs_last8": 0.17573
+        "mean_abs_last8": 0.1567
       },
       "source": "provider earnings calendar (yfinance Ticker.get_earnings_dates); dates are the provider's, estimated until confirmed",
-      "retrieved_at": "2026-11-05T15:52:06-05:00",
+      "retrieved_at": "2026-12-06T06:53:12-05:00",
       "history_years": 6
     },
     "GE": {
@@ -13088,19 +13144,11 @@
     },
     "HIG": {
       "next": {
-        "date": "2026-10-26",
+        "date": "2027-01-28",
         "time_of_day": "after_close",
-        "provider_stamp": "2026-10-26T16:00:00"
+        "provider_stamp": "2027-01-28T16:00:00"
       },
       "history": [
-        {
-          "date": "2020-10-29",
-          "time_of_day": "after_close",
-          "timing_source": "provider stamp 16:00; 8-K accepted 16:24 ET",
-          "pre_date": "2020-10-29",
-          "post_date": "2020-10-30",
-          "reaction": -0.00439
-        },
         {
           "date": "2021-02-04",
           "time_of_day": "after_close",
@@ -13284,20 +13332,28 @@
           "pre_date": "2026-07-23",
           "post_date": "2026-07-24",
           "reaction": -0.0116
+        },
+        {
+          "date": "2026-10-26",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:07 ET",
+          "pre_date": "2026-10-26",
+          "post_date": "2026-10-27",
+          "reaction": -0.01788
         }
       ],
       "stats": {
         "n": 24,
-        "mean_abs": 0.02583,
+        "mean_abs": 0.02639,
         "median_abs": 0.02193,
         "max_abs": 0.07134,
         "max_date": "2024-07-25",
         "n_last8": 8,
-        "median_abs_last8": 0.02202,
-        "mean_abs_last8": 0.02637
+        "median_abs_last8": 0.01928,
+        "mean_abs_last8": 0.0201
       },
       "source": "provider earnings calendar (yfinance Ticker.get_earnings_dates); dates are the provider's, estimated until confirmed",
-      "retrieved_at": "2026-10-06T06:31:00-04:00",
+      "retrieved_at": "2026-12-06T06:53:12-05:00",
       "history_years": 6
     },
     "IT": {
@@ -13511,7 +13567,7 @@
         "mean_abs_last8": 0.11821
       },
       "source": "provider earnings calendar (yfinance Ticker.get_earnings_dates); dates are the provider's, estimated until confirmed",
-      "retrieved_at": "2026-11-13T08:13:24-05:00",
+      "retrieved_at": "2026-12-06T06:53:12-05:00",
       "history_years": 6
     },
     "MMM": {
@@ -14582,7 +14638,7 @@
         "mean_abs_last8": 0.08944
       },
       "source": "provider earnings calendar (yfinance Ticker.get_earnings_dates); dates are the provider's, estimated until confirmed",
-      "retrieved_at": "2026-11-11T08:10:12-05:00",
+      "retrieved_at": "2026-12-06T06:53:12-05:00",
       "history_years": 6
     },
     "WDC": {
@@ -17956,7 +18012,7 @@
         "mean_abs_last8": 0.10894
       },
       "source": "provider earnings calendar (yfinance Ticker.get_earnings_dates); dates are the provider's, estimated until confirmed",
-      "retrieved_at": "2026-11-18T00:10:02-05:00",
+      "retrieved_at": "2026-12-06T06:53:12-05:00",
       "history_years": 6
     },
     "DECK": {
@@ -19141,19 +19197,11 @@
     },
     "UHS": {
       "next": {
-        "date": "2026-10-27",
+        "date": "2027-02-24",
         "time_of_day": "after_close",
-        "provider_stamp": "2026-10-27T16:00:00"
+        "provider_stamp": "2027-02-24T16:00:00"
       },
       "history": [
-        {
-          "date": "2020-10-29",
-          "time_of_day": "after_close",
-          "timing_source": "provider stamp 16:00",
-          "pre_date": "2020-10-29",
-          "post_date": "2020-10-30",
-          "reaction": 0.03888
-        },
         {
           "date": "2021-02-25",
           "time_of_day": "after_close",
@@ -19337,20 +19385,28 @@
           "pre_date": "2026-07-27",
           "post_date": "2026-07-28",
           "reaction": 0.04337
+        },
+        {
+          "date": "2026-10-27",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 17:03 ET",
+          "pre_date": "2026-10-27",
+          "post_date": "2026-10-28",
+          "reaction": -0.02899
         }
       ],
       "stats": {
         "n": 24,
-        "mean_abs": 0.05246,
+        "mean_abs": 0.05205,
         "median_abs": 0.04708,
         "max_abs": 0.13126,
         "max_date": "2022-10-25",
         "n_last8": 8,
-        "median_abs_last8": 0.04708,
-        "mean_abs_last8": 0.05804
+        "median_abs_last8": 0.03818,
+        "mean_abs_last8": 0.04947
       },
       "source": "provider earnings calendar (yfinance Ticker.get_earnings_dates); dates are the provider's, estimated until confirmed",
-      "retrieved_at": "2026-10-28T15:52:20-04:00",
+      "retrieved_at": "2026-12-06T06:53:12-05:00",
       "history_years": 6
     },
     "SNDK": {
@@ -22535,7 +22591,7 @@
         "mean_abs_last8": 0.02839
       },
       "source": "provider earnings calendar (yfinance Ticker.get_earnings_dates); dates are the provider's, estimated until confirmed",
-      "retrieved_at": "2026-11-17T01:08:28-05:00",
+      "retrieved_at": "2026-12-06T06:53:12-05:00",
       "history_years": 6
     },
     "ZTS": {
@@ -23391,7 +23447,7 @@
         "mean_abs_last8": 0.01417
       },
       "source": "provider earnings calendar (yfinance Ticker.get_earnings_dates); dates are the provider's, estimated until confirmed",
-      "retrieved_at": "2026-11-11T23:31:42-05:00",
+      "retrieved_at": "2026-12-06T06:53:12-05:00",
       "history_years": 6
     },
     "FTNT": {
@@ -24676,6 +24732,434 @@
       },
       "source": "provider earnings calendar (yfinance Ticker.get_earnings_dates); dates are the provider's, estimated until confirmed",
       "retrieved_at": "2026-12-03T15:52:05-05:00",
+      "history_years": 6
+    },
+    "HAS": {
+      "next": {
+        "date": "2027-02-09",
+        "time_of_day": "before_open",
+        "provider_stamp": "2027-02-09T08:00:00"
+      },
+      "history": [
+        {
+          "date": "2021-02-08",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:02 ET (before the open)",
+          "pre_date": "2021-02-05",
+          "post_date": "2021-02-08",
+          "reaction": -0.04245
+        },
+        {
+          "date": "2021-04-27",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:44 ET (before the open)",
+          "pre_date": "2021-04-26",
+          "post_date": "2021-04-27",
+          "reaction": 0.01371
+        },
+        {
+          "date": "2021-07-26",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:46 ET (before the open)",
+          "pre_date": "2021-07-23",
+          "post_date": "2021-07-26",
+          "reaction": 0.12239
+        },
+        {
+          "date": "2021-10-26",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:40 ET (before the open)",
+          "pre_date": "2021-10-25",
+          "post_date": "2021-10-26",
+          "reaction": 0.03232
+        },
+        {
+          "date": "2022-02-07",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:53 ET (before the open)",
+          "pre_date": "2022-02-04",
+          "post_date": "2022-02-07",
+          "reaction": -0.0098
+        },
+        {
+          "date": "2022-04-19",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:13 ET (before the open)",
+          "pre_date": "2022-04-18",
+          "post_date": "2022-04-19",
+          "reaction": 0.0516
+        },
+        {
+          "date": "2022-07-19",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 07:00 ET (before the open)",
+          "pre_date": "2022-07-18",
+          "post_date": "2022-07-19",
+          "reaction": 0.00705
+        },
+        {
+          "date": "2022-10-18",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:40 ET (before the open)",
+          "pre_date": "2022-10-17",
+          "post_date": "2022-10-18",
+          "reaction": -0.0288
+        },
+        {
+          "date": "2023-02-16",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:57 ET (before the open)",
+          "pre_date": "2023-02-15",
+          "post_date": "2023-02-16",
+          "reaction": 0.00137
+        },
+        {
+          "date": "2023-04-27",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:43 ET (before the open)",
+          "pre_date": "2023-04-26",
+          "post_date": "2023-04-27",
+          "reaction": 0.14628
+        },
+        {
+          "date": "2023-08-03",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:46 ET (before the open)",
+          "pre_date": "2023-08-02",
+          "post_date": "2023-08-03",
+          "reaction": 0.01119
+        },
+        {
+          "date": "2023-10-26",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:57 ET (before the open)",
+          "pre_date": "2023-10-25",
+          "post_date": "2023-10-26",
+          "reaction": -0.11653
+        },
+        {
+          "date": "2024-02-13",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:53 ET (before the open)",
+          "pre_date": "2024-02-12",
+          "post_date": "2024-02-13",
+          "reaction": -0.01345
+        },
+        {
+          "date": "2024-04-24",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:47 ET (before the open)",
+          "pre_date": "2024-04-23",
+          "post_date": "2024-04-24",
+          "reaction": 0.11851
+        },
+        {
+          "date": "2024-07-25",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:57 ET (before the open)",
+          "pre_date": "2024-07-24",
+          "post_date": "2024-07-25",
+          "reaction": 0.03534
+        },
+        {
+          "date": "2024-10-24",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:53 ET (before the open)",
+          "pre_date": "2024-10-23",
+          "post_date": "2024-10-24",
+          "reaction": -0.06014
+        },
+        {
+          "date": "2025-02-20",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:40 ET (before the open)",
+          "pre_date": "2025-02-19",
+          "post_date": "2025-02-20",
+          "reaction": 0.12954
+        },
+        {
+          "date": "2025-04-24",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:46 ET (before the open)",
+          "pre_date": "2025-04-23",
+          "post_date": "2025-04-24",
+          "reaction": 0.14576
+        },
+        {
+          "date": "2025-07-23",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:38 ET (before the open)",
+          "pre_date": "2025-07-22",
+          "post_date": "2025-07-23",
+          "reaction": -0.00941
+        },
+        {
+          "date": "2025-10-23",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:45 ET (before the open)",
+          "pre_date": "2025-10-22",
+          "post_date": "2025-10-23",
+          "reaction": 0.03699
+        },
+        {
+          "date": "2026-02-10",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:35 ET (before the open)",
+          "pre_date": "2026-02-09",
+          "post_date": "2026-02-10",
+          "reaction": 0.07482
+        },
+        {
+          "date": "2026-05-13",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00",
+          "pre_date": "2026-05-13",
+          "post_date": "2026-05-14",
+          "reaction": 0.01744
+        },
+        {
+          "date": "2026-07-21",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:31 ET (before the open)",
+          "pre_date": "2026-07-20",
+          "post_date": "2026-07-21",
+          "reaction": 0.08812
+        },
+        {
+          "date": "2026-10-20",
+          "time_of_day": "before_open",
+          "timing_source": "EDGAR 8-K item 2.02 accepted 06:32 ET (before the open)",
+          "pre_date": "2026-10-19",
+          "post_date": "2026-10-20",
+          "reaction": 0.11199
+        }
+      ],
+      "stats": {
+        "n": 24,
+        "mean_abs": 0.05937,
+        "median_abs": 0.03972,
+        "max_abs": 0.14628,
+        "max_date": "2023-04-27",
+        "n_last8": 8,
+        "median_abs_last8": 0.08147,
+        "mean_abs_last8": 0.07676
+      },
+      "source": "provider earnings calendar (yfinance Ticker.get_earnings_dates); dates are the provider's, estimated until confirmed",
+      "retrieved_at": "2026-12-06T06:53:12-05:00",
+      "history_years": 6
+    },
+    "ISRG": {
+      "next": {
+        "date": "2027-01-21",
+        "time_of_day": "after_close",
+        "provider_stamp": "2027-01-21T16:00:00"
+      },
+      "history": [
+        {
+          "date": "2021-01-21",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:01 ET",
+          "pre_date": "2021-01-21",
+          "post_date": "2021-01-22",
+          "reaction": -0.06835
+        },
+        {
+          "date": "2021-04-20",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:01 ET",
+          "pre_date": "2021-04-20",
+          "post_date": "2021-04-21",
+          "reaction": 0.09896
+        },
+        {
+          "date": "2021-07-20",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:01 ET",
+          "pre_date": "2021-07-20",
+          "post_date": "2021-07-21",
+          "reaction": -0.01059
+        },
+        {
+          "date": "2021-10-19",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 14:00; 8-K accepted 14:51 ET",
+          "pre_date": "2021-10-19",
+          "post_date": "2021-10-20",
+          "reaction": 0.01041
+        },
+        {
+          "date": "2022-01-20",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:05 ET",
+          "pre_date": "2022-01-20",
+          "post_date": "2022-01-21",
+          "reaction": -0.07925
+        },
+        {
+          "date": "2022-04-21",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:08 ET",
+          "pre_date": "2022-04-21",
+          "post_date": "2022-04-22",
+          "reaction": -0.14336
+        },
+        {
+          "date": "2022-07-21",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:05 ET",
+          "pre_date": "2022-07-21",
+          "post_date": "2022-07-22",
+          "reaction": -0.0574
+        },
+        {
+          "date": "2022-10-18",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:06 ET",
+          "pre_date": "2022-10-18",
+          "post_date": "2022-10-19",
+          "reaction": 0.08987
+        },
+        {
+          "date": "2023-01-24",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:01 ET",
+          "pre_date": "2023-01-24",
+          "post_date": "2023-01-25",
+          "reaction": -0.05497
+        },
+        {
+          "date": "2023-04-18",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:01 ET",
+          "pre_date": "2023-04-18",
+          "post_date": "2023-04-19",
+          "reaction": 0.10877
+        },
+        {
+          "date": "2023-07-20",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:00 ET",
+          "pre_date": "2023-07-20",
+          "post_date": "2023-07-21",
+          "reaction": -0.03164
+        },
+        {
+          "date": "2023-10-19",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:04 ET",
+          "pre_date": "2023-10-19",
+          "post_date": "2023-10-20",
+          "reaction": -0.02392
+        },
+        {
+          "date": "2024-01-23",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:02 ET",
+          "pre_date": "2024-01-23",
+          "post_date": "2024-01-24",
+          "reaction": -0.00361
+        },
+        {
+          "date": "2024-04-18",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:04 ET",
+          "pre_date": "2024-04-18",
+          "post_date": "2024-04-19",
+          "reaction": -0.01688
+        },
+        {
+          "date": "2024-07-18",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:03 ET",
+          "pre_date": "2024-07-18",
+          "post_date": "2024-07-19",
+          "reaction": 0.09341
+        },
+        {
+          "date": "2024-10-17",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:02 ET",
+          "pre_date": "2024-10-17",
+          "post_date": "2024-10-18",
+          "reaction": 0.1001
+        },
+        {
+          "date": "2025-01-23",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:03 ET",
+          "pre_date": "2025-01-23",
+          "post_date": "2025-01-24",
+          "reaction": -0.04043
+        },
+        {
+          "date": "2025-04-22",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:03 ET",
+          "pre_date": "2025-04-22",
+          "post_date": "2025-04-23",
+          "reaction": 0.0192
+        },
+        {
+          "date": "2025-07-22",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:03 ET",
+          "pre_date": "2025-07-22",
+          "post_date": "2025-07-23",
+          "reaction": -0.01771
+        },
+        {
+          "date": "2025-10-21",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:03 ET",
+          "pre_date": "2025-10-21",
+          "post_date": "2025-10-22",
+          "reaction": 0.13893
+        },
+        {
+          "date": "2026-01-22",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:05 ET",
+          "pre_date": "2026-01-22",
+          "post_date": "2026-01-23",
+          "reaction": -0.00346
+        },
+        {
+          "date": "2026-04-21",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:09 ET",
+          "pre_date": "2026-04-21",
+          "post_date": "2026-04-22",
+          "reaction": 0.07164
+        },
+        {
+          "date": "2026-07-16",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:05 ET",
+          "pre_date": "2026-07-16",
+          "post_date": "2026-07-17",
+          "reaction": -0.14145
+        },
+        {
+          "date": "2026-10-20",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:05 ET",
+          "pre_date": "2026-10-20",
+          "post_date": "2026-10-21",
+          "reaction": -0.02256
+        }
+      ],
+      "stats": {
+        "n": 24,
+        "mean_abs": 0.06029,
+        "median_abs": 0.05618,
+        "max_abs": 0.14336,
+        "max_date": "2022-04-21",
+        "n_last8": 8,
+        "median_abs_last8": 0.0315,
+        "mean_abs_last8": 0.05692
+      },
+      "source": "provider earnings calendar (yfinance Ticker.get_earnings_dates); dates are the provider's, estimated until confirmed",
+      "retrieved_at": "2026-12-06T06:53:12-05:00",
       "history_years": 6
     }
   },
