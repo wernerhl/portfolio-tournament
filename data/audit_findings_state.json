@@ -1,81 +1,131 @@
 {
  "schema": 1,
  "cadence": "daily",
- "session_date": "2026-11-03",
- "session": "2026-11-03",
+ "session_date": "2026-12-04",
+ "session": "2026-12-04",
  "seeded_from": "the 56 committed versions of reports/audit_last.txt (2026-09-09..2026-11-03): first_seen is the first session of the unbroken run of reports carrying the check",
  "checks": {
   "book:holdings_age": {
    "severity": "HIGH",
    "first_seen": "2026-10-08",
-   "last_seen": "2026-11-03",
-   "age_sessions": 19,
+   "last_seen": "2026-12-04",
+   "age_sessions": 41,
    "n_lines": 1,
-   "detail": "holdings.json as_of 2026-09-30 is 24 sessions old (>5): confirm or re-export the account"
+   "detail": "holdings.json as_of 2026-09-30 is 46 sessions old (>5): confirm or re-export the account",
+   "issue": 52,
+   "chronic_flagged": true
+  },
+  "calendar:treasury_source": {
+   "severity": "HIGH",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "age_sessions": 1,
+   "n_lines": 1,
+   "detail": "3 tentative auction(s) past their announcement date and not announced in TA_WS: 2026-12-07 3Y (scheduled announcement 2026-12-03); 2026-12-08 10Y reopening (scheduled announcement 2026-12-03); 2026-12-10 30Y reopening (scheduled announcement 2026-12-03)"
   },
   "governance:coverage": {
    "severity": "HIGH",
    "first_seen": "2026-10-07",
-   "last_seen": "2026-11-03",
-   "age_sessions": 20,
-   "n_lines": 4,
-   "detail": "2_balanced: unclassified share 15% > 15%"
+   "last_seen": "2026-12-04",
+   "age_sessions": 42,
+   "n_lines": 5,
+   "detail": "1_cap_pres: unclassified share 58.3% > 15%"
   },
   "governance:review_overdue": {
    "severity": "HIGH",
    "first_seen": "2026-10-07",
-   "last_seen": "2026-11-03",
-   "age_sessions": 20,
-   "n_lines": 10,
-   "detail": "visibility override AMZN review_by 2026-08-13 passed (decay should be active)"
+   "last_seen": "2026-12-04",
+   "age_sessions": 42,
+   "n_lines": 9,
+   "detail": "visibility override AVGO review_by 2026-09-17 passed (decay should be active)",
+   "issue": 53,
+   "chronic_flagged": true
   },
   "nullguard": {
    "severity": "HIGH",
    "first_seen": "2026-10-30",
-   "last_seen": "2026-11-03",
-   "age_sessions": 3,
+   "last_seen": "2026-12-04",
+   "age_sessions": 25,
    "n_lines": 1,
-   "detail": "intraday.vvix is null; dependent safety checks must read IMPAIRED not false"
+   "detail": "intraday.vvix is null; dependent safety checks must read IMPAIRED not false",
+   "issue": 54,
+   "chronic_flagged": true
   },
   "options:captured_share": {
    "severity": "HIGH",
    "first_seen": "2026-10-07",
-   "last_seen": "2026-11-03",
-   "age_sessions": 20,
+   "last_seen": "2026-12-04",
+   "age_sessions": 42,
    "n_lines": 1,
-   "detail": "16 of the last 20 trading days captured (80% < 90%); missing: ['2026-10-07 push_failed', '2026-10-08 push_failed', '2026-10-12 no_run_in_window', '2026-11-02 no_run_in_window']"
+   "detail": "7 of the last 20 trading days captured (35% < 90%); missing: ['2026-11-09 no_run_in_window', '2026-11-16 no_run_in_window', '2026-11-17 no_run_in_window', '2026-11-18 no_run_in_window', '2026-11-19 no_run_in_window', '2026-11-23 no_run_in_window', '2026-11-24 no_run_in_window', '2026-11-25 no_run_in"
+  },
+  "options:lens_spot_stale": {
+   "severity": "HIGH",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "age_sessions": 1,
+   "n_lines": 1,
+   "detail": "held names whose lens spot is not the last session 2026-12-04: ['AVGO: provider 1-minute tape', 'BMNR: provider 1-minute tape', 'GEV: provider 1-minute tape', 'GOOG: provider 1-minute tape', 'NVDA: provider 1-minute tape']"
+  },
+  "options:vintage_missing": {
+   "severity": "HIGH",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "age_sessions": 1,
+   "n_lines": 1,
+   "detail": "no chain vintage for the last session 2026-12-04 (latest: 2026-12-03); reason no_run_in_window (first run of the day created 16:24 ET)"
   },
   "rates:stale": {
    "severity": "HIGH",
    "first_seen": "2026-10-07",
-   "last_seen": "2026-11-03",
-   "age_sessions": 20,
+   "last_seen": "2026-12-04",
+   "age_sessions": 42,
    "n_lines": 1,
-   "detail": "global-rates series older than their expected lag: ['us2: 2026-10-02 (22 business days behind 2026-11-03, allowed 2)', 'us10: 2026-10-02 (22 business days behind 2026-11-03, allowed 2)', 'us30: 2026-10-02 (22 business days behind 2026-11-03, allowed 2)', 'us_real10: 2026-10-02 (22 business days behi"
+   "detail": "global-rates series older than their expected lag: ['uk10: 2026-12-02 (2 business days behind 2026-12-04, allowed 1)', 'usdjpy: 2026-11-23 (9 business days behind 2026-12-04, allowed 6)']",
+   "issue": 55,
+   "chronic_flagged": true
+  },
+  "site:stale": {
+   "severity": "HIGH",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "age_sessions": 1,
+   "n_lines": 1,
+   "detail": "the live site serves session 2026-11-19 (383.7 h since its last publish); the last session is 2026-12-04 and one session behind (2026-12-03) is the most allowed"
+  },
+  "tournament:calendar": {
+   "severity": "CRITICAL",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "age_sessions": 1,
+   "n_lines": 1,
+   "detail": "earnings_dates.json: contains non-trading date 2026-12-06 (phantom session)"
   },
   "tournament:dead_columns": {
    "severity": "HIGH",
    "first_seen": "2026-10-07",
-   "last_seen": "2026-11-03",
-   "age_sessions": 20,
+   "last_seen": "2026-12-04",
+   "age_sessions": 42,
    "n_lines": 1,
-   "detail": "regime_v4_daily.csv: columns empty for last 5+ rows but populated earlier: ['p_7_20_random_forest', 'p_15_40_gradient_boost']"
+   "detail": "regime_v4_daily.csv: columns empty for last 5+ rows but populated earlier: ['p_7_20_random_forest', 'p_15_40_gradient_boost']",
+   "issue": 56,
+   "chronic_flagged": true
   },
-  "universe:stale_ticker": {
+  "tournament:freshness": {
    "severity": "HIGH",
-   "first_seen": "2026-10-08",
-   "last_seen": "2026-11-03",
-   "age_sessions": 19,
-   "n_lines": 1,
-   "detail": "universe names with no price bar in the last five sessions (2026-10-28..2026-11-03): ['AVB', 'CFLT', 'EA', 'PSKY', 'PSTG', 'WBD']"
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "age_sessions": 1,
+   "n_lines": 2,
+   "detail": "alert_state.json: max date 2026-11-19 is 10 sessions-old vs last session 2026-12-04 (written after the publish, so it trails the session being published; never blocking)"
   },
   "xfile:vol_single_source": {
    "severity": "HIGH",
    "first_seen": "2026-10-30",
-   "last_seen": "2026-11-03",
-   "age_sessions": 3,
+   "last_seen": "2026-12-04",
+   "age_sessions": 25,
    "n_lines": 1,
-   "detail": "intraday vix 18.57 vs canonical 20.83"
+   "detail": "intraday vix 21.65 vs canonical 21.67"
   }
  }
 }
