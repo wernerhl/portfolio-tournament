@@ -1,7 +1,7 @@
 // node --test scheduler/worker/test/
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { due, dispatch, etParts, ROUTES, DEPLOYERS } from "../src/index.js";
+import { due, dueUtc, dispatch, etParts, ROUTES, DEPLOYERS, UTC_ROUTES, CRON_ET, CRON_UTC, CRYPTO_REPO } from "../src/index.js";
 import { readFileSync } from "node:fs";
 
 const at = iso => new Date(iso);
@@ -87,4 +87,51 @@ test("no two Pages-deploying dispatches fall within 10 minutes of each other", (
   for (const r of ROUTES) if (DEPLOYERS.has(r.workflow)) for (const hm of r.et) { const [h, m] = hm.split(":").map(Number); mins.push([h * 60 + m, r.workflow, hm]); }
   mins.sort((a, b) => a[0] - b[0]);
   for (let i = 1; i < mins.length; i++) assert.ok(mins[i][0] - mins[i - 1][0] >= 10, `${mins[i - 1][1]} ${mins[i - 1][2]} and ${mins[i][1]} ${mins[i][2]}`);
+});
+
+// 6-Dec-2026: the crypto monitor's table (UTC, every day) on the second cron trigger
+test("crypto: the hourly job at :07 of every hour, weekends included; nothing at other minutes", () => {
+  const w = jobs => jobs.map(j => `${j.repo} ${j.workflow}`);
+  assert.deepEqual(w(dueUtc(at("2026-12-06T10:07:00Z"))), [`${CRYPTO_REPO} hourly.yml`]);      // a Sunday
+  assert.deepEqual(w(dueUtc(at("2026-12-07T23:07:00Z"))), [`${CRYPTO_REPO} hourly.yml`]);
+  assert.deepEqual(dueUtc(at("2026-12-07T23:25:00Z")), []);
+  assert.deepEqual(dueUtc(at("2026-12-07T13:40:00Z")), []);
+});
+
+test("crypto: daily at 01:25 UTC every day, weekly at 02:40 UTC on Sundays only; no inputs sent", () => {
+  assert.deepEqual(dueUtc(at("2026-12-08T01:25:00Z")), [{ repo: CRYPTO_REPO, workflow: "daily.yml", inputs: {} }]);
+  assert.deepEqual(dueUtc(at("2026-12-06T02:40:00Z")).map(j => j.workflow), ["weekly.yml"]);    // Sunday
+  assert.deepEqual(dueUtc(at("2026-12-07T02:40:00Z")), []);                                      // Monday
+});
+
+test("the two cron triggers are those of wrangler.toml, and each UTC route minute is in the second", () => {
+  const toml = readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8");
+  const crons = JSON.parse(toml.match(/crons = (\[[^\]]*\])/)[1]);
+  assert.deepEqual(crons, [CRON_ET, CRON_UTC]);
+  const minutes = new Set(CRON_UTC.split(" ")[0].split(",").map(Number));
+  for (const r of UTC_ROUTES) {
+    const ms = r.hourly !== undefined ? [r.hourly] : r.utc.map(hm => Number(hm.split(":")[1]));
+    for (const m of ms) assert.ok(minutes.has(m), `${r.workflow}: minute ${m} not in ${CRON_UTC}`);
+  }
+});
+
+test("dispatch to the crypto repository: its URL, and no inputs key when there are none", async () => {
+  const calls = [];
+  const f = async (url, init) => { calls.push({ url, init }); return { status: 204, text: async () => "" }; };
+  const r = await dispatch({ GH_TOKEN: "test-token-not-real" }, "hourly.yml", {}, f, async () => {}, CRYPTO_REPO);
+  assert.equal(r.ok, true);
+  assert.equal(calls[0].url, "https://api.github.com/repos/wernerhl/crypto-monitor/actions/workflows/hourly.yml/dispatches");
+  assert.deepEqual(JSON.parse(calls[0].init.body), { ref: "main" });
+});
+
+test("scheduled(): each trigger dispatches only its own table (a shared :40 minute does not double)", async () => {
+  const mod = await import("../src/index.js");
+  const sent = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { sent.push(url); return { status: 204, text: async () => "" }; };
+  try {
+    await mod.default.scheduled({ scheduledTime: Date.parse("2026-12-07T20:40:00Z"), cron: CRON_ET }, { GH_TOKEN: "t" }, {});
+    await mod.default.scheduled({ scheduledTime: Date.parse("2026-12-07T20:40:00Z"), cron: CRON_UTC }, { GH_TOKEN: "t" }, {});
+  } finally { globalThis.fetch = realFetch; }
+  assert.deepEqual(sent, ["https://api.github.com/repos/wernerhl/portfolio-tournament/actions/workflows/options_snapshot.yml/dispatches"]);
 });

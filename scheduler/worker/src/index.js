@@ -7,14 +7,21 @@
 // that matter; the routing below converts the scheduled time to America/New_York, so the table is
 // written in Eastern time and survives the daylight-saving changes without edits.
 //
-// Secret: GH_TOKEN, a fine-grained personal access token for wernerhl/portfolio-tournament only,
-// with Actions read-and-write and nothing else (docs/scheduling.md). Never committed.
+// Secret: GH_TOKEN, a fine-grained personal access token for wernerhl/portfolio-tournament and
+// wernerhl/crypto-monitor only, with Actions read-and-write and nothing else (docs/scheduling.md). Never committed.
 // Optional var: DOUBLE_DISPATCH_ON = "YYYY-MM-DD" dispatches the 15:40 options run twice on that
 // date (acceptance test 2: one vintage, one push, one "already written" exit).
 // Optional var: FORCE_MISS_ON = "YYYY-MM-DD" passes force_miss_date to that day's 16:05 check (acceptance
 // test 5: a [TEST] missed-snapshot issue opens at 16:05 ET; the next day's capture closes it).
 
 export const REPO = "wernerhl/portfolio-tournament";
+// 6-Dec-2026: the crypto monitor has the same problem. GitHub delivered 1 to 5 of its 24 hourly runs a day from
+// 6 November to 6 December, so its "hourly" tables were 5 to 20 hours old. The same Worker dispatches its jobs; the
+// token then needs Actions read-and-write on both repositories (docs/scheduling.md).
+export const CRYPTO_REPO = "wernerhl/crypto-monitor";
+// The two cron triggers of wrangler.toml. Each wakes its own table, so a minute both share (:40) dispatches once.
+export const CRON_ET = "0,5,10,20,40,46,50,52 13-21 * * mon-fri";
+export const CRON_UTC = "7,25,40 * * * *";
 
 // Eastern time → workflow file. Weekdays only; the workflows themselves exit on market holidays.
 export const ROUTES = [
@@ -29,6 +36,14 @@ export const ROUTES = [
   { workflow: "intraday_analytics.yml", et: ["10:10", "12:10", "14:10", "16:10"] },
   { workflow: "intraday.yml", et: ["09:50", "10:20", "10:50", "11:20", "11:50", "12:20", "12:50", "13:20", "13:50",
                                    "14:20", "14:50", "15:20", "15:50"] },
+];
+
+// UTC → crypto-monitor workflow, every day (the crypto market never closes). Times as in that repository's crons;
+// its workflows declare no inputs, so none are sent. `hourly: m` means minute m of every hour.
+export const UTC_ROUTES = [
+  { repo: CRYPTO_REPO, workflow: "hourly.yml", hourly: 7 },
+  { repo: CRYPTO_REPO, workflow: "daily.yml", utc: ["01:25"] },
+  { repo: CRYPTO_REPO, workflow: "weekly.yml", utc: ["02:40"], weekday: "Sun" },
 ];
 
 // Workflows that deploy GitHub Pages (the shared pages-deploy concurrency group).
@@ -62,8 +77,17 @@ export function due(when, routes = ROUTES, env = {}) {
   return jobs;
 }
 
-export async function dispatch(env, workflow, inputs, fetchImpl = fetch, sleep = ms => new Promise(r => setTimeout(r, ms))) {
-  const url = `https://api.github.com/repos/${REPO}/actions/workflows/${workflow}/dispatches`;
+// The crypto-monitor dispatches due at a scheduled instant (UTC, every day).
+export function dueUtc(when, routes = UTC_ROUTES) {
+  const hm = `${pad(when.getUTCHours())}:${pad(when.getUTCMinutes())}`;
+  const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][when.getUTCDay()];
+  return routes
+    .filter(r => (r.hourly !== undefined ? when.getUTCMinutes() === r.hourly : (r.utc || []).includes(hm)) && (!r.weekday || r.weekday === wd))
+    .map(r => ({ repo: r.repo, workflow: r.workflow, inputs: {} }));
+}
+
+export async function dispatch(env, workflow, inputs, fetchImpl = fetch, sleep = ms => new Promise(r => setTimeout(r, ms)), repo = REPO) {
+  const url = `https://api.github.com/repos/${repo}/actions/workflows/${workflow}/dispatches`;
   let last = null;
   for (let attempt = 1; attempt <= 3; attempt++) {
     const res = await fetchImpl(url, {
@@ -75,7 +99,7 @@ export async function dispatch(env, workflow, inputs, fetchImpl = fetch, sleep =
         "User-Agent": "portfolio-tournament-scheduler",
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ ref: "main", inputs }),
+      body: JSON.stringify(inputs && Object.keys(inputs).length ? { ref: "main", inputs } : { ref: "main" }),
     });
     if (res.status === 204) return { ok: true, status: 204, attempt };
     last = { ok: false, status: res.status, attempt, body: (await res.text()).slice(0, 300) };
@@ -88,10 +112,11 @@ export async function dispatch(env, workflow, inputs, fetchImpl = fetch, sleep =
 export default {
   async scheduled(controller, env, ctx) {
     const when = new Date(controller.scheduledTime);
-    const jobs = due(when, ROUTES, env);
+    // one table per cron trigger (6-Dec-2026): the Eastern-time table for the portfolio, the UTC table for crypto
+    const jobs = controller.cron === CRON_UTC ? dueUtc(when) : due(when, ROUTES, env).map(j => ({ repo: REPO, ...j }));
     for (const j of jobs) {
-      const r = await dispatch(env, j.workflow, j.inputs);
-      console.log(JSON.stringify({ scheduled: when.toISOString(), et: etParts(when), workflow: j.workflow, inputs: j.inputs, ...r }));
+      const r = await dispatch(env, j.workflow, j.inputs, fetch, undefined, j.repo);
+      console.log(JSON.stringify({ scheduled: when.toISOString(), cron: controller.cron, et: etParts(when), repo: j.repo, workflow: j.workflow, inputs: j.inputs, ...r }));
     }
   },
 };
