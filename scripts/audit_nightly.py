@@ -195,6 +195,11 @@ STATIC = {'backtest_equity_curves.csv','backtest_metrics.json','thesis_registry.
           # C1 / B2 evaluation artifacts (backtest window ends 2026-05; OOF eval reruns monthly)
           'backtest_equity_curves_gross.csv','v4_oof_predictions.csv'}
 NON_DAILY_CADENCE = {'static','on_change','weekly','monthly'}   # a served JSON's own declaration (order item 5)
+# 6-Dec-2026: files the nightly writes AFTER the referee and the publish (the Signal alerts step). At referee time they
+# hold the previous published session, so after a stall of more than five sessions they read CRITICAL and block the
+# very publish that would bring them current (alert_state.json was one of the blocking findings of the 4-December run).
+# They are still judged, at HIGH at most.
+POST_PUBLISH = {'alert_state.json','audit_findings_state.json'}
 DECLARED = ('session_date','as_of','asof','date','last_updated')  # authoritative freshness keys, in priority order
 def declared_date(obj):
     if isinstance(obj,dict):
@@ -237,6 +242,8 @@ def audit_dir(root, label, last_sess):
             continue
         if mx>last_sess and not is_trading_day(mx):
             add('CRITICAL',f'{label}:calendar',f'{name}: contains non-trading date {mx} (phantom session)')
+        elif age>1 and name in POST_PUBLISH:
+            add('HIGH',f'{label}:freshness',f'{name}: max date {mx} is {age} sessions-old vs last session {last_sess} (written after the publish, so it trails the session being published; never blocking)')
         elif age>1:
             add('CRITICAL' if age>5 else 'HIGH',f'{label}:freshness',f'{name}: max date {mx} is {age} sessions-old vs last session {last_sess}')
         # CSV-specific: gaps, phantoms, duplicates
@@ -463,6 +470,12 @@ def main(troot, sroot, today=None):
             can=T('vol_close_canonical.json'); vr=T('vol_regime.json'); it=T('intraday.json')
             for src,val,key in (('vol_regime',vr.get('curve',{}).get('spot_vix'),'vix'),('intraday',it.get('vix_now'),'vix')):
                 c=can.get(key)
+                # Nov-2026: intraday.vix_now is the LIVE print of the intraday file's session; the canonical value is the close
+                # of ITS session. When the intraday session is later (every morning after the nightly), the live print is not
+                # comparable (18.57 pre-market vs the 20.83 close of 3-Nov fired this daily): compare the intraday file's prior
+                # close instead, which compute_intraday.py takes from the canonical close of the previous session.
+                if src=='intraday' and str(it.get('session_date') or '')[:10]>str(can.get('session_date') or can.get('date') or '')[:10]:
+                    val=it.get('vix_prior'); src='intraday prior-close'
                 if c is not None and val is not None and abs(float(val)-float(c))>0.011: add('HIGH','xfile:vol_single_source',f'{src} vix {val} vs canonical {c}')
         else: add('HIGH','arch:canonical_close','vol_close_canonical.json absent (single-source fix not landed)')
     except Exception as _e:
@@ -542,7 +555,7 @@ def main(troot, sroot, today=None):
         td=T('thesis_daily.json'); dd=(td.get('days') or [td])[-1]
         for k,v in dd.get('tiers',{}).items():
             u=v.get('unclassified_share',0)
-            if u and u>0.15: add('HIGH','governance:coverage',f'{k}: unclassified share {u:.0%} > 15%')
+            if u and u>0.15: add('HIGH','governance:coverage',f'{k}: unclassified share {u:.1%} > 15%')
             ne=v.get('n_eff'); ex_=v.get('exposure_invested') or v.get('exposure')
             if ne and ex_ and isinstance(ex_,dict):
                 s=sum(ex_.values()); w=[x/s for x in ex_.values() if s]
@@ -700,6 +713,24 @@ def main(troot, sroot, today=None):
                     has_=d_ in vints
                     if e.get('status')=='captured' and not has_: add('HIGH','options:index',f'_index.json says {d_} captured but no vintage folder with _meta.json exists')
                     if e.get('status')=='missing' and has_: add('HIGH','options:index',f'_index.json says {d_} missing but its vintage exists (rerun vintage_index.py)')
+            # 6-Dec-2026: a vintage is immutable, so a window breach found after the fact has one remedy, an erratum
+            # (data/errata.json, file data/options/vintages/<date>/_meta.json): "excluded" on a ticker's chain (the
+            # readers in options_common skip it) or a corrected stamp. A breach every stamp of which an erratum covers
+            # is reported (INFO) and no longer blocks; an uncovered one stays CRITICAL. Before this, the 16:00:06 ET GEV
+            # chain of the 20 November vintage blocked the publish of every session from 20 November to 4 December.
+            _ocov={}
+            try:
+                import errata as _er_o
+                for e_ in _er_o.entries():
+                    f_=str(e_.get('file') or '')
+                    if not f_.startswith('data/options/vintages/'): continue
+                    vd_=f_.split('/')[3][:10]; fld_=str(e_.get('field') or '')
+                    if e_.get('corrected')=='excluded' and e_.get('ticker'): nm_=f"{str(e_['ticker']).upper()}.written_at"
+                    elif fld_ in ('pulled_at','completed_at'): nm_=fld_
+                    else: continue
+                    _ocov.setdefault(vd_,{})[nm_]=e_.get('id')
+            except Exception as _e:
+                add('MEDIUM','options:snapshot_errata',f'errata could not be read for the window check ({type(_e).__name__})')
             for v_ in vints:
                 meta_v=json.load(open(os.path.join(vroot,v_,'_meta.json')))
                 kind_v=str(meta_v.get('snapshot_kind',''))
@@ -714,8 +745,12 @@ def main(troot, sroot, today=None):
                         continue
                     ts_=str(ts_); hm_=(int(ts_[11:13]),int(ts_[14:16])) if len(ts_)>=16 else None
                     if ts_[:10]!=v_ or not hm_ or not ((15,30)<=hm_<(16,0)): bad_.append(f'{nm_} {ts_[:16]}')
-                if bad_ or not is_trading_day(to_date(v_)):
-                    add('CRITICAL','options:snapshot_window',f'vintage {v_} has timestamps outside 15:30–16:00 ET on its trading day: {bad_[:4]} (an after-hours pull is prohibited)')
+                cov_=_ocov.get(v_,{})
+                unc_=[b for b in bad_ if b.split(' ')[0] not in cov_]
+                if unc_ or not is_trading_day(to_date(v_)):
+                    add('CRITICAL','options:snapshot_window',f'vintage {v_} has timestamps outside 15:30–16:00 ET on its trading day: {(unc_ or bad_)[:4]} (an after-hours pull is prohibited)')
+                elif bad_:
+                    add('INFO','options:snapshot_window_errata',f'vintage {v_}: {bad_[:4]} outside 15:30–16:00 ET, covered by {sorted(set(cov_.values()))} (the chains are excluded; the file stays as written)')
             if vints:
                 vd=os.path.join(vroot,vints[-1]); mp=os.path.join(vd,'_meta.json')
                 meta=json.load(open(mp)) if os.path.exists(mp) else {}
@@ -1058,6 +1093,17 @@ def main(troot, sroot, today=None):
             nod_+=[k for k,v in ((g_.get('panel_b') or {}).get('current') or {}).items() if not v.get('date')]
             nod_+=[x.get('id') for grp in ('worsening','reversal') for x in ((g_.get('panel_e') or {}).get(grp) or []) if not x.get('as_of')]
             if nod_: add('HIGH','rates:as_of',f'global-rates values shown without their as-of date: {nod_[:8]}')
+            # 6-Dec-2026: the panels' own date against the series'. build_global_rates.py crashed on every run from early
+            # October (a served-file stamp in series_meta.json) while the series kept updating, and the panels stayed at
+            # 6 October with no finding.
+            try:
+                gm2_=json.load(open(gm_p)) if os.path.exists(gm_p) else {}
+                s_asof_=max((str(v.get('as_of') or '')[:10] for v in gm2_.values() if isinstance(v,dict)), default='')
+                p_asof_=str(g_.get('as_of') or '')[:10]
+                if s_asof_ and (not p_asof_ or (to_date(s_asof_)-to_date(p_asof_)).days>3):
+                    add('HIGH','rates:panels_stale',f'global_rates.json as_of {p_asof_ or "missing"} while the newest series is as of {s_asof_}: the panel build did not run (build_global_rates.py)')
+            except Exception as _e:
+                add('MEDIUM','rates:panels_stale',f'check could not run ({type(_e).__name__}: {str(_e)[:80]})')
             txt_=json.dumps(g_).lower()
             for neg_ in ('no forecast and no recommendation','no recommendation','not a recommendation','no forecast','not a forecast'):
                 txt_=txt_.replace(neg_,'')                   # the panels' own disclaimers
@@ -1300,6 +1346,15 @@ def main(troot, sroot, today=None):
             _px=_pd3.read_parquet(_pp); _px.index=_pd3.to_datetime(_px.index); _last5=_px.index[-5:]
             _stale=[t for t in _uni if t not in _px.columns or _px.loc[_last5,t].isna().all()]
             if _stale: add('HIGH','universe:stale_ticker',f'universe names with no price bar in the last five sessions ({_last5[0].date()}..{_last5[-1].date()}): {_stale[:12]}')
+            # Nov-2026: names retired from the live universe (data/universe_retired.json, build_universe.py). A retired name
+            # that prints a bar again was a provider gap, not a delisting: HIGH, put it back. Unconfirmed causes: MEDIUM.
+            _rp=os.path.join(troot,'universe_retired.json')
+            if os.path.exists(_rp):
+                _ret=(json.load(open(_rp)).get('names') or {})
+                _back=[t for t in _ret if t in _px.columns and _px.loc[_last5,t].notna().any()]
+                if _back: add('HIGH','universe:retired_trading',f'retired names with a price bar in the last five sessions (provider gap, not a delisting? remove them from data/universe_retired.json): {_back[:12]}')
+                _unv=sorted(t for t,v in _ret.items() if not v.get('verified'))
+                if _unv: add('MEDIUM','universe:retired_unverified',f'retired names whose cause (delisting, acquisition, symbol change) is unconfirmed: {_unv[:12]}')
         _mp=os.path.join(troot,'analyst','sp500_membership_history.parquet'); _tc=os.path.join(troot,'analyst','ticker_changes.csv')
         if _uni and os.path.exists(_mp):
             _mem=_pd3.read_parquet(_mp); _lastm=_mem['month_end'].max(); _cur=set(_mem[_mem['month_end']==_lastm]['ticker_current' if 'ticker_current' in _mem.columns else 'ticker'])
@@ -1309,7 +1364,8 @@ def main(troot, sroot, today=None):
             if 'ticker_current' not in _mem.columns: _cur={_tmap.get(t,t) for t in _cur}      # H1: ticker_current is bounded by date and company; the CSV map is not
             _um=json.load(open(os.path.join(troot,'universe_meta.json'))) if os.path.exists(os.path.join(troot,'universe_meta.json')) else {}
             _dropped={str(d.get('class','')).upper() for d in ((_um.get('share_class_collapse') or {}).get('dropped') or [])}
-            _miss=sorted(t for t in _cur if t not in set(_uni) and t not in _dropped)
+            _retired=set((json.load(open(os.path.join(troot,'universe_retired.json'))).get('names') or {})) if os.path.exists(os.path.join(troot,'universe_retired.json')) else set()
+            _miss=sorted(t for t in _cur if t not in set(_uni) and t not in _dropped and t not in _retired)   # retired names: universe:retired_*
             if _miss: add('INFO','universe:index_gap',f'{len(_miss)} current index members (as of {str(_lastm)[:10]}) not in the universe; listed for the owner, never added by the pipeline: {_miss}')
     except Exception as _e: add('MEDIUM','universe:check',f'universe checks could not run ({type(_e).__name__}: {str(_e)[:80]})')
     # ---------- H1 (third follow-up, 7-Oct-2026): a current symbol listed twice in one month-end of the membership file

@@ -78,14 +78,26 @@ def now_et(now: datetime | None = None) -> datetime:
     return (now or datetime.now(timezone.utc)).astimezone(ZoneInfo("America/New_York"))
 
 
-def require_trading_day(job: str) -> str:
+def require_trading_day(job: str, honor_publish_session: bool = True) -> str:
     """SEPT AUDIT [2]: the gate for EVERY job that writes data/. On a
     non-trading ET day it prints the standard line and exits 0 — writing
     nothing. Returns the ET date when trading. `--allow-non-trading` on argv
-    bypasses it for manual analysis runs (never passed in CI)."""
+    bypasses it for manual analysis runs (never passed in CI).
+
+    6-Dec-2026: inside the nightly, update_daily's run guard has already decided. It runs the sub-scripts on a
+    non-trading day only when the last completed session is unpublished, and it exports that session as
+    PUBLISH_SESSION. The gate then lets the job run for that session (and returns it). Before this, the 5-Oct
+    weekend repair stopped at update_daily: every sub-script still exited here on the wall-clock day, so a Friday
+    session missed on Friday night stayed unpublished all weekend (5 December: four retries, nothing computed).
+    The intraday bot passes honor_publish_session=False: it is about the live session only."""
+    import os
     import sys
     d = now_et().strftime("%Y-%m-%d")
     if not is_trading_day(d) and "--allow-non-trading" not in sys.argv:
+        pub = (os.environ.get("PUBLISH_SESSION") or "").strip()[:10]
+        if honor_publish_session and pub and is_trading_day(pub) and pub < d:
+            print(f"[{job}] market closed today ({d}); running for the unpublished session {pub} (PUBLISH_SESSION)", flush=True)
+            return pub
         print(f"[{job}] market closed, nothing to do ({d})", flush=True)
         sys.exit(0)
     return d

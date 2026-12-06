@@ -300,15 +300,43 @@ def captured_sessions() -> list[str]:
     return [s for s in vintage_sessions() if s not in missing and (vintage_dir(s) / "_meta.json").exists()]
 
 
+def excluded_chains() -> dict[str, set[str]]:
+    """{session: {tickers}} whose chains an erratum excludes (6-Dec-2026). A vintage is immutable, so a chain that
+    breaks the rules (written after 16:00 ET: GEV on 20 November) keeps its bytes and its _meta.json entry; the
+    erratum in data/errata.json (file data/options/vintages/<session>/_meta.json, corrected "excluded") takes it
+    out of every reader below, so no lens, archive or hedge figure is computed from it."""
+    ep = REPO / "data" / "errata.json"
+    if not ep.exists():
+        return {}
+    try:
+        es = json.loads(ep.read_text()).get("entries") or []
+    except ValueError:
+        return {}
+    out: dict[str, set[str]] = {}
+    for e in es:
+        f = str(e.get("file") or "")
+        if f.startswith("data/options/vintages/") and e.get("corrected") == "excluded" and e.get("ticker"):
+            out.setdefault(f.split("/")[3][:10], set()).add(str(e["ticker"]).upper())
+    return out
+
+
 def load_vintage(session: str) -> dict[str, pd.DataFrame]:
     d = vintage_dir(session)
     out = {}
+    skip = excluded_chains().get(str(session)[:10], set())
     if d.exists():
         for p in sorted(d.glob("*.parquet")):
+            if p.stem.upper() in skip:
+                continue
             out[p.stem] = pd.read_parquet(p)
     return out
 
 
 def vintage_meta(session: str) -> dict:
     p = vintage_dir(session) / "_meta.json"
-    return json.loads(p.read_text()) if p.exists() else {}
+    meta = json.loads(p.read_text()) if p.exists() else {}
+    skip = excluded_chains().get(str(session)[:10], set())
+    if skip and isinstance(meta.get("tickers"), dict):
+        meta["tickers"] = {k: v for k, v in meta["tickers"].items() if k.upper() not in skip}
+        meta["excluded_by_errata"] = sorted(skip)
+    return meta
