@@ -321,7 +321,9 @@ def main() -> int:
              "jp10": {"value": r4(st.latest("jp10")[1]), "date": str(st.latest("jp10")[0].date())},
              "brent_front": {"value": r4(st.latest("brent_front")[1]), "date": str(st.latest("brent_front")[0].date()), "label": "front-month future (price provider), same-day value"},
              "weak_auctions_today": [r for r in pc["last"] if r.get("weak") and r["date"] == today]}
-    as_of = max((v.get("as_of") or "") for v in st.meta.values()) or today
+    # 6-Dec-2026: skip the served-file stamp ("cadence", "session_date") that update_daily adds to series_meta.json;
+    # it crashed this line on every run, so global_rates.json stayed at the 6 October session
+    as_of = max(((v.get("as_of") or "") for v in st.meta.values() if isinstance(v, dict)), default="") or today
     payload = {"cadence": "daily", "as_of": as_of, "computed_at": datetime.now().astimezone().isoformat(timespec="seconds"),
                "order": "Execution Order: Global Rates Panels on the Bonds Page (6 October 2026)",
                "note": "descriptive: levels, changes and fixed-rule conditions; no forecast and no recommendation",

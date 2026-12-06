@@ -655,7 +655,9 @@ def main() -> int:
     ap.add_argument("--allow-non-trading", action="store_true")
     args = ap.parse_args()
     rules = load_rules()
-    session = args.session or last_completed_session()
+    # 6-Dec-2026: the session the nightly publishes (update_daily's run guard). A run that started before 16:15 ET
+    # and reached the brief after it (4 December: 14:27 → 16:17 ET) asked for the new session and exited 1.
+    session = args.session or os.environ.get("PUBLISH_SESSION") or last_completed_session()
     payload = facts_payload(session, rules)
     color, fired = evaluate_rules(payload, rules)
     if args.validate_text is not None:

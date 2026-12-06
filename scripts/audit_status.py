@@ -17,6 +17,8 @@ from datetime import datetime
 from pathlib import Path
 
 LINE = re.compile(r"^\[(CRITICAL|HIGH|MEDIUM|INFO)\s*\]\s+(\S+)\s+(.*)$")
+PRESERVE_NEW = Path("analyst") / "snapshots"                   # relative to --restore-dir (6-Dec-2026)
+KEEP_NAME = re.compile(r"^20\d\d-\d\d-\d\d\.json$")         # the session files, never _index.json
 
 
 def main() -> int:
@@ -78,9 +80,29 @@ def main() -> int:
     }
 
     if crit:
-        # Served files back to the last good commit; ONLY status.json changes.
+        # Served files back to the last good commit; ONLY status.json changes — and, from 6-Dec-2026, the session's
+        # NEW analyst snapshot file. That file is a write-once capture of the provider's estimates at that moment (one
+        # writer per session, immutable, never served as a computed figure); it cannot be taken again later, and the
+        # restore deleted it on the blocked nights of 21 November to 5 December 2026. Only files that did not exist
+        # before are kept; an existing snapshot that changed is still restored (immutability), and the index is
+        # restored and rebuilt by the next nightly from the files present.
+        keep = {}
+        try:
+            out = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "--", str(restore / PRESERVE_NEW)],
+                                 cwd=repo, capture_output=True, text=True, check=False).stdout.split()
+            for rel in out:
+                if KEEP_NAME.match(Path(rel).name):
+                    keep[rel] = (repo / rel).read_bytes()
+        except Exception as e:  # noqa: BLE001
+            print(f"::warning::new analyst snapshots could not be set aside ({type(e).__name__}); the restore removes them")
+            keep = {}
         subprocess.run(["git", "checkout", "--", str(restore)], cwd=repo, check=False)
         subprocess.run(["git", "clean", "-fdq", str(restore)], cwd=repo, check=False)
+        for rel, body in keep.items():
+            (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+            (repo / rel).write_bytes(body)
+        if keep:
+            print(f"audit: kept {len(keep)} new analyst snapshot file(s) through the restore: {sorted(keep)}")
 
     prev = {}
     try:

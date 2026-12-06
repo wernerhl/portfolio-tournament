@@ -195,6 +195,11 @@ STATIC = {'backtest_equity_curves.csv','backtest_metrics.json','thesis_registry.
           # C1 / B2 evaluation artifacts (backtest window ends 2026-05; OOF eval reruns monthly)
           'backtest_equity_curves_gross.csv','v4_oof_predictions.csv'}
 NON_DAILY_CADENCE = {'static','on_change','weekly','monthly'}   # a served JSON's own declaration (order item 5)
+# 6-Dec-2026: files the nightly writes AFTER the referee and the publish (the Signal alerts step). At referee time they
+# hold the previous published session, so after a stall of more than five sessions they read CRITICAL and block the
+# very publish that would bring them current (alert_state.json was one of the blocking findings of the 4-December run).
+# They are still judged, at HIGH at most.
+POST_PUBLISH = {'alert_state.json','audit_findings_state.json'}
 DECLARED = ('session_date','as_of','asof','date','last_updated')  # authoritative freshness keys, in priority order
 def declared_date(obj):
     if isinstance(obj,dict):
@@ -237,6 +242,8 @@ def audit_dir(root, label, last_sess):
             continue
         if mx>last_sess and not is_trading_day(mx):
             add('CRITICAL',f'{label}:calendar',f'{name}: contains non-trading date {mx} (phantom session)')
+        elif age>1 and name in POST_PUBLISH:
+            add('HIGH',f'{label}:freshness',f'{name}: max date {mx} is {age} sessions-old vs last session {last_sess} (written after the publish, so it trails the session being published; never blocking)')
         elif age>1:
             add('CRITICAL' if age>5 else 'HIGH',f'{label}:freshness',f'{name}: max date {mx} is {age} sessions-old vs last session {last_sess}')
         # CSV-specific: gaps, phantoms, duplicates
@@ -706,6 +713,24 @@ def main(troot, sroot, today=None):
                     has_=d_ in vints
                     if e.get('status')=='captured' and not has_: add('HIGH','options:index',f'_index.json says {d_} captured but no vintage folder with _meta.json exists')
                     if e.get('status')=='missing' and has_: add('HIGH','options:index',f'_index.json says {d_} missing but its vintage exists (rerun vintage_index.py)')
+            # 6-Dec-2026: a vintage is immutable, so a window breach found after the fact has one remedy, an erratum
+            # (data/errata.json, file data/options/vintages/<date>/_meta.json): "excluded" on a ticker's chain (the
+            # readers in options_common skip it) or a corrected stamp. A breach every stamp of which an erratum covers
+            # is reported (INFO) and no longer blocks; an uncovered one stays CRITICAL. Before this, the 16:00:06 ET GEV
+            # chain of the 20 November vintage blocked the publish of every session from 20 November to 4 December.
+            _ocov={}
+            try:
+                import errata as _er_o
+                for e_ in _er_o.entries():
+                    f_=str(e_.get('file') or '')
+                    if not f_.startswith('data/options/vintages/'): continue
+                    vd_=f_.split('/')[3][:10]; fld_=str(e_.get('field') or '')
+                    if e_.get('corrected')=='excluded' and e_.get('ticker'): nm_=f"{str(e_['ticker']).upper()}.written_at"
+                    elif fld_ in ('pulled_at','completed_at'): nm_=fld_
+                    else: continue
+                    _ocov.setdefault(vd_,{})[nm_]=e_.get('id')
+            except Exception as _e:
+                add('MEDIUM','options:snapshot_errata',f'errata could not be read for the window check ({type(_e).__name__})')
             for v_ in vints:
                 meta_v=json.load(open(os.path.join(vroot,v_,'_meta.json')))
                 kind_v=str(meta_v.get('snapshot_kind',''))
@@ -720,8 +745,12 @@ def main(troot, sroot, today=None):
                         continue
                     ts_=str(ts_); hm_=(int(ts_[11:13]),int(ts_[14:16])) if len(ts_)>=16 else None
                     if ts_[:10]!=v_ or not hm_ or not ((15,30)<=hm_<(16,0)): bad_.append(f'{nm_} {ts_[:16]}')
-                if bad_ or not is_trading_day(to_date(v_)):
-                    add('CRITICAL','options:snapshot_window',f'vintage {v_} has timestamps outside 15:30–16:00 ET on its trading day: {bad_[:4]} (an after-hours pull is prohibited)')
+                cov_=_ocov.get(v_,{})
+                unc_=[b for b in bad_ if b.split(' ')[0] not in cov_]
+                if unc_ or not is_trading_day(to_date(v_)):
+                    add('CRITICAL','options:snapshot_window',f'vintage {v_} has timestamps outside 15:30–16:00 ET on its trading day: {(unc_ or bad_)[:4]} (an after-hours pull is prohibited)')
+                elif bad_:
+                    add('INFO','options:snapshot_window_errata',f'vintage {v_}: {bad_[:4]} outside 15:30–16:00 ET, covered by {sorted(set(cov_.values()))} (the chains are excluded; the file stays as written)')
             if vints:
                 vd=os.path.join(vroot,vints[-1]); mp=os.path.join(vd,'_meta.json')
                 meta=json.load(open(mp)) if os.path.exists(mp) else {}
@@ -1064,6 +1093,17 @@ def main(troot, sroot, today=None):
             nod_+=[k for k,v in ((g_.get('panel_b') or {}).get('current') or {}).items() if not v.get('date')]
             nod_+=[x.get('id') for grp in ('worsening','reversal') for x in ((g_.get('panel_e') or {}).get(grp) or []) if not x.get('as_of')]
             if nod_: add('HIGH','rates:as_of',f'global-rates values shown without their as-of date: {nod_[:8]}')
+            # 6-Dec-2026: the panels' own date against the series'. build_global_rates.py crashed on every run from early
+            # October (a served-file stamp in series_meta.json) while the series kept updating, and the panels stayed at
+            # 6 October with no finding.
+            try:
+                gm2_=json.load(open(gm_p)) if os.path.exists(gm_p) else {}
+                s_asof_=max((str(v.get('as_of') or '')[:10] for v in gm2_.values() if isinstance(v,dict)), default='')
+                p_asof_=str(g_.get('as_of') or '')[:10]
+                if s_asof_ and (not p_asof_ or (to_date(s_asof_)-to_date(p_asof_)).days>3):
+                    add('HIGH','rates:panels_stale',f'global_rates.json as_of {p_asof_ or "missing"} while the newest series is as of {s_asof_}: the panel build did not run (build_global_rates.py)')
+            except Exception as _e:
+                add('MEDIUM','rates:panels_stale',f'check could not run ({type(_e).__name__}: {str(_e)[:80]})')
             txt_=json.dumps(g_).lower()
             for neg_ in ('no forecast and no recommendation','no recommendation','not a recommendation','no forecast','not a forecast'):
                 txt_=txt_.replace(neg_,'')                   # the panels' own disclaimers

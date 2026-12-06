@@ -122,9 +122,36 @@
    "ledger_id": null,
    "added": "2026-10-08",
    "sha256": "e80271bbeac418ec4d6fb3f18e60cdda5550cff1f0d4892f242cdf21775955e4"
+  },
+  {
+   "id": "erratum-2026-11-20-options-1",
+   "file": "data/options/vintages/2026-11-20/_meta.json",
+   "tier": "options",
+   "date": "2026-11-20",
+   "field": "tickers.GEV",
+   "ticker": "GEV",
+   "published": "GEV chain written at 2026-11-20T16:00:06-05:00",
+   "corrected": "excluded",
+   "reason": "the pull began at 15:59:59 ET and the chain was written at 16:00:06 ET, after the 15:30-16:00 ET snapshot window (after-hours quotes are prohibited); the vintage keeps its bytes and its _meta.json entry, and every options reader (scripts/options/options_common.py) skips the chain",
+   "ledger_id": "mistake-2026-12-06-1",
+   "added": "2026-12-06",
+   "sha256": "ecbf9cff6d3704ed43929de3c389a11f08044ca55d9f7b4ecc2dc298935c96e1"
+  },
+  {
+   "id": "erratum-2026-11-20-options-2",
+   "file": "data/options/vintages/2026-11-20/_meta.json",
+   "tier": "options",
+   "date": "2026-11-20",
+   "field": "completed_at",
+   "published": "2026-11-20T16:00:06-05:00",
+   "corrected": "2026-11-20T15:59:59-05:00",
+   "reason": "completed_at records the GEV write that erratum-2026-11-20-options-1 excludes; the vintage's remaining 18 chains were complete when FTNT was written at 15:59:59 ET; pulled_at (15:58:47 ET) and those 18 written_at stamps are inside the window",
+   "ledger_id": "mistake-2026-12-06-1",
+   "added": "2026-12-06",
+   "sha256": "3b499be2e06af6895612a1d02c25844f0a721f30faa709cfe1e1fdc11c96899e"
   }
  ],
  "cadence": "static",
  "note": "append-only: one entry per wrong published value; the published file keeps its bytes and every computation reading it applies the corrected value (scripts/errata.py)",
- "as_of": "2026-10-08"
+ "as_of": "2026-12-06"
 }

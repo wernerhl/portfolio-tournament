@@ -230,6 +230,7 @@ def main() -> int:
             "risk_free": r, "risk_free_date": r_date, "iv_method": "Black-Scholes inversion, Brent on [0.01, 5.0]; provider IV field not stored",
             "quote_rule": "bid-ask mid where both positive, else last (flagged)", "closes_provenance": prov, "tickers": {}}
     written, failed = [], []
+    last_write = None
     for i, tk in enumerate(tks):
         if not in_window(now_et()):
             failed += [f"{t}: window closed" for t in tks[i:]]
@@ -244,6 +245,15 @@ def main() -> int:
         df, info = pull_chain(tk, session, spot, r, q, args.max_days)
         if df.empty:
             failed.append(f"{tk}: {info.get('error', 'empty chain')}"); continue
+        # 6-Dec-2026: the window is checked again when the chain is in hand. The check above runs before the pull,
+        # and a pull takes seconds: on 20 November the GEV pull began at 15:59:59 and was written at 16:00:06, the referee
+        # raised options:snapshot_window (CRITICAL) on the immutable vintage, and the nightly could not publish for
+        # eleven sessions. A chain that arrives at or after 16:00:00 ET is dropped, never written.
+        t_w = now_et()
+        if not in_window(t_w):
+            failed += [f"{tk}: window closed during the pull ({t_w.strftime('%H:%M:%S')} ET)"] + [f"{t}: window closed" for t in tks[i + 1:]]
+            log(f"16:00 ET reached during the {tk} pull: dropped, {len(tks) - i - 1} tickers not pulled")
+            break
         out = tmp / f"{tk}.parquet"
         df.to_parquet(out, index=False)
         sha = hashlib.sha256(out.read_bytes()).hexdigest()      # the immutability record the referee re-checks
@@ -252,7 +262,8 @@ def main() -> int:
         meta["tickers"][tk] = {"roles": uni.get(tk, []), "spot": spot, "spot_source": spot_src, "q": q, "q_source": q_src,
                                "n_expiries": info["n_expiries"], "n_strikes": int(len(df)), "n_iv": n_iv,
                                "front_live_quote_share": live_share, "expiries": sorted(df.expiry.unique().tolist()),
-                               "sha256": sha, "written_at": now_et().isoformat(timespec="seconds")}
+                               "sha256": sha, "written_at": t_w.isoformat(timespec="seconds")}
+        last_write = t_w
         written.append(tk)
         log(f"  {tk:5} spot {spot:9.2f} ({spot_src}) · {info['n_expiries']} expiries · {len(df)} strikes · iv {n_iv} · front live-quote {live_share if live_share is None else round(live_share, 2)}")
     for f_ in failed:
@@ -260,7 +271,9 @@ def main() -> int:
     if not written:
         shutil.rmtree(tmp, ignore_errors=True)
         set_outcome("provider_error", f"no chain pulled for {session} ({len(failed)} failures); nothing written"); return 1
-    meta["completed_at"] = now_et().isoformat(timespec="seconds")
+    # completed_at: the moment the vintage's data was complete (its last chain written), inside the window by
+    # construction; the bookkeeping after it can tick past 16:00:00 (6-Dec-2026)
+    meta["completed_at"] = (last_write or now_et()).isoformat(timespec="seconds")
     meta["failed"] = failed
     (tmp / "_meta.json").write_text(json.dumps(meta, indent=2))       # written last: its presence marks the vintage complete
     if final.exists():

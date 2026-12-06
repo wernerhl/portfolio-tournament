@@ -1,6 +1,6 @@
 {
  "cadence": "on_change",
- "as_of": "2026-11-04",
+ "as_of": "2026-12-06",
  "note": "Names taken out of the live universe (data/universe.txt) by scripts/build_universe.py because the price provider has served no bar for them. Their price history stays in data/source/prices_daily.parquet (the store keeps every column, so the backtest is unchanged) and the store keeps requesting them: the referee raises HIGH universe:retired_trading if a retired name prints a bar again. A held name is never retired. 'verified': false means the cause (delisting, acquisition, or a symbol change) has not been confirmed; for a symbol change, add the old -> new row to data/analyst/ticker_changes.csv (SEC CIK confirmed) and delete the entry here. The referee lists unverified entries as MEDIUM universe:retired_unverified.",
  "names": {
   "AVB": {
@@ -44,6 +44,14 @@
    "retired_on": "2026-11-04",
    "verified": false,
    "reason": "no provider bar since 2026-10-06 (20 sessions); last close pinned near 31, consistent with a cash acquisition; unconfirmed; still an S&P 500 member at the 2026-09-30 month-end, the latest in the membership file (it predates the last bar)"
+  },
+  "KVUE": {
+   "last_bar": "2026-10-30",
+   "last_close": 19.31,
+   "retired_on": "2026-12-06",
+   "verified": true,
+   "reason": "no provider bar since 2026-10-30; Kimberly-Clark completed its acquisition of Kenvue and Kenvue's shares stopped trading at the open on 2 November 2026 (completion announcement of 3 November 2026)",
+   "source": "https://pulse2.com/kimberly-clark-completes-kenvue-acquisition-and-targets-2-1-billion-in-annual-synergies/"
   }
  }
 }

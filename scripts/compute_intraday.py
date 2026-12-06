@@ -195,7 +195,7 @@ def main():
     # (Labor Day 2026-09-07 produced a session:None snapshot).
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from trading_calendar import require_trading_day
-    session_et = require_trading_day("compute_intraday")
+    session_et = require_trading_day("compute_intraday", honor_publish_session=False)   # live session only (6-Dec-2026)
 
     print("Fetching intraday snapshot...")
     px = fetch_intraday()

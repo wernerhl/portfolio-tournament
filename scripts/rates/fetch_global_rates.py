@@ -62,6 +62,7 @@ UA = {"User-Agent": "Mozilla/5.0 (portfolio-tournament rates monitor)"}
 FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={id}"
 FRED_API = "https://api.stlouisfed.org/fred/series/observations?series_id={id}&file_type=json"   # + &api_key=…, never stored
 _FRED_CSV_DOWN = False   # set once the CSV endpoint times out in this run: the remaining series do not wait on it again
+_FRED_API_DOWN = False   # 6-Dec-2026: the same for the API (a dead API would otherwise cost about 3 min a series)
 BBK = "https://api.statistiken.bundesbank.de/rest/data/{id}?format=csv&lang=en"
 BOE_IADB = ("https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2005"
             "&Dateto=now&SeriesCodes={id}&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N")
@@ -98,11 +99,13 @@ def num(s) -> pd.Series:
 def fred(sid: str) -> tuple[pd.Series, str]:
     """The FRED API first (when FRED_API_KEY is set), then the keyless CSV download. The URL returned (and stored in
     series_meta.json and the vintages) never carries the key."""
-    global _FRED_CSV_DOWN
+    global _FRED_CSV_DOWN, _FRED_API_DOWN
     key = os.environ.get("FRED_API_KEY", "").strip()
     redact = (lambda m: m.replace(key, "***")) if key else (lambda m: m)
     errs = []
-    if key:
+    if key and _FRED_API_DOWN:
+        errs.append("api: skipped (timed out earlier in this run)")
+    elif key:
         url = FRED_API.format(id=sid)
         try:
             obs = json.loads(get(url + "&api_key=" + key, timeout=60))["observations"]
@@ -112,6 +115,8 @@ def fred(sid: str) -> tuple[pd.Series, str]:
                 return s, url
             errs.append("api: no observations")
         except Exception as e:  # noqa: BLE001
+            if isinstance(e, TimeoutError) or "timed out" in str(e):
+                _FRED_API_DOWN = True
             errs.append(f"api: {type(e).__name__}: {redact(str(e))[:120]}")
     if _FRED_CSV_DOWN:
         raise RuntimeError("; ".join(errs + ["csv: skipped (timed out earlier in this run)"]))
@@ -313,7 +318,9 @@ def main() -> int:
         idx["vintages"][session] = {"sha256": hashlib.sha256(vp.read_bytes()).hexdigest(), "written_at": now, "session": session}
         idx_p.write_text(json.dumps(idx, indent=1))
         log(f"vintage {vp.name} written")
-    fails = [k for k, v in meta.items() if v.get("error")]
+    # 6-Dec-2026: update_daily.stamp_served_json() adds top-level "cadence" and "session_date" strings to this file;
+    # only the per-series entries are dicts (the stamp crashed this line on every run until this fix)
+    fails = [k for k, v in meta.items() if isinstance(v, dict) and v.get("error")]
     log(f"{len(got)} series retrieved; failed: {fails or 'none'}")
     return 0
 
