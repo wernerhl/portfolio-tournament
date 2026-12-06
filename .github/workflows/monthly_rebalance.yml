@@ -4,6 +4,7 @@ run-name: "Monthly Rebalance · ${{ github.event_name == 'schedule' && github.ev
 on:
   schedule:
     - cron: '0 14 1 * *'   # 1st of month, 10am ET (≈14:00 UTC)
+    - cron: '23 14 2-8 * *'  # 6-Dec-2026: retries; they reconstitute only while this month has no reconstitution yet
   workflow_dispatch:
     inputs:
       trigger:
@@ -27,7 +28,26 @@ jobs:
       - name: Install deps
         run: pip install yfinance fredapi pandas numpy scipy pyarrow scikit-learn
 
+      - name: Decide (a retry runs only while this month has no reconstitution)
+        id: decide
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os
+          from datetime import datetime, timezone
+          d = str(json.load(open("data/tier_holdings.json")).get("date") or "")
+          month = datetime.now(timezone.utc).strftime("%Y-%m")
+          retry = os.environ.get("EVENT") == "schedule" and os.environ.get("SCHEDULE") != "0 14 1 * *"
+          print(f"run={'false' if retry and d.startswith(month) else 'true'}")
+          EOF
+
       - name: Re-score + reselect tiers + rebuild ticker data + recompute signals
+        if: steps.decide.outputs.run == 'true'
+        # 6-Dec-2026: select_tiers.py exits 3 when the price store is more than one session behind (the 2-December
+        # run picked the December tiers from the 19 November store). The step then fails, nothing is committed,
+        # and the next retry or a dispatch after the nightly has published reconstitutes.
         run: |
           python scripts/score_universe.py
           python scripts/select_tiers.py
@@ -37,10 +57,12 @@ jobs:
           python scripts/compute_thesis_backtest.py   # B5: thesis attribution over full backtest
 
       - name: Monthly review (audit order 30-Sept, section 5 / T7 — the month just ended, from the ledgers; generated once, never edited)
+        if: steps.decide.outputs.run == 'true'
         continue-on-error: true
         run: python scripts/monthly_review.py || [ $? -eq 2 ]   # 2 = a review for that month already exists; nothing written
 
       - name: Commit
+        if: steps.decide.outputs.run == 'true'
         run: |
           git config user.name "Tournament Bot"
           git config user.email "bot@tournament"
