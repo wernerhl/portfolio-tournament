@@ -1,41 +1,49 @@
 {
  "schema": 1,
  "cadence": "daily",
- "session_date": "2026-12-07",
- "session": "2026-12-07",
+ "session_date": "2026-12-08",
+ "session": "2026-12-08",
  "seeded_from": "the 56 committed versions of reports/audit_last.txt (2026-09-09..2026-11-03): first_seen is the first session of the unbroken run of reports carrying the check",
  "checks": {
   "book:holdings_age": {
    "severity": "HIGH",
    "first_seen": "2026-10-08",
-   "last_seen": "2026-12-07",
-   "age_sessions": 42,
+   "last_seen": "2026-12-08",
+   "age_sessions": 43,
    "n_lines": 1,
-   "detail": "holdings.json as_of 2026-09-30 is 47 sessions old (>5): confirm or re-export the account",
+   "detail": "holdings.json as_of 2026-09-30 is 48 sessions old (>5): confirm or re-export the account",
    "issue": 52,
    "chronic_flagged": true
+  },
+  "brief:missing": {
+   "severity": "HIGH",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "age_sessions": 1,
+   "n_lines": 1,
+   "detail": "no brief entry for the last session 2026-12-08 (last: 2026-12-07)"
   },
   "calendar:treasury_source": {
    "severity": "HIGH",
    "first_seen": "2026-12-04",
-   "last_seen": "2026-12-07",
-   "age_sessions": 2,
+   "last_seen": "2026-12-08",
+   "age_sessions": 3,
    "n_lines": 1,
    "detail": "2 tentative auction(s) past their announcement date and not announced in TA_WS: 2026-12-08 10Y reopening (scheduled announcement 2026-12-03); 2026-12-10 30Y reopening (scheduled announcement 2026-12-03)"
   },
   "governance:coverage": {
    "severity": "HIGH",
    "first_seen": "2026-10-07",
-   "last_seen": "2026-12-07",
-   "age_sessions": 43,
+   "last_seen": "2026-12-08",
+   "age_sessions": 44,
    "n_lines": 5,
    "detail": "1_cap_pres: unclassified share 49.7% > 15%"
   },
   "governance:review_overdue": {
    "severity": "HIGH",
    "first_seen": "2026-10-07",
-   "last_seen": "2026-12-07",
-   "age_sessions": 43,
+   "last_seen": "2026-12-08",
+   "age_sessions": 44,
    "n_lines": 9,
    "detail": "visibility override AVGO review_by 2026-09-17 passed (decay should be active)",
    "issue": 53,
@@ -44,42 +52,50 @@
   "options:captured_share": {
    "severity": "HIGH",
    "first_seen": "2026-10-07",
-   "last_seen": "2026-12-07",
-   "age_sessions": 43,
+   "last_seen": "2026-12-08",
+   "age_sessions": 44,
    "n_lines": 1,
    "detail": "6 of the last 20 trading days captured (30% < 90%); missing: ['2026-11-09 no_run_in_window', '2026-11-16 no_run_in_window', '2026-11-17 no_run_in_window', '2026-11-18 no_run_in_window', '2026-11-19 no_run_in_window', '2026-11-23 no_run_in_window', '2026-11-24 no_run_in_window', '2026-11-25 no_run_in"
   },
   "options:lens_spot_stale": {
    "severity": "HIGH",
    "first_seen": "2026-12-04",
-   "last_seen": "2026-12-07",
-   "age_sessions": 2,
+   "last_seen": "2026-12-08",
+   "age_sessions": 3,
    "n_lines": 1,
-   "detail": "held names whose lens spot is not the last session 2026-12-07: ['AVGO: provider 1-minute tape', 'BMNR: provider 1-minute tape', 'GEV: provider 1-minute tape', 'GOOG: provider 1-minute tape', 'NVDA: provider 1-minute tape']"
+   "detail": "held names whose lens spot is not the last session 2026-12-08: ['AVGO: provider 1-minute tape', 'BMNR: provider 1-minute tape', 'GEV: provider 1-minute tape', 'GOOG: provider 1-minute tape', 'NVDA: provider 1-minute tape']"
   },
   "options:vintage_missing": {
    "severity": "HIGH",
    "first_seen": "2026-12-04",
-   "last_seen": "2026-12-07",
-   "age_sessions": 2,
+   "last_seen": "2026-12-08",
+   "age_sessions": 3,
    "n_lines": 1,
-   "detail": "no chain vintage for the last session 2026-12-07 (latest: 2026-12-03); reason no_run_in_window (first run of the day created 18:01 ET)"
+   "detail": "no chain vintage for the last session 2026-12-08 (latest: 2026-12-03); not yet recorded in _index.json"
   },
   "rates:stale": {
    "severity": "HIGH",
    "first_seen": "2026-10-07",
-   "last_seen": "2026-12-07",
-   "age_sessions": 43,
+   "last_seen": "2026-12-08",
+   "age_sessions": 44,
    "n_lines": 1,
-   "detail": "global-rates series older than their expected lag: ['uk10: 2026-12-03 (2 business days behind 2026-12-07, allowed 1)', 'usdjpy: 2026-11-23 (10 business days behind 2026-12-07, allowed 6)']",
+   "detail": "global-rates series older than their expected lag: ['uk10: 2026-12-03 (3 business days behind 2026-12-08, allowed 1)', 'uk30: 2026-12-04 (2 business days behind 2026-12-08, allowed 1)', 'ca10: 2026-12-04 (2 business days behind 2026-12-08, allowed 1)', 'usdjpy: 2026-11-23 (11 business days behind 20",
    "issue": 55,
    "chronic_flagged": true
+  },
+  "rates:vintage": {
+   "severity": "HIGH",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "age_sessions": 1,
+   "n_lines": 1,
+   "detail": "no rates vintage for the session 2026-12-08 (latest 2026-12-07)"
   },
   "tournament:dead_columns": {
    "severity": "HIGH",
    "first_seen": "2026-10-07",
-   "last_seen": "2026-12-07",
-   "age_sessions": 43,
+   "last_seen": "2026-12-08",
+   "age_sessions": 44,
    "n_lines": 1,
    "detail": "regime_v4_daily.csv: columns empty for last 5+ rows but populated earlier: ['p_7_20_random_forest', 'p_15_40_gradient_boost']",
    "issue": 56,
