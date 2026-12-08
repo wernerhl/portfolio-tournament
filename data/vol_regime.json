@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-06T11:49:09.322495",
-  "as_of": "2026-12-04",
-  "session_date": "2026-12-04",
+  "updated": "2026-12-08T07:37:51.425432",
+  "as_of": "2026-12-07",
+  "session_date": "2026-12-07",
   "cadence": "daily",
-  "tradable_at": "2026-12-07",
+  "tradable_at": "2026-12-08",
   "history_backfill": [
     {
       "d": "2026-07-20",
@@ -560,25 +560,25 @@
     {
       "d": "2026-11-27",
       "state": "flattening",
-      "spread": -0.01,
+      "spread": -0.06,
       "source": "cboe"
     },
     {
       "d": "2026-11-30",
       "state": "flattening",
-      "spread": -0.67,
+      "spread": -0.78,
       "source": "cboe"
     },
     {
       "d": "2026-12-01",
       "state": "contango",
-      "spread": -1.52,
+      "spread": -1.7,
       "source": "cboe"
     },
     {
       "d": "2026-12-02",
       "state": "contango",
-      "spread": -1.87,
+      "spread": -2.04,
       "source": "cboe"
     },
     {
@@ -591,6 +591,12 @@
       "d": "2026-12-04",
       "state": "flattening",
       "spread": -0.87,
+      "source": "cboe"
+    },
+    {
+      "d": "2026-12-07",
+      "state": "flattening",
+      "spread": -0.54,
       "source": "cboe"
     }
   ],
@@ -612,11 +618,11 @@
     "futures_spread_status": "not_run (CBOE VX1/VX2 EOD settlements not sourced)"
   },
   "state": "flattening",
-  "state_age": 1,
-  "spread": -0.87,
-  "delta_spread": 0.98,
-  "sigma_threshold": 1.526,
-  "trigger_fired": true,
+  "state_age": 2,
+  "spread": -0.54,
+  "delta_spread": 0.33,
+  "sigma_threshold": 1.5,
+  "trigger_fired": false,
   "entry": {
     "current_entry_dspread": 0.98,
     "state_mean_entry": 0.259,
@@ -650,8 +656,8 @@
         "deep_contango": 215,
         "backwardation": 13
       },
-      "entry_dspread_mean": -0.09529148204444236,
-      "entry_dspread_sigma": 0.8478476699835025,
+      "entry_dspread_mean": -0.09544843271708812,
+      "entry_dspread_sigma": 0.8479941594322514,
       "entry_dspread_n": 446
     },
     "flattening": {
@@ -663,8 +669,8 @@
         "contango": 228,
         "backwardation": 82
       },
-      "entry_dspread_mean": 0.2588745891166271,
-      "entry_dspread_sigma": 1.1826824274325454,
+      "entry_dspread_mean": 0.25871381741244703,
+      "entry_dspread_sigma": 1.1829952061490758,
       "entry_dspread_n": 311
     },
     "backwardation": {
@@ -683,44 +689,44 @@
     }
   },
   "curve": {
-    "spot_vix": 21.67,
-    "vix1d": 21.0,
-    "vix3m": 22.54,
-    "spread_spot_3m": -0.87,
+    "spot_vix": 23.26,
+    "vix1d": 17.94,
+    "vix3m": 23.8,
+    "spread_spot_3m": -0.54,
     "headline_spread": "spot \u2212 3M (VIX \u2212 VIX3M); 1-day VIX1D is event-vol context, plotted but NOT in the spread definition."
   },
   "next_event": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "types": [
       "TREASURY"
     ],
     "sessions_away": 1
   },
   "event_today": [
-    "NFP"
+    "TREASURY"
   ],
   "conditioning": {
     "event_flag": true,
     "event_types": [
-      "NFP"
+      "TREASURY"
     ],
-    "delta_2y_bps": -6.1,
+    "delta_2y_bps": -3.2,
     "delta_2y_source": "ZT 2Y futures, prior settle \u2192 current (spans 08:30 ET release)",
     "delta_2y_fred_t1": null,
     "front_end_repriced": false,
-    "held_close_proxy": 0.23,
+    "held_close_proxy": 0.31,
     "held_close": false
   },
   "attribution": {
-    "primary_driver": "event_bump",
-    "primary_reversion": "high",
-    "equity_drag": true,
+    "primary_driver": "no_trigger",
+    "primary_reversion": "n/a",
+    "equity_drag": false,
     "equity_drag_inputs": {
-      "smh_1d_return": -0.06,
-      "breadth_delta_pp": 0.65,
+      "smh_1d_return": -0.04,
+      "breadth_delta_pp": -3.48,
       "breadth_holds": true,
-      "breadth_delta_sigma_1y_pp": 5.173,
-      "breadth_z": 0.13,
+      "breadth_delta_sigma_1y_pp": 5.176,
+      "breadth_z": -0.67,
       "rule": "breadth holds when \u0394breadth \u2265 \u2212k\u03c3 of 1y daily \u0394 distribution (k = 1.0)"
     }
   },
@@ -732,14 +738,14 @@
   "validation": {
     "today_excluded": true,
     "walk_forward": {
-      "today_excluded_from_metrics": "2026-12-04",
+      "today_excluded_from_metrics": "2026-12-07",
       "all_triggers_reversion": {
-        "n": 806,
-        "n_reverted": 692,
-        "hit_rate": 0.858560794044665,
+        "n": 807,
+        "n_reverted": 693,
+        "hit_rate": 0.8587360594795539,
         "wilson_95ci": [
-          0.8327988748841983,
-          0.8809209439050563
+          0.8330026528675887,
+          0.8810702314047525
         ],
         "horizon_sessions": 10,
         "threshold_sigma": 0.5,
@@ -747,12 +753,12 @@
         "small_n_caveat": null
       },
       "event_day_only_reversion": {
-        "n": 30,
-        "n_reverted": 27,
-        "hit_rate": 0.9,
+        "n": 31,
+        "n_reverted": 28,
+        "hit_rate": 0.9032258064516129,
         "wilson_95ci": [
-          0.7437855868473339,
-          0.9654007400402839
+          0.7509971000182295,
+          0.966535963905356
         ],
         "horizon_sessions": 10,
         "threshold_sigma": 0.5,
@@ -766,11 +772,6 @@
     "canonical_close_check": "PASS"
   },
   "history_recent": [
-    {
-      "d": "2025-12-04",
-      "state": "deep_contango",
-      "spread": -3.71
-    },
     {
       "d": "2025-12-05",
       "state": "deep_contango",
@@ -1999,22 +2000,22 @@
     {
       "d": "2026-11-27",
       "state": "flattening",
-      "spread": -0.01
+      "spread": -0.06
     },
     {
       "d": "2026-11-30",
       "state": "flattening",
-      "spread": -0.67
+      "spread": -0.78
     },
     {
       "d": "2026-12-01",
       "state": "contango",
-      "spread": -1.52
+      "spread": -1.7
     },
     {
       "d": "2026-12-02",
       "state": "contango",
-      "spread": -1.87
+      "spread": -2.04
     },
     {
       "d": "2026-12-03",
@@ -2025,6 +2026,11 @@
       "d": "2026-12-04",
       "state": "flattening",
       "spread": -0.87
+    },
+    {
+      "d": "2026-12-07",
+      "state": "flattening",
+      "spread": -0.54
     }
   ],
   "past_spikes": [

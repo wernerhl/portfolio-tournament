@@ -1,8 +1,8 @@
 {
   "version": "3.0",
-  "rebuilt_at": "2026-12-06",
+  "rebuilt_at": "2026-12-08",
   "cadence": "weekly",
-  "as_of": "2026-12-06",
+  "as_of": "2026-12-08",
   "note": "Scheduled macro events 2024-2027 from OFFICIAL release schedules (2027 BLS/BEA/Census = pattern estimate or rule; ISM by its published release rule; Treasury auctions from TreasuryDirect TA_WS and Treasury's tentative auction schedule, never a weekday pattern). CONDITIONING markers only \u2014 these encode ZERO directional information. Pre-FOMC drift is published, crowded, and decayed; do not add tilts.",
   "sources": {
     "CPI": "https://www.bls.gov/schedule/news_release/cpi.htm",
@@ -25,7 +25,7 @@
     "ta_ws_upcoming": {
       "source": "live",
       "url": "https://www.treasurydirect.gov/TA_WS/securities/upcoming?format=json",
-      "retrieved_at": "2026-12-06",
+      "retrieved_at": "2026-12-08",
       "items": []
     },
     "ta_ws_auctioned": {
@@ -39,7 +39,7 @@
       "source": "live",
       "url": "https://home.treasury.gov/system/files/221/TentativeAuctionScheduleQ42026.xml",
       "pdf": "https://home.treasury.gov/system/files/221/Tentative-Auction-Schedule.pdf",
-      "retrieved_at": "2026-12-06",
+      "retrieved_at": "2026-12-08",
       "parse": "XML (xml.etree), fetched at build time",
       "name": "Nov26_Refunding_Auction_Calendar_Official_v2",
       "start": "2026-11-04",
@@ -48,7 +48,7 @@
     "refunding": {
       "source": "live",
       "url": "https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding/most-recent-quarterly-refunding-documents",
-      "retrieved_at": "2026-12-06",
+      "retrieved_at": "2026-12-08",
       "latest": "2026-11-04",
       "next": "2027-02-03"
     },
@@ -12542,27 +12542,6 @@
       "time_et": "08:30"
     },
     {
-      "date": "2026-12-07",
-      "type": "TREASURY",
-      "name": "3-Year Note auction",
-      "label": "3Y",
-      "impact": "low",
-      "source_url": "https://home.treasury.gov/system/files/221/TentativeAuctionScheduleQ42026.xml",
-      "retrieved_at": "2026-11-04",
-      "provenance": "tentative (Treasury tentative auction schedule \"Nov26_Refunding_Auction_Calendar_Official_v2\", 2026-11-04 to 2027-05-01; PDF https://home.treasury.gov/system/files/221/Tentative-Auction-Schedule.pdf; announcement scheduled 2026-12-03; replaced by the TA_WS announced date once announced)",
-      "time_et": "13:00",
-      "tenor": "3Y",
-      "reopening": false,
-      "tips": false,
-      "security_type": "Note",
-      "security_term": "3-Year",
-      "original_term": "3-Year",
-      "cusip": null,
-      "announcement_date": "2026-12-03",
-      "tentative": true,
-      "status": "tentative"
-    },
-    {
       "date": "2026-12-08",
       "type": "TREASURY",
       "name": "10-Year Note auction (reopening)",
@@ -13327,7 +13306,7 @@
       "name": "Earnings \u00b7 RTX",
       "label": "RTX",
       "source_url": "https://finance.yahoo.com/quote/RTX/  (yfinance Ticker.calendar, 'Earnings Date')",
-      "retrieved_at": "2026-11-20T08:51:46-05:00",
+      "retrieved_at": "2026-12-08T02:43:26-05:00",
       "provenance": "provider earnings calendar (yfinance Ticker.calendar); the date is the provider's, estimated until the company confirms it",
       "impact": "medium"
     },
@@ -13853,7 +13832,7 @@
       "name": "Earnings \u00b7 RL",
       "label": "RL",
       "source_url": "https://finance.yahoo.com/quote/RL/  (yfinance Ticker.calendar, 'Earnings Date')",
-      "retrieved_at": "2026-11-17T01:09:32-05:00",
+      "retrieved_at": "2026-12-08T02:43:26-05:00",
       "provenance": "provider earnings calendar (yfinance Ticker.calendar); the date is the provider's, estimated until the company confirms it",
       "impact": "medium"
     },
@@ -14322,6 +14301,17 @@
       "label": "CEG",
       "source_url": "https://finance.yahoo.com/quote/CEG/  (yfinance Ticker.calendar, 'Earnings Date')",
       "retrieved_at": "2026-12-06T06:54:01-05:00",
+      "provenance": "provider earnings calendar (yfinance Ticker.calendar); the date is the provider's, estimated until the company confirms it",
+      "impact": "medium"
+    },
+    {
+      "date": "2027-02-24",
+      "type": "EARNINGS",
+      "ticker": "CRM",
+      "name": "Earnings \u00b7 CRM",
+      "label": "CRM",
+      "source_url": "https://finance.yahoo.com/quote/CRM/  (yfinance Ticker.calendar, 'Earnings Date')",
+      "retrieved_at": "2026-12-08T02:43:26-05:00",
       "provenance": "provider earnings calendar (yfinance Ticker.calendar); the date is the provider's, estimated until the company confirms it",
       "impact": "medium"
     },

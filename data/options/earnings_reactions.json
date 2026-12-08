@@ -1,13 +1,13 @@
 {
   "cadence": "daily",
-  "session_date": "2026-12-04",
-  "as_of": "2026-12-06",
-  "computed_at": "2026-12-06T06:53:12-05:00",
+  "session_date": "2026-12-07",
+  "as_of": "2026-12-08",
+  "computed_at": "2026-12-08T02:42:00-05:00",
   "history_years": 6,
   "reaction_rule": "before-open releases: prior close to the release-day close; after-close releases: release-day close to the next close. The timing comes from the company's 8-K (Item 2.02) acceptance time in EDGAR when one was filed on the release day, otherwise from the provider's stamp (hour 12 or later = after the close); each release records its source (order 6-Oct-2026, section 5)",
   "closes_provenance": {
     "store": "data/source/prices_daily.parquet + sector_etfs.parquet",
-    "store_through": "2026-12-04",
+    "store_through": "2026-12-07",
     "overlay": null
   },
   "names": {
@@ -15293,19 +15293,11 @@
     },
     "CRM": {
       "next": {
-        "date": "2026-12-02",
+        "date": "2027-02-24",
         "time_of_day": "after_close",
-        "provider_stamp": "2026-12-02T16:00:00"
+        "provider_stamp": "2027-02-24T16:00:00"
       },
       "history": [
-        {
-          "date": "2020-12-01",
-          "time_of_day": "after_close",
-          "timing_source": "provider stamp 16:00",
-          "pre_date": "2020-12-01",
-          "post_date": "2020-12-02",
-          "reaction": -0.08523
-        },
         {
           "date": "2021-02-25",
           "time_of_day": "after_close",
@@ -15489,20 +15481,28 @@
           "pre_date": "2026-08-26",
           "post_date": "2026-08-27",
           "reaction": 0.2258
+        },
+        {
+          "date": "2026-12-02",
+          "time_of_day": "after_close",
+          "timing_source": "provider stamp 16:00; 8-K accepted 16:06 ET",
+          "pre_date": "2026-12-02",
+          "post_date": "2026-12-03",
+          "reaction": -0.04933
         }
       ],
       "stats": {
         "n": 24,
-        "mean_abs": 0.06798,
+        "mean_abs": 0.06648,
         "median_abs": 0.04772,
         "max_abs": 0.2258,
         "max_date": "2026-08-26",
         "n_last8": 8,
         "median_abs_last8": 0.04036,
-        "mean_abs_last8": 0.06777
+        "mean_abs_last8": 0.06019
       },
       "source": "provider earnings calendar (yfinance Ticker.get_earnings_dates); dates are the provider's, estimated until confirmed",
-      "retrieved_at": "2026-11-11T08:10:12-05:00",
+      "retrieved_at": "2026-12-08T02:42:00-05:00",
       "history_years": 6
     },
     "HSY": {

@@ -1,7 +1,7 @@
 {
  "cadence": "intraday",
  "as_of": "2026-12-07",
- "fetched_at": "2026-12-07T22:22:01-05:00",
+ "fetched_at": "2026-12-08T02:45:34-05:00",
  "window_hours": 24,
  "stored_days": 7,
  "rule": "primary sources first: Tier 1 = the issuer's own release (Fed, BEA, BLS, Census, DOL, SEC EDGAR filings, company investor relations); Tier 2 = secondary headline feeds, labeled; bodies never stored; summaries system-written",
@@ -15,45 +15,45 @@
   ],
   "top40": [
    "META",
-   "APA",
    "EXPE",
+   "APA",
    "SCHW",
-   "GEV",
    "ADSK",
+   "GEV",
    "AMP",
-   "ADBE",
-   "AXP",
-   "NEM",
-   "ZTS",
+   "GOOG",
    "CF",
    "CEG",
-   "NOC",
-   "GOOG",
-   "DASH",
-   "TPR",
-   "HON",
-   "LMT",
-   "RJF",
-   "WDAY",
-   "DXCM",
-   "APP",
-   "EXE",
+   "NEM",
+   "ADBE",
+   "AXP",
+   "ZTS",
    "ESTC",
-   "TSM",
-   "BR",
-   "IT",
-   "COP",
-   "UHS",
-   "HIG",
-   "NFLX",
+   "TPR",
+   "NOC",
+   "RJF",
+   "HON",
+   "WDAY",
    "AON",
-   "EQT",
+   "DASH",
+   "LMT",
+   "EXE",
+   "HIG",
+   "RTX",
+   "APP",
+   "IT",
+   "DXCM",
    "BX",
+   "UHS",
+   "COP",
+   "BR",
+   "CRM",
    "PFG",
-   "HAS",
-   "PYPL",
+   "NFLX",
    "ISRG",
-   "GDDY"
+   "GDDY",
+   "HAS",
+   "RL"
   ]
  },
  "sources_status": {
@@ -64,7 +64,7 @@
   "bls_release_day": "ok n=2 (constructed 2)",
   "census": "ok n=1 (parsed 18)",
   "dol": "ok n=2 (parsed 10)",
-  "edgar": "ok n=87 (parsed 43 names)",
+  "edgar": "ok n=80 (parsed 43 names)",
   "ir_avgo": "failed: HTTPError: HTTP Error 403: Forbidden",
   "ir_nvda": "ok n=6 (parsed 20)",
   "ir_gev": "ok n=2 (parsed 20)",
@@ -73,7 +73,7 @@
   "ir_mu": "skipped: blocked: 403 to automated clients (checked 2026-09-30)",
   "ir_anet": "skipped: blocked: 403 to automated clients (checked 2026-09-30)",
   "yahoo_headlines:GEV": "ok n=7 (parsed 10)",
-  "yahoo_headlines:NVDA": "ok n=6 (parsed 10)",
+  "yahoo_headlines:NVDA": "ok n=5 (parsed 10)",
   "yahoo_headlines:AVGO": "ok n=5 (parsed 10)",
   "yahoo_headlines:GOOG": "ok n=1 (parsed 10)",
   "yahoo_headlines:BMNR": "ok n=5 (parsed 10)"
@@ -81,14 +81,14 @@
  "excluded": {
   "vocabulary_rule": 0,
   "directive_rule": 2,
-  "irrelevant": 33,
-  "out_of_window": 29034,
+  "irrelevant": 34,
+  "out_of_window": 29604,
   "unparseable": 0
  },
  "counts": {
   "items": 235,
-  "tier1": 112,
-  "tier2": 123,
+  "tier1": 114,
+  "tier2": 121,
   "last24h": 31
  },
  "items": [
@@ -2467,6 +2467,22 @@
    "disclosure_lag_label": null
   },
   {
+   "id": "b00993cd16ecb2ce87178a9ee0b1d12e42760612",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "10-Q filed by Salesforce, Inc.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm",
+   "timestamp": "2026-12-02T18:25:09-05:00",
+   "tickers": [
+    "CRM"
+   ],
+   "topics": [],
+   "summary": "EDGAR 10-Q · filed 2026-12-03 · 10-Q",
+   "disclosure_lag_label": null
+  },
+  {
    "id": "8c8f61b4d23936f5454959716d694e996b7a08d3",
    "tier": 1,
    "tier_label": "primary",
@@ -3008,6 +3024,22 @@
    ],
    "topics": [],
    "summary": "EDGAR 4 · filed 2026-12-02 · 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "cbb2cf7fd269820565ec7442d90eb45f4a6bd5f3",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "8-K filed by Salesforce, Inc.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-20261202.htm",
+   "timestamp": "2026-12-02T16:06:37-05:00",
+   "tickers": [
+    "CRM"
+   ],
+   "topics": [],
+   "summary": "EDGAR 8-K · filed 2026-12-02 · 8-K",
    "disclosure_lag_label": null
   },
   {
@@ -3826,38 +3858,6 @@
    ],
    "topics": [],
    "summary": "Tier 2 headline · Zacks · about GEV",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "d3a65c0e679397b466586461f18fad585ca9ee8e",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Anthony Scaramucci Predicts Trump Will ‘Preemptively’ Pardon Nvidia CEO Jensen Huang: Are Crypto Bettors Buying It?",
-   "source": "Benzinga Prediction Markets",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://www.benzinga.com/markets/prediction-markets/26/11/63732864/anthony-scaramucci-predicts-trump-will-preemptively-pardon-nvidia-ceo-jensen-huang-are-crypto-bettors-buying-it",
-   "timestamp": "2026-11-30T23:20:44-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Benzinga Prediction Markets · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "b4fc7decc26622e7d4e45c072faf4b12119fd3c9",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Broadcom Stock Has Bounced About 11% off Its November Closing Low. Here's What I Think of It Now.",
-   "source": "Motley Fool",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://www.fool.com/investing/2026/11/30/broadcom-stock-has-bounced-about-11-off-its-november-closing-low-here-s-what-i-think-of-it-now/",
-   "timestamp": "2026-11-30T22:57:02-05:00",
-   "tickers": [
-    "AVGO"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Motley Fool · about AVGO",
    "disclosure_lag_label": null
   }
  ],

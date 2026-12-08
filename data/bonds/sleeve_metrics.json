@@ -1,21 +1,21 @@
 {
-  "cadence": "intraday",
-  "mode": "intraday",
-  "intraday": true,
-  "intraday_as_of": "2026-12-07T22:21:58-05:00",
-  "session_date": "2026-12-04",
+  "cadence": "daily",
+  "mode": "close",
+  "intraday": false,
+  "intraday_as_of": null,
+  "session_date": "2026-12-07",
   "as_of": "2026-12-08",
-  "computed_at": "2026-12-07T22:21:58-05:00",
+  "computed_at": "2026-12-08T07:41:43+00:00",
   "level": "sleeve",
   "window": 126,
   "duration_source": "issuer fund fact-sheet category effective duration, approximate, as-of 2026-09; yfinance exposes no duration field, so the static category table is used for every sleeve",
   "yield_source": {
     "field": "yield",
     "provider": "yfinance",
-    "retrieved_at": "2026-12-06"
+    "retrieved_at": "2026-12-08"
   },
   "book": {
-    "equity": 63467.32,
+    "equity": 63471.08,
     "holdings_as_of": "2026-09-30",
     "n_positions": 5,
     "correlation_window": 126,
@@ -27,11 +27,11 @@
     "cash": "DGS3MO",
     "pickup_bp": "(curve-implied yield - DGS3MO) x 100",
     "breakeven_rise_bp": "pickup_bp / effective duration: the parallel rise in yield over one year that erases the pickup (dP/P = -D dy; roll-down and convexity omitted)",
-    "sigma_10y_daily_bp": 5.11,
+    "sigma_10y_daily_bp": 5.15,
     "sigma_window_sessions": 126,
     "sigma_series": "DGS10",
     "fred_store": "revised (as-published latest; point-in-time overlay rebuilds on the vintage workflow)",
-    "fred_through": "2026-12-04",
+    "fred_through": "2026-12-07",
     "config_frozen_at": "2026-10-01",
     "footnote": "CMT yields are par yields on a semiannual basis; a fund's portfolio yield differs by coupon, convexity and composition, so the field is named curve-implied."
   },
@@ -54,11 +54,11 @@
       "yield_per_duration": 0.104,
       "near_zero_duration": true,
       "vol_126_ann": 0.0053,
-      "return_1y": 0.033,
-      "correlation_to_book": -0.1942,
+      "return_1y": 0.0331,
+      "correlation_to_book": -0.1918,
       "corr_n_obs": 124,
-      "priced_through": "2026-12-04",
-      "curve_implied_yield_pct": 4.36,
+      "priced_through": "2026-12-07",
+      "curve_implied_yield_pct": 4.358,
       "curve_type": "treasury",
       "avg_maturity_years": 0.29,
       "avg_maturity_as_of": "2026-09-29",
@@ -66,25 +66,25 @@
       "inputs": {
         "us01y": {
           "series": "DGS1",
-          "value": 4.71,
-          "date": "2026-12-03",
+          "value": 4.67,
+          "date": "2026-12-04",
           "provider": "FRED"
         },
         "us03m": {
           "series": "DGS3MO",
           "value": 4.34,
-          "date": "2026-12-03",
+          "date": "2026-12-04",
           "provider": "FRED"
         }
       },
-      "inputs_date": "2026-12-03",
+      "inputs_date": "2026-12-04",
       "curve_implied_reason": null,
-      "pickup_bp": 2.0,
-      "breakeven_rise_bp": 5.7,
+      "pickup_bp": 1.8,
+      "breakeven_rise_bp": 5.1,
       "real_yield_pct": null,
       "breakeven_at_maturity_pct": null,
       "nominal_equivalent_pct": null,
-      "breakeven_rise_typical_moves": 1.1
+      "breakeven_rise_typical_moves": 1.0
     },
     {
       "ticker": "SHY",
@@ -97,11 +97,11 @@
       "yield_per_duration": 0.0195,
       "near_zero_duration": false,
       "vol_126_ann": 0.0176,
-      "return_1y": 0.0131,
-      "correlation_to_book": -0.2511,
+      "return_1y": 0.0139,
+      "correlation_to_book": -0.2514,
       "corr_n_obs": 124,
-      "priced_through": "2026-12-04",
-      "curve_implied_yield_pct": 4.844,
+      "priced_through": "2026-12-07",
+      "curve_implied_yield_pct": 4.777,
       "curve_type": "treasury",
       "avg_maturity_years": 1.89,
       "avg_maturity_as_of": "2026-09-29",
@@ -109,31 +109,31 @@
       "inputs": {
         "us01y": {
           "series": "DGS1",
-          "value": 4.71,
-          "date": "2026-12-03",
+          "value": 4.67,
+          "date": "2026-12-04",
           "provider": "FRED"
         },
         "us02y": {
           "series": "DGS2",
-          "value": 4.86,
-          "date": "2026-12-03",
+          "value": 4.79,
+          "date": "2026-12-04",
           "provider": "FRED"
         },
         "us03m": {
           "series": "DGS3MO",
           "value": 4.34,
-          "date": "2026-12-03",
+          "date": "2026-12-04",
           "provider": "FRED"
         }
       },
-      "inputs_date": "2026-12-03",
+      "inputs_date": "2026-12-04",
       "curve_implied_reason": null,
-      "pickup_bp": 50.4,
-      "breakeven_rise_bp": 27.2,
+      "pickup_bp": 43.7,
+      "breakeven_rise_bp": 23.6,
       "real_yield_pct": null,
       "breakeven_at_maturity_pct": null,
       "nominal_equivalent_pct": null,
-      "breakeven_rise_typical_moves": 5.3
+      "breakeven_rise_typical_moves": 4.6
     },
     {
       "ticker": "IEF",
@@ -146,11 +146,11 @@
       "yield_per_duration": 0.0056,
       "near_zero_duration": false,
       "vol_126_ann": 0.0586,
-      "return_1y": -0.028,
-      "correlation_to_book": -0.2074,
+      "return_1y": -0.024,
+      "correlation_to_book": -0.2081,
       "corr_n_obs": 124,
-      "priced_through": "2026-12-04",
-      "curve_implied_yield_pct": 5.033,
+      "priced_through": "2026-12-07",
+      "curve_implied_yield_pct": 4.957,
       "curve_type": "treasury",
       "avg_maturity_years": 8.42,
       "avg_maturity_as_of": "2026-09-29",
@@ -158,31 +158,31 @@
       "inputs": {
         "us07y": {
           "series": "DGS7",
-          "value": 4.99,
-          "date": "2026-12-03",
+          "value": 4.91,
+          "date": "2026-12-04",
           "provider": "FRED"
         },
         "us10y": {
           "series": "DGS10",
-          "value": 5.08,
-          "date": "2026-12-03",
+          "value": 5.01,
+          "date": "2026-12-04",
           "provider": "FRED"
         },
         "us03m": {
           "series": "DGS3MO",
           "value": 4.34,
-          "date": "2026-12-03",
+          "date": "2026-12-04",
           "provider": "FRED"
         }
       },
-      "inputs_date": "2026-12-03",
+      "inputs_date": "2026-12-04",
       "curve_implied_reason": null,
-      "pickup_bp": 69.3,
-      "breakeven_rise_bp": 9.5,
+      "pickup_bp": 61.7,
+      "breakeven_rise_bp": 8.5,
       "real_yield_pct": null,
       "breakeven_at_maturity_pct": null,
       "nominal_equivalent_pct": null,
-      "breakeven_rise_typical_moves": 1.9
+      "breakeven_rise_typical_moves": 1.7
     },
     {
       "ticker": "TLT",
@@ -194,12 +194,12 @@
       "effective_duration": 16.5,
       "yield_per_duration": 0.0029,
       "near_zero_duration": false,
-      "vol_126_ann": 0.1081,
-      "return_1y": -0.0569,
-      "correlation_to_book": -0.1328,
+      "vol_126_ann": 0.1079,
+      "return_1y": -0.0504,
+      "correlation_to_book": -0.1324,
       "corr_n_obs": 124,
-      "priced_through": "2026-12-04",
-      "curve_implied_yield_pct": 5.44,
+      "priced_through": "2026-12-07",
+      "curve_implied_yield_pct": 5.39,
       "curve_type": "treasury",
       "avg_maturity_years": 26.03,
       "avg_maturity_as_of": "2026-09-29",
@@ -207,31 +207,31 @@
       "inputs": {
         "us20y": {
           "series": "DGS20",
-          "value": 5.47,
-          "date": "2026-12-03",
+          "value": 5.42,
+          "date": "2026-12-04",
           "provider": "FRED"
         },
         "us30y": {
           "series": "DGS30",
-          "value": 5.42,
-          "date": "2026-12-03",
+          "value": 5.37,
+          "date": "2026-12-04",
           "provider": "FRED"
         },
         "us03m": {
           "series": "DGS3MO",
           "value": 4.34,
-          "date": "2026-12-03",
+          "date": "2026-12-04",
           "provider": "FRED"
         }
       },
-      "inputs_date": "2026-12-03",
+      "inputs_date": "2026-12-04",
       "curve_implied_reason": null,
-      "pickup_bp": 110.0,
-      "breakeven_rise_bp": 6.7,
+      "pickup_bp": 105.0,
+      "breakeven_rise_bp": 6.4,
       "real_yield_pct": null,
       "breakeven_at_maturity_pct": null,
       "nominal_equivalent_pct": null,
-      "breakeven_rise_typical_moves": 1.3
+      "breakeven_rise_typical_moves": 1.2
     },
     {
       "ticker": "GOVT",
@@ -244,11 +244,11 @@
       "yield_per_duration": 0.0064,
       "near_zero_duration": false,
       "vol_126_ann": 0.0436,
-      "return_1y": -0.0117,
-      "correlation_to_book": -0.1996,
+      "return_1y": -0.0087,
+      "correlation_to_book": -0.2008,
       "corr_n_obs": 124,
-      "priced_through": "2026-12-04",
-      "curve_implied_yield_pct": 5.001,
+      "priced_through": "2026-12-07",
+      "curve_implied_yield_pct": 4.922,
       "curve_type": "treasury",
       "avg_maturity_years": 7.37,
       "avg_maturity_as_of": "2026-09-29",
@@ -256,31 +256,31 @@
       "inputs": {
         "us07y": {
           "series": "DGS7",
-          "value": 4.99,
-          "date": "2026-12-03",
+          "value": 4.91,
+          "date": "2026-12-04",
           "provider": "FRED"
         },
         "us10y": {
           "series": "DGS10",
-          "value": 5.08,
-          "date": "2026-12-03",
+          "value": 5.01,
+          "date": "2026-12-04",
           "provider": "FRED"
         },
         "us03m": {
           "series": "DGS3MO",
           "value": 4.34,
-          "date": "2026-12-03",
+          "date": "2026-12-04",
           "provider": "FRED"
         }
       },
-      "inputs_date": "2026-12-03",
+      "inputs_date": "2026-12-04",
       "curve_implied_reason": null,
-      "pickup_bp": 66.1,
-      "breakeven_rise_bp": 11.2,
+      "pickup_bp": 58.2,
+      "breakeven_rise_bp": 9.9,
       "real_yield_pct": null,
       "breakeven_at_maturity_pct": null,
       "nominal_equivalent_pct": null,
-      "breakeven_rise_typical_moves": 2.2
+      "breakeven_rise_typical_moves": 1.9
     },
     {
       "ticker": "TIP",
@@ -292,11 +292,11 @@
       "effective_duration": 6.8,
       "yield_per_duration": 0.0063,
       "near_zero_duration": false,
-      "vol_126_ann": 0.0442,
-      "return_1y": -0.0226,
-      "correlation_to_book": -0.2123,
+      "vol_126_ann": 0.0443,
+      "return_1y": -0.0199,
+      "correlation_to_book": -0.2158,
       "corr_n_obs": 124,
-      "priced_through": "2026-12-04",
+      "priced_through": "2026-12-07",
       "curve_implied_yield_pct": null,
       "curve_type": "real",
       "avg_maturity_years": 7.0,
@@ -305,24 +305,24 @@
       "inputs": {
         "tips_real_7y": {
           "series": "DFII7",
-          "value": 2.85,
-          "date": "2026-12-03",
+          "value": 2.81,
+          "date": "2026-12-04",
           "provider": "FRED"
         },
         "us07y": {
           "series": "DGS7",
-          "value": 4.99,
-          "date": "2026-12-03",
+          "value": 4.91,
+          "date": "2026-12-04",
           "provider": "FRED"
         }
       },
-      "inputs_date": "2026-12-03",
+      "inputs_date": "2026-12-04",
       "curve_implied_reason": "a real yield (TIPS curve): excluded from nominal comparisons",
       "pickup_bp": null,
       "breakeven_rise_bp": null,
-      "real_yield_pct": 2.85,
-      "breakeven_at_maturity_pct": 2.14,
-      "nominal_equivalent_pct": 4.99,
+      "real_yield_pct": 2.81,
+      "breakeven_at_maturity_pct": 2.1,
+      "nominal_equivalent_pct": 4.91,
       "breakeven_rise_typical_moves": null
     },
     {
@@ -336,11 +336,11 @@
       "yield_per_duration": 0.0175,
       "near_zero_duration": false,
       "vol_126_ann": 0.0243,
-      "return_1y": 0.0096,
-      "correlation_to_book": -0.146,
+      "return_1y": 0.0102,
+      "correlation_to_book": -0.1435,
       "corr_n_obs": 124,
-      "priced_through": "2026-12-04",
-      "curve_implied_yield_pct": 5.702,
+      "priced_through": "2026-12-07",
+      "curve_implied_yield_pct": 5.642,
       "curve_type": "ig",
       "avg_maturity_years": 3.1,
       "avg_maturity_as_of": "2026-08-31",
@@ -348,38 +348,38 @@
       "inputs": {
         "us02y": {
           "series": "DGS2",
-          "value": 4.86,
-          "date": "2026-12-03",
+          "value": 4.79,
+          "date": "2026-12-04",
           "provider": "FRED"
         },
         "us05y": {
           "series": "DGS5",
-          "value": 4.92,
-          "date": "2026-12-03",
+          "value": 4.85,
+          "date": "2026-12-04",
           "provider": "FRED"
         },
         "ig_oas_3_5": {
           "series": "BAMLC2A0C35Y",
-          "value": 0.82,
-          "date": "2026-12-03",
+          "value": 0.83,
+          "date": "2026-12-04",
           "provider": "FRED (ICE BofA)",
           "bucket": "3-5 years"
         },
         "us03m": {
           "series": "DGS3MO",
           "value": 4.34,
-          "date": "2026-12-03",
+          "date": "2026-12-04",
           "provider": "FRED"
         }
       },
-      "inputs_date": "2026-12-03",
+      "inputs_date": "2026-12-04",
       "curve_implied_reason": null,
-      "pickup_bp": 136.2,
-      "breakeven_rise_bp": 52.4,
+      "pickup_bp": 130.2,
+      "breakeven_rise_bp": 50.1,
       "real_yield_pct": null,
       "breakeven_at_maturity_pct": null,
       "nominal_equivalent_pct": null,
-      "breakeven_rise_typical_moves": 10.3
+      "breakeven_rise_typical_moves": 9.7
     },
     {
       "ticker": "VCIT",
@@ -392,11 +392,11 @@
       "yield_per_duration": 0.0081,
       "near_zero_duration": false,
       "vol_126_ann": 0.0495,
-      "return_1y": -0.0195,
-      "correlation_to_book": -0.0708,
+      "return_1y": -0.0175,
+      "correlation_to_book": -0.0711,
       "corr_n_obs": 124,
-      "priced_through": "2026-12-04",
-      "curve_implied_yield_pct": 6.118,
+      "priced_through": "2026-12-07",
+      "curve_implied_yield_pct": 6.06,
       "curve_type": "ig",
       "avg_maturity_years": 7.6,
       "avg_maturity_as_of": "2026-08-31",
@@ -404,38 +404,38 @@
       "inputs": {
         "us07y": {
           "series": "DGS7",
-          "value": 4.99,
-          "date": "2026-12-03",
+          "value": 4.91,
+          "date": "2026-12-04",
           "provider": "FRED"
         },
         "us10y": {
           "series": "DGS10",
-          "value": 5.08,
-          "date": "2026-12-03",
+          "value": 5.01,
+          "date": "2026-12-04",
           "provider": "FRED"
         },
         "ig_oas_7_10": {
           "series": "BAMLC4A0C710Y",
-          "value": 1.11,
-          "date": "2026-12-03",
+          "value": 1.13,
+          "date": "2026-12-04",
           "provider": "FRED (ICE BofA)",
           "bucket": "7-10 years"
         },
         "us03m": {
           "series": "DGS3MO",
           "value": 4.34,
-          "date": "2026-12-03",
+          "date": "2026-12-04",
           "provider": "FRED"
         }
       },
-      "inputs_date": "2026-12-03",
+      "inputs_date": "2026-12-04",
       "curve_implied_reason": null,
-      "pickup_bp": 177.8,
-      "breakeven_rise_bp": 28.7,
+      "pickup_bp": 172.0,
+      "breakeven_rise_bp": 27.7,
       "real_yield_pct": null,
       "breakeven_at_maturity_pct": null,
       "nominal_equivalent_pct": null,
-      "breakeven_rise_typical_moves": 5.6
+      "breakeven_rise_typical_moves": 5.4
     },
     {
       "ticker": "LQD",
@@ -448,11 +448,11 @@
       "yield_per_duration": 0.0058,
       "near_zero_duration": false,
       "vol_126_ann": 0.0601,
-      "return_1y": -0.0305,
-      "correlation_to_book": -0.0099,
+      "return_1y": -0.029,
+      "correlation_to_book": -0.0087,
       "corr_n_obs": 124,
-      "priced_through": "2026-12-04",
-      "curve_implied_yield_pct": 6.302,
+      "priced_through": "2026-12-07",
+      "curve_implied_yield_pct": 6.247,
       "curve_type": "ig",
       "avg_maturity_years": 12.62,
       "avg_maturity_as_of": "2026-09-29",
@@ -460,38 +460,38 @@
       "inputs": {
         "us10y": {
           "series": "DGS10",
-          "value": 5.08,
-          "date": "2026-12-03",
+          "value": 5.01,
+          "date": "2026-12-04",
           "provider": "FRED"
         },
         "us20y": {
           "series": "DGS20",
-          "value": 5.47,
-          "date": "2026-12-03",
+          "value": 5.42,
+          "date": "2026-12-04",
           "provider": "FRED"
         },
         "ig_oas_10_15": {
           "series": "BAMLC7A0C1015Y",
-          "value": 1.12,
-          "date": "2026-12-03",
+          "value": 1.13,
+          "date": "2026-12-04",
           "provider": "FRED (ICE BofA)",
           "bucket": "10-15 years"
         },
         "us03m": {
           "series": "DGS3MO",
           "value": 4.34,
-          "date": "2026-12-03",
+          "date": "2026-12-04",
           "provider": "FRED"
         }
       },
-      "inputs_date": "2026-12-03",
+      "inputs_date": "2026-12-04",
       "curve_implied_reason": null,
-      "pickup_bp": 196.2,
-      "breakeven_rise_bp": 23.4,
+      "pickup_bp": 190.7,
+      "breakeven_rise_bp": 22.7,
       "real_yield_pct": null,
       "breakeven_at_maturity_pct": null,
       "nominal_equivalent_pct": null,
-      "breakeven_rise_typical_moves": 4.6
+      "breakeven_rise_typical_moves": 4.4
     },
     {
       "ticker": "HYG",
@@ -503,11 +503,11 @@
       "effective_duration": 3.2,
       "yield_per_duration": 0.0191,
       "near_zero_duration": false,
-      "vol_126_ann": 0.0357,
-      "return_1y": -0.001,
-      "correlation_to_book": 0.3907,
+      "vol_126_ann": 0.0358,
+      "return_1y": -0.0042,
+      "correlation_to_book": 0.3962,
       "corr_n_obs": 124,
-      "priced_through": "2026-12-04",
+      "priced_through": "2026-12-07",
       "curve_implied_yield_pct": 8.385,
       "curve_type": "hy",
       "avg_maturity_years": 4.27,
@@ -516,37 +516,37 @@
       "inputs": {
         "us02y": {
           "series": "DGS2",
-          "value": 4.86,
-          "date": "2026-12-03",
+          "value": 4.79,
+          "date": "2026-12-04",
           "provider": "FRED"
         },
         "us05y": {
           "series": "DGS5",
-          "value": 4.92,
-          "date": "2026-12-03",
+          "value": 4.85,
+          "date": "2026-12-04",
           "provider": "FRED"
         },
         "hy_oas": {
           "series": "BAMLH0A0HYM2",
-          "value": 3.48,
-          "date": "2026-12-03",
+          "value": 3.55,
+          "date": "2026-12-04",
           "provider": "FRED (ICE BofA)"
         },
         "us03m": {
           "series": "DGS3MO",
           "value": 4.34,
-          "date": "2026-12-03",
+          "date": "2026-12-04",
           "provider": "FRED"
         }
       },
-      "inputs_date": "2026-12-03",
+      "inputs_date": "2026-12-04",
       "curve_implied_reason": null,
       "pickup_bp": 404.5,
       "breakeven_rise_bp": 126.4,
       "real_yield_pct": null,
       "breakeven_at_maturity_pct": null,
       "nominal_equivalent_pct": null,
-      "breakeven_rise_typical_moves": 24.7
+      "breakeven_rise_typical_moves": 24.5
     },
     {
       "ticker": "JNK",
@@ -558,11 +558,11 @@
       "effective_duration": 3.3,
       "yield_per_duration": 0.0209,
       "near_zero_duration": false,
-      "vol_126_ann": 0.0368,
-      "return_1y": 0.0001,
-      "correlation_to_book": 0.3936,
+      "vol_126_ann": 0.037,
+      "return_1y": -0.0027,
+      "correlation_to_book": 0.3994,
       "corr_n_obs": 124,
-      "priced_through": "2026-12-04",
+      "priced_through": "2026-12-07",
       "curve_implied_yield_pct": 8.402,
       "curve_type": "hy",
       "avg_maturity_years": 5.07,
@@ -571,37 +571,37 @@
       "inputs": {
         "us05y": {
           "series": "DGS5",
-          "value": 4.92,
-          "date": "2026-12-03",
+          "value": 4.85,
+          "date": "2026-12-04",
           "provider": "FRED"
         },
         "us07y": {
           "series": "DGS7",
-          "value": 4.99,
-          "date": "2026-12-03",
+          "value": 4.91,
+          "date": "2026-12-04",
           "provider": "FRED"
         },
         "hy_oas": {
           "series": "BAMLH0A0HYM2",
-          "value": 3.48,
-          "date": "2026-12-03",
+          "value": 3.55,
+          "date": "2026-12-04",
           "provider": "FRED (ICE BofA)"
         },
         "us03m": {
           "series": "DGS3MO",
           "value": 4.34,
-          "date": "2026-12-03",
+          "date": "2026-12-04",
           "provider": "FRED"
         }
       },
-      "inputs_date": "2026-12-03",
+      "inputs_date": "2026-12-04",
       "curve_implied_reason": null,
       "pickup_bp": 406.2,
       "breakeven_rise_bp": 123.1,
       "real_yield_pct": null,
       "breakeven_at_maturity_pct": null,
       "nominal_equivalent_pct": null,
-      "breakeven_rise_typical_moves": 24.1
+      "breakeven_rise_typical_moves": 23.9
     },
     {
       "ticker": "BKLN",
@@ -614,10 +614,10 @@
       "yield_per_duration": 0.3195,
       "near_zero_duration": true,
       "vol_126_ann": 0.0253,
-      "return_1y": 0.0442,
-      "correlation_to_book": 0.5303,
+      "return_1y": 0.0423,
+      "correlation_to_book": 0.5293,
       "corr_n_obs": 124,
-      "priced_through": "2026-12-04",
+      "priced_through": "2026-12-07",
       "curve_implied_yield_pct": null,
       "curve_type": null,
       "avg_maturity_years": null,
@@ -644,10 +644,10 @@
       "yield_per_duration": 0.424,
       "near_zero_duration": true,
       "vol_126_ann": 0.0073,
-      "return_1y": 0.0382,
-      "correlation_to_book": 0.1317,
+      "return_1y": 0.0384,
+      "correlation_to_book": 0.1301,
       "corr_n_obs": 124,
-      "priced_through": "2026-12-04",
+      "priced_through": "2026-12-07",
       "curve_implied_yield_pct": null,
       "curve_type": null,
       "avg_maturity_years": null,
@@ -673,11 +673,11 @@
       "effective_duration": 7.0,
       "yield_per_duration": 0.0077,
       "near_zero_duration": false,
-      "vol_126_ann": 0.062,
-      "return_1y": -0.0214,
-      "correlation_to_book": 0.3061,
+      "vol_126_ann": 0.0619,
+      "return_1y": -0.0216,
+      "correlation_to_book": 0.3074,
       "corr_n_obs": 124,
-      "priced_through": "2026-12-04",
+      "priced_through": "2026-12-07",
       "curve_implied_yield_pct": null,
       "curve_type": null,
       "avg_maturity_years": null,
@@ -703,11 +703,11 @@
       "effective_duration": 6.3,
       "yield_per_duration": 0.0052,
       "near_zero_duration": false,
-      "vol_126_ann": 0.0479,
-      "return_1y": -0.002,
-      "correlation_to_book": -0.0595,
+      "vol_126_ann": 0.048,
+      "return_1y": -0.0045,
+      "correlation_to_book": -0.05,
       "corr_n_obs": 124,
-      "priced_through": "2026-12-04",
+      "priced_through": "2026-12-07",
       "curve_implied_yield_pct": null,
       "curve_type": null,
       "avg_maturity_years": null,
@@ -734,10 +734,10 @@
       "yield_per_duration": 0.0075,
       "near_zero_duration": false,
       "vol_126_ann": 0.0574,
-      "return_1y": -0.0074,
-      "correlation_to_book": -0.1216,
+      "return_1y": -0.0048,
+      "correlation_to_book": -0.1199,
       "corr_n_obs": 124,
-      "priced_through": "2026-12-04",
+      "priced_through": "2026-12-07",
       "curve_implied_yield_pct": null,
       "curve_type": null,
       "avg_maturity_years": null,
@@ -764,10 +764,10 @@
       "yield_per_duration": 0.0069,
       "near_zero_duration": false,
       "vol_126_ann": 0.0472,
-      "return_1y": -0.0118,
-      "correlation_to_book": -0.1271,
+      "return_1y": -0.009,
+      "correlation_to_book": -0.128,
       "corr_n_obs": 124,
-      "priced_through": "2026-12-04",
+      "priced_through": "2026-12-07",
       "curve_implied_yield_pct": null,
       "curve_type": null,
       "avg_maturity_years": null,
@@ -794,10 +794,10 @@
       "yield_per_duration": 0.007,
       "near_zero_duration": false,
       "vol_126_ann": 0.0459,
-      "return_1y": -0.0112,
-      "correlation_to_book": -0.138,
+      "return_1y": -0.009,
+      "correlation_to_book": -0.1381,
       "corr_n_obs": 124,
-      "priced_through": "2026-12-04",
+      "priced_through": "2026-12-07",
       "curve_implied_yield_pct": null,
       "curve_type": null,
       "avg_maturity_years": null,
