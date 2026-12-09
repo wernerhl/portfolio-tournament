@@ -15,21 +15,13 @@
    "issue": 52,
    "chronic_flagged": true
   },
-  "brief:missing": {
-   "severity": "HIGH",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08",
-   "age_sessions": 1,
-   "n_lines": 1,
-   "detail": "no brief entry for the last session 2026-12-08 (last: 2026-12-07)"
-  },
   "calendar:treasury_source": {
    "severity": "HIGH",
    "first_seen": "2026-12-04",
    "last_seen": "2026-12-08",
    "age_sessions": 3,
    "n_lines": 1,
-   "detail": "2 tentative auction(s) past their announcement date and not announced in TA_WS: 2026-12-08 10Y reopening (scheduled announcement 2026-12-03); 2026-12-10 30Y reopening (scheduled announcement 2026-12-03)"
+   "detail": "1 tentative auction(s) past their announcement date and not announced in TA_WS: 2026-12-10 30Y reopening (scheduled announcement 2026-12-03)"
   },
   "governance:coverage": {
    "severity": "HIGH",
@@ -44,7 +36,7 @@
    "first_seen": "2026-10-07",
    "last_seen": "2026-12-08",
    "age_sessions": 44,
-   "n_lines": 9,
+   "n_lines": 8,
    "detail": "visibility override AVGO review_by 2026-09-17 passed (decay should be active)",
    "issue": 53,
    "chronic_flagged": true
@@ -55,7 +47,7 @@
    "last_seen": "2026-12-08",
    "age_sessions": 44,
    "n_lines": 1,
-   "detail": "6 of the last 20 trading days captured (30% < 90%); missing: ['2026-11-09 no_run_in_window', '2026-11-16 no_run_in_window', '2026-11-17 no_run_in_window', '2026-11-18 no_run_in_window', '2026-11-19 no_run_in_window', '2026-11-23 no_run_in_window', '2026-11-24 no_run_in_window', '2026-11-25 no_run_in"
+   "detail": "6 of the last 20 trading days captured (30% < 90%); missing: ['2026-11-16 no_run_in_window', '2026-11-17 no_run_in_window', '2026-11-18 no_run_in_window', '2026-11-19 no_run_in_window', '2026-11-23 no_run_in_window', '2026-11-24 no_run_in_window', '2026-11-25 no_run_in_window', '2026-11-27 no_run_in"
   },
   "options:lens_spot_stale": {
    "severity": "HIGH",
@@ -71,7 +63,7 @@
    "last_seen": "2026-12-08",
    "age_sessions": 3,
    "n_lines": 1,
-   "detail": "no chain vintage for the last session 2026-12-08 (latest: 2026-12-03); not yet recorded in _index.json"
+   "detail": "no chain vintage for the last session 2026-12-08 (latest: 2026-12-03); reason no_run_in_window (first run of the day created 00:32 ET)"
   },
   "rates:stale": {
    "severity": "HIGH",
@@ -79,17 +71,9 @@
    "last_seen": "2026-12-08",
    "age_sessions": 44,
    "n_lines": 1,
-   "detail": "global-rates series older than their expected lag: ['uk10: 2026-12-03 (3 business days behind 2026-12-08, allowed 1)', 'uk30: 2026-12-04 (2 business days behind 2026-12-08, allowed 1)', 'ca10: 2026-12-04 (2 business days behind 2026-12-08, allowed 1)', 'usdjpy: 2026-11-23 (11 business days behind 20",
+   "detail": "global-rates series older than their expected lag: ['uk10: 2026-12-04 (2 business days behind 2026-12-08, allowed 1)']",
    "issue": 55,
    "chronic_flagged": true
-  },
-  "rates:vintage": {
-   "severity": "HIGH",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08",
-   "age_sessions": 1,
-   "n_lines": 1,
-   "detail": "no rates vintage for the session 2026-12-08 (latest 2026-12-07)"
   },
   "tournament:dead_columns": {
    "severity": "HIGH",
@@ -100,6 +84,15 @@
    "detail": "regime_v4_daily.csv: columns empty for last 5+ rows but populated earlier: ['p_7_20_random_forest', 'p_15_40_gradient_boost']",
    "issue": 56,
    "chronic_flagged": true
+  },
+  "universe:stale_ticker": {
+   "severity": "HIGH",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "age_sessions": 1,
+   "n_lines": 1,
+   "detail": "universe names with no price bar in the last five sessions (2026-12-02..2026-12-08): ['TECH']",
+   "issue": 60
   }
  }
 }
