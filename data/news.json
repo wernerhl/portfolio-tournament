@@ -1,7 +1,7 @@
 {
  "cadence": "intraday",
- "as_of": "2026-12-08",
- "fetched_at": "2026-12-09T01:47:29-05:00",
+ "as_of": "2026-12-09",
+ "fetched_at": "2026-12-09T18:27:29-05:00",
  "window_hours": 24,
  "stored_days": 7,
  "rule": "primary sources first: Tier 1 = the issuer's own release (Fed, BEA, BLS, Census, DOL, SEC EDGAR filings, company investor relations); Tier 2 = secondary headline feeds, labeled; bodies never stored; summaries system-written",
@@ -14,84 +14,726 @@
    "BMNR"
   ],
   "top40": [
-   "APA",
-   "ADBE",
-   "GEV",
-   "ADSK",
    "META",
+   "ADBE",
+   "ADSK",
    "AMP",
-   "CF",
+   "GEV",
+   "EXPE",
    "CEG",
+   "APA",
+   "ZTS",
+   "SCHW",
+   "DASH",
    "NEM",
    "AXP",
-   "EXPE",
-   "ZTS",
+   "HON",
+   "INTU",
    "WDAY",
    "CRM",
    "NOC",
-   "INTU",
-   "DASH",
-   "TPR",
    "RJF",
-   "HON",
-   "GOOG",
-   "UHS",
-   "ALL",
-   "LMT",
-   "HIG",
-   "RTX",
-   "COP",
-   "VLO",
-   "GDDY",
-   "OXY",
-   "EXE",
-   "BMY",
-   "AON",
+   "CF",
    "DXCM",
-   "SCHW",
-   "PFG",
-   "EOG",
+   "LMT",
+   "GOOG",
+   "HIG",
+   "TPR",
+   "UHS",
+   "EXE",
+   "MSFT",
+   "JKHY",
+   "HSY",
+   "AON",
    "IT",
-   "BKNG",
-   "EQT"
+   "EQT",
+   "PFG",
+   "PEP",
+   "ALL",
+   "RTX",
+   "RMD",
+   "VLO",
+   "TROW"
   ]
  },
  "sources_status": {
-  "fed_press": "ok n=1 (parsed 20)",
+  "fed_press": "ok n=3 (parsed 20)",
   "fed_speeches": "ok n=0 (parsed 15)",
-  "bea": "ok n=2 (parsed 51)",
+  "bea": "ok n=1 (parsed 51)",
   "bea_release_day": "skipped: primary feed ok",
   "bls_release_day": "ok n=1 (constructed 1)",
   "census": "ok n=2 (parsed 18)",
   "dol": "ok n=2 (parsed 10)",
-  "edgar": "ok n=80 (parsed 43 names)",
-  "ir_avgo": "ok n=0 (parsed 10)",
+  "edgar": "ok n=72 (parsed 43 names)",
+  "ir_avgo": "failed: HTTPError: HTTP Error 403: Forbidden",
   "ir_nvda": "ok n=0 (parsed 20)",
-  "ir_gev": "ok n=2 (parsed 20)",
+  "ir_gev": "ok n=3 (parsed 20)",
   "ir_goog": "skipped: no feed found (checked 2026-09-30)",
   "ir_bmnr": "skipped: no feed found (checked 2026-09-30)",
   "ir_mu": "skipped: blocked: 403 to automated clients (checked 2026-09-30)",
   "ir_anet": "skipped: blocked: 403 to automated clients (checked 2026-09-30)",
   "yahoo_headlines:GEV": "ok n=6 (parsed 10)",
-  "yahoo_headlines:NVDA": "ok n=5 (parsed 10)",
-  "yahoo_headlines:AVGO": "ok n=6 (parsed 10)",
-  "yahoo_headlines:GOOG": "ok n=1 (parsed 10)",
+  "yahoo_headlines:NVDA": "ok n=8 (parsed 10)",
+  "yahoo_headlines:AVGO": "ok n=9 (parsed 10)",
+  "yahoo_headlines:GOOG": "ok n=6 (parsed 10)",
   "yahoo_headlines:BMNR": "ok n=8 (parsed 10)"
  },
  "excluded": {
   "vocabulary_rule": 0,
-  "directive_rule": 0,
-  "irrelevant": 32,
-  "out_of_window": 30132,
+  "directive_rule": 1,
+  "irrelevant": 19,
+  "out_of_window": 30357,
   "unparseable": 0
  },
  "counts": {
-  "items": 255,
-  "tier1": 119,
-  "tier2": 136,
-  "last24h": 47
+  "items": 258,
+  "tier1": 108,
+  "tier2": 150,
+  "last24h": 50
  },
  "items": [
+  {
+   "id": "7e3d78d6c6989e4099045170b2f64d0454090250",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by DoorDash, Inc.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/1792789/000183239026000033/xslF345X06/form4-12092026_111232.xml",
+   "timestamp": "2026-12-09T18:21:36-05:00",
+   "tickers": [
+    "DASH"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-09 · 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "8ac6c0a41f067137200d865e276c35f1fe100aad",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Dow Jones Futures: Nvidia Files 10-Q, Broadcom Earnings Strong After Stocks Erase Fed Losses",
+   "source": "Investor's Business Daily",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-nvidia-10-q-filing-broadcom-earnings-fed-rate-hikes/?src=A00220&yptr=yahoo",
+   "timestamp": "2026-12-09T18:20:02-05:00",
+   "tickers": [
+    "AVGO",
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Investor's Business Daily · about AVGO, NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "c821205cce44187fec6e69af99257d7e35a306c2",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by Meta Platforms, Inc.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326019066/xslF345X06/ownership.xml",
+   "timestamp": "2026-12-09T18:05:44-05:00",
+   "tickers": [
+    "META"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-09 · FORM 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "3c8294254c7f511d12118da2d591d944abd6e81f",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by HERSHEY CO",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/47111/000095014226003246/xslF345X06/es260864503_4-hsy.xml",
+   "timestamp": "2026-12-09T18:05:05-05:00",
+   "tickers": [
+    "HSY"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-09 · OWNERSHIP DOCUMENT",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "837e329deaec893f0a25dbcb66f69a16e9c6a263",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Is Alphabet Inc. (GOOGL) One of the Best AI Investments to Buy for 2027?",
+   "source": "Insider Monkey",
+   "source_id": "yahoo_headlines:GOOG",
+   "url": "https://finance.yahoo.com/technology/ai/articles/alphabet-inc-googl-one-best-224852642.html",
+   "timestamp": "2026-12-09T17:48:52-05:00",
+   "tickers": [
+    "GOOG"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Insider Monkey · about GOOG",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "c2b8e0a18e720ae29874c63b7bed27b0a05869b2",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Nvidia lists losing Jensen Huang, investigations as new risk factors in delayed 10-Q filing",
+   "source": "Yahoo Finance",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/technology/article/nvidia-lists-losing-jensen-huang-investigations-as-new-risk-factors-in-delayed-10-q-filing-224819578.html",
+   "timestamp": "2026-12-09T17:48:19-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "34fd25e91c75778f37b8a89559ad9b7db9b0896d",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "ADBE Stock Drops 8% After-Hours As Sales Outlook Lags Expectations Amid Rising AI Rivals; Customers Want ‘Best Of Both Worlds,’ CEO Says",
+   "source": "Stocktwits",
+   "source_id": "yahoo_headlines:GOOG",
+   "url": "https://stocktwits.com/news-articles/markets/equity/adbe-stock-drops-8-after-hours-as-2027-sales-outlook-lags-expectations-amid-rising-ai-rivals-customers-want-best-of-both-worlds-ceo-says/cN5k9jWR9D4",
+   "timestamp": "2026-12-09T17:36:52-05:00",
+   "tickers": [
+    "ADBE"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Stocktwits · about ADBE",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "da389bb74cd9aa8ab5832efec68f226bd39b86ea",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by DEXCOM INC",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/1093557/000109355726000217/xslF345X06/wk-form4_1796855021.xml",
+   "timestamp": "2026-12-09T17:23:44-05:00",
+   "tickers": [
+    "DXCM"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-09 · FORM 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "b41ecf6f80fd362107c2fd195f79f9efd175bcab",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Nvidia board cuts CEO Jensen Huang's salary to $1 amid investigations",
+   "source": "Yahoo Finance Video",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/video/nvidia-board-cuts-ceo-jensen-huangs-salary-to-1-amid-investigations-221408494.html",
+   "timestamp": "2026-12-09T17:14:08-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "43afb348706ad13ea10e04f425a256005b1a3bf3",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Salesforce (CRM) Unveiled Geminiforce For AI Workflows Across Enterprise Apps",
+   "source": "Simply Wall St.",
+   "source_id": "yahoo_headlines:GOOG",
+   "url": "https://finance.yahoo.com/technology/ai/articles/salesforce-crm-unveiled-geminiforce-ai-221249261.html",
+   "timestamp": "2026-12-09T17:12:49-05:00",
+   "tickers": [
+    "CRM"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Simply Wall St. · about CRM",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "eab71efe91b7c28704c720108fe8b8dbb31b3c5f",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Alphabet (GOOGL) Lands First On Site Quantum Deal And Expands Drone Delivery",
+   "source": "Simply Wall St.",
+   "source_id": "yahoo_headlines:GOOG",
+   "url": "https://finance.yahoo.com/technology/ai/articles/alphabet-googl-lands-first-quantum-220827797.html",
+   "timestamp": "2026-12-09T17:08:27-05:00",
+   "tickers": [
+    "GOOG"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Simply Wall St. · about GOOG",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "fbe5c906039a6c2890f4cdb44d8512adf88ee050",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Nvidia files delayed 10-Q revealing 'multiple securities lawsuits' related to Megaspeed, Jensen Huang's salary falls to $1",
+   "source": "Yahoo Finance",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/technology/article/nvidia-files-delayed-10-q-revealing-multiple-securities-lawsuits-related-to-megaspeed-jensen-huangs-salary-falls-to-1-221136843.html",
+   "timestamp": "2026-12-09T16:57:06-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "699d501fd85301f4bd9c66c887800aca5cf8dd17",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Google's new quantum research looks very bad for bitcoin. Here's why.",
+   "source": "Yahoo Finance Video",
+   "source_id": "yahoo_headlines:GOOG",
+   "url": "https://finance.yahoo.com/video/googles-new-quantum-research-looks-very-bad-for-bitcoin-heres-why-215439309.html",
+   "timestamp": "2026-12-09T16:54:39-05:00",
+   "tickers": [
+    "GOOG"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance Video · about GOOG",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "f5ac8b8ee1f4467a7206e5d988201221c715ed58",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Broadcom surges as AI chip growth drives stronger-than-expected outlook",
+   "source": "Investing.com",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-surges-ai-chip-growth-215220244.html",
+   "timestamp": "2026-12-09T16:52:20-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Investing.com · about AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "5782997475c03a919559824ff270e56f75506322",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by Salesforce, Inc.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000264/xslF345X06/form4.xml",
+   "timestamp": "2026-12-09T16:51:19-05:00",
+   "tickers": [
+    "CRM"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-09 · PRIMARY DOCUMENT",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "c239f372bb993922410ba458b07dd817b9c6b5e4",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Broadcom Tops Q4 Targets, Continues Quickening Growth Streak",
+   "source": "Investor's Business Daily",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://www.investors.com/news/technology/broadcom-stock-avgo-fiscal-q4-2026-earnings/?src=A00220&yptr=yahoo",
+   "timestamp": "2026-12-09T16:50:56-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Investor's Business Daily · about AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "60c4becc57175daec2168843922d08cd78d5098b",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by NVIDIA CORP",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000181822426000008/xslF345X06/wk-form4_1796852890.xml",
+   "timestamp": "2026-12-09T16:48:12-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-09 · FORM 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "86435eb1f7b261a24b4ba18cdf42840c0040c62c",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Broadcom Fourth-Quarter Results Beat Estimates on Surging AI Chip Sales",
+   "source": "MT Newswires",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-fourth-quarter-results-beat-214737454.html",
+   "timestamp": "2026-12-09T16:47:37-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · MT Newswires · about AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "efa977e4a12642c23e6e5204e184754ff524fa7c",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Broadcom Earnings Deliver Modest Beat. Stock Rises Modestly in Turn.",
+   "source": "Barrons.com",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://www.barrons.com/articles/broadcom-earnings-stock-price-ef340dc5?siteid=yhoof2&yptr=yahoo",
+   "timestamp": "2026-12-09T16:46:00-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Barrons.com · about AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "2d6854151060c6d885903dd9de3386d8675bb06f",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Broadcom Gets $20 Billion Buyback Authorization as AI Demand Boosts Revenue",
+   "source": "The Wall Street Journal",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://www.wsj.com/business/earnings/broadcom-gets-20-billion-buyback-authorization-as-ai-demand-boosts-revenue-f6365c16?siteid=yhoof2&yptr=yahoo",
+   "timestamp": "2026-12-09T16:45:00-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · The Wall Street Journal · about AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "7bb8c1df826441596ad9e0177d3b049b161408c3",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "10-Q filed by NVIDIA CORP",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+   "timestamp": "2026-12-09T16:41:29-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "EDGAR 10-Q · filed 2026-12-09 · 10-Q",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "7119fe4ea642e362e5cf8e6c912f9d61e6495a3f",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "8-K filed by NVIDIA CORP",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm",
+   "timestamp": "2026-12-09T16:39:34-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "EDGAR 8-K · filed 2026-12-09 · 8-K",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "409b5c1d276c682d52ac5fdf8c7eb97bcfb8a758",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by DoorDash, Inc.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/1792789/000179033026000018/xslF345X06/form4.xml",
+   "timestamp": "2026-12-09T16:34:52-05:00",
+   "tickers": [
+    "DASH"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-09 · STATEMENT OF CHANGES IN BENEFICIAL OWNERSHIP OF SECURITIES",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "9122299210eecd9945fae91bccb632b102ca3d05",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "8-K filed by Broadcom Inc.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-20261209.htm",
+   "timestamp": "2026-12-09T16:17:56-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "EDGAR 8-K · filed 2026-12-09 · 8-K",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "d8a6d0ce4ab702926e64dc6eec503020eec9f38a",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by GARTNER INC",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/749251/000074925126000353/xslF345X06/form4.xml",
+   "timestamp": "2026-12-09T16:15:33-05:00",
+   "tickers": [
+    "IT"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-09 · PRIMARY DOCUMENT",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "a374d82e6bf2ae3544158266891c5fdb469fdbe3",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "8-K filed by MICROSOFT CORP",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm",
+   "timestamp": "2026-12-09T16:11:18-05:00",
+   "tickers": [
+    "MSFT"
+   ],
+   "topics": [],
+   "summary": "EDGAR 8-K · filed 2026-12-09 · 8-K",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "7abba3c431c356da4fad6256b90068a433635617",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "8-K filed by ADOBE INC.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbe-20261209.htm",
+   "timestamp": "2026-12-09T16:05:50-05:00",
+   "tickers": [
+    "ADBE"
+   ],
+   "topics": [],
+   "summary": "EDGAR 8-K · filed 2026-12-09 · 8-K",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "b8ed135fe96e88028b0075d9f8b37770aae1c5a0",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "How Nvidia's chips move across the world",
+   "source": "Yahoo Finance",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/technology/article/how-nvidias-chips-move-across-the-world-203746274.html",
+   "timestamp": "2026-12-09T15:37:46-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "df5e436ca74d4a86d3b979286b84999986dcecaa",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+   "source": "Federal Reserve Board press release",
+   "source_id": "fed_press",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+   "timestamp": "2026-12-09T14:00:00-05:00",
+   "tickers": [],
+   "topics": [
+    "FOMC"
+   ],
+   "summary": "Tier 1 · Federal Reserve Board press release · Monetary Policy · topics: FOMC",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "7d236629684d16d9c297b28923f1c61290d21dc4",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Federal Reserve issues FOMC statement",
+   "source": "Federal Reserve Board press release",
+   "source_id": "fed_press",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "timestamp": "2026-12-09T14:00:00-05:00",
+   "tickers": [],
+   "topics": [
+    "FOMC"
+   ],
+   "summary": "Tier 1 · Federal Reserve Board press release · Monetary Policy · topics: FOMC",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "dea13850c421669dd97d5121141049153c4c4def",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Trump weighs in on interest rate decision, AI concerns piling up, Nvidia faces test with auditor",
+   "source": "Yahoo Finance Video",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/video/trump-weighs-in-on-interest-rate-decision-ai-concerns-piling-up-nvidia-faces-test-with-auditor-184053741.html",
+   "timestamp": "2026-12-09T13:40:53-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "0d6db612e712e765e40e50f323f6809a331f749a",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Broadcom gives upbeat outlook, tops revenue and earnings estimates",
+   "source": "Yahoo Finance",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://finance.yahoo.com/markets/article/broadcom-gives-upbeat-outlook-tops-revenue-and-earnings-estimates-213922487.html",
+   "timestamp": "2026-12-09T13:34:59-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance · about AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "f09311ed1a0a3f885fabc107a6122e30230d8dcb",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Nvidia and PwC are Wall Street's 'will they, won't they' story right now",
+   "source": "Yahoo Finance Video",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/video/nvidia-and-pwc-are-wall-streets-will-they-wont-they-story-right-now-183339563.html",
+   "timestamp": "2026-12-09T13:33:39-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "d50d1fcc87aec1aa23086735f88bd18e113d30f5",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "After Nvidia hearing, Sen. Warren says AI executives could face jail time if their models hurt people",
+   "source": "Yahoo Finance",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/technology/article/after-nvidia-hearing-sen-warren-says-ai-executives-could-face-jail-time-if-their-models-hurt-people-180000638.html",
+   "timestamp": "2026-12-09T13:00:00-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "939e12d40a8f27c8d3df3919299dfa42e3baecd1",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Broadcom earnings, Micron's stock buyback, the Fed, & Nvidia: Key stories to watch",
+   "source": "Yahoo Finance Video",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/video/broadcom-earnings-microns-stock-buyback-the-fed--nvidia-key-stories-to-watch-154005341.html",
+   "timestamp": "2026-12-09T10:40:05-05:00",
+   "tickers": [
+    "NVDA",
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA, AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "a6762ec507f083857da4e7cbcadf78e6f5d219ea",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Investors brace for market whipsaw and breaking down comparisons of Nvidia and Enron",
+   "source": "Yahoo Finance Video",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://finance.yahoo.com/video/investors-brace-for-market-whipsaw-and-breaking-down-comparisons-of-nvidia-and-enron-150828100.html",
+   "timestamp": "2026-12-09T10:08:28-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "3f5c38dcc191db5cafc9f38ae5e404b55f9c440a",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Bloom Energy vs. GE Vernova: Which AI Power Stock Has the Better Path From Here?",
+   "source": "Motley Fool",
+   "source_id": "yahoo_headlines:GEV",
+   "url": "https://www.fool.com/investing/2026/12/09/bloom-energy-vs-ge-vernova-which-ai-power-stock-has-the-better-path-from-here/",
+   "timestamp": "2026-12-09T08:28:01-05:00",
+   "tickers": [
+    "GEV"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Motley Fool · about GEV",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "3182cbf709ea93a3f3bc3196e0dc5c6f57794fe4",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "8-K filed by Constellation Energy Corp",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000125/ceg-20261209.htm",
+   "timestamp": "2026-12-09T07:01:13-05:00",
+   "tickers": [
+    "CEG"
+   ],
+   "topics": [],
+   "summary": "EDGAR 8-K · filed 2026-12-09 · 8-K",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "c57f8efa64d613c8906f590415b92d43a1774125",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "GE Vernova (GEV) Secures Gas Turbine Contracts In Vietnam And Canada",
+   "source": "Simply Wall St.",
+   "source_id": "yahoo_headlines:GEV",
+   "url": "https://finance.yahoo.com/energy/articles/ge-vernova-gev-secures-gas-110804143.html",
+   "timestamp": "2026-12-09T06:08:04-05:00",
+   "tickers": [
+    "GEV"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Simply Wall St. · about GEV",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "a60aa21f53197b84ef677a4ccf7c7e52b14154b9",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "GE Vernova to modernize Shin Oita power station with advanced gas turbine technology in Japan",
+   "source": "GE Vernova investor relations",
+   "source_id": "ir_gev",
+   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-modernize-shin-oita-power-station-advanced-gas-turbine-technology-japan",
+   "timestamp": "2026-12-09T04:52:19-05:00",
+   "tickers": [
+    "GEV"
+   ],
+   "topics": [],
+   "summary": "Tier 1 · issuer press release · GEV · GE Vernova investor relations",
+   "disclosure_lag_label": null
+  },
   {
    "id": "b6b7cee8b6bc13ae7635346deb00540a10ed7aaf",
    "tier": 2,
@@ -123,6 +765,22 @@
    ],
    "topics": [],
    "summary": "Tier 2 headline · Simply Wall St. · about DASH",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "cf3a02ec4e9409b4024a4a4edad1f5bd67276123",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Warning for GE Vernova: Power Orders Could “Start to Decline in 2027,” per Julian Mitchell",
+   "source": "TIKR",
+   "source_id": "yahoo_headlines:GEV",
+   "url": "https://www.tikr.com/blog/warning-for-ge-vernova-power-orders-could-start-to-decline-in-2027-per-julian-mitchell?ref=yahoofinance&tlnk=yf-261209-gf9h7762",
+   "timestamp": "2026-12-08T23:00:07-05:00",
+   "tickers": [
+    "GEV"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · TIKR · about GEV",
    "disclosure_lag_label": null
   },
   {
@@ -235,6 +893,198 @@
    ],
    "topics": [],
    "summary": "EDGAR 4 · filed 2026-12-08 · 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "db93cbe04ea4954d2e669576a89ef92fab6a644d",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by MICROSOFT CORP",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000264/xslF345X06/form4.xml",
+   "timestamp": "2026-12-08T18:10:18-05:00",
+   "tickers": [
+    "MSFT"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-08 · STATEMENT OF CHANGES IN BENEFICIAL OWNERSHIP OF SECURITIES",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "37f5e920e55dc82089ee73e8d1e14d2688199bf9",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by MICROSOFT CORP",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000263/xslF345X06/form4.xml",
+   "timestamp": "2026-12-08T18:09:55-05:00",
+   "tickers": [
+    "MSFT"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-08 · STATEMENT OF CHANGES IN BENEFICIAL OWNERSHIP OF SECURITIES",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "90c5b7b78d62b6a646cae88855db9734294fd083",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by MICROSOFT CORP",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000262/xslF345X06/form4.xml",
+   "timestamp": "2026-12-08T18:09:26-05:00",
+   "tickers": [
+    "MSFT"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-08 · STATEMENT OF CHANGES IN BENEFICIAL OWNERSHIP OF SECURITIES",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "8a91274fc2d3016472a8b41619c7cd31b50ec990",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by MICROSOFT CORP",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000261/xslF345X06/form4.xml",
+   "timestamp": "2026-12-08T18:09:06-05:00",
+   "tickers": [
+    "MSFT"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-08 · STATEMENT OF CHANGES IN BENEFICIAL OWNERSHIP OF SECURITIES",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "a3a84e49b0f8689e41c94bdd5fc1c7bc01629454",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by MICROSOFT CORP",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000260/xslF345X06/form4.xml",
+   "timestamp": "2026-12-08T18:08:41-05:00",
+   "tickers": [
+    "MSFT"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-08 · STATEMENT OF CHANGES IN BENEFICIAL OWNERSHIP OF SECURITIES",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "ffaa70f3cdac2faefac6f43d9909652fec21eeab",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by MICROSOFT CORP",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000259/xslF345X06/form4.xml",
+   "timestamp": "2026-12-08T18:08:14-05:00",
+   "tickers": [
+    "MSFT"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-08 · STATEMENT OF CHANGES IN BENEFICIAL OWNERSHIP OF SECURITIES",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "b40f09a3847b56e6b9fdfa93d34d6abec58f9870",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by MICROSOFT CORP",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000258/xslF345X06/form4.xml",
+   "timestamp": "2026-12-08T18:07:49-05:00",
+   "tickers": [
+    "MSFT"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-08 · STATEMENT OF CHANGES IN BENEFICIAL OWNERSHIP OF SECURITIES",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "96a22e0facb57cc7b002c7698dffce5cee074f0a",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by MICROSOFT CORP",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000257/xslF345X06/form4.xml",
+   "timestamp": "2026-12-08T18:07:26-05:00",
+   "tickers": [
+    "MSFT"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-08 · STATEMENT OF CHANGES IN BENEFICIAL OWNERSHIP OF SECURITIES",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "4c5fd1a92841149018da3e105d30914df89cb5f9",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by MICROSOFT CORP",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000256/xslF345X06/form4.xml",
+   "timestamp": "2026-12-08T18:06:59-05:00",
+   "tickers": [
+    "MSFT"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-08 · STATEMENT OF CHANGES IN BENEFICIAL OWNERSHIP OF SECURITIES",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "50d178a91ad3a6c0321f6b0c6c0a1eeb44f7c19c",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by MICROSOFT CORP",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000255/xslF345X06/form4.xml",
+   "timestamp": "2026-12-08T18:06:34-05:00",
+   "tickers": [
+    "MSFT"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-08 · STATEMENT OF CHANGES IN BENEFICIAL OWNERSHIP OF SECURITIES",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "742c1146e7b3be8434d5b46efca25c4e406656ee",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by MICROSOFT CORP",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000254/xslF345X06/form4.xml",
+   "timestamp": "2026-12-08T18:05:59-05:00",
+   "tickers": [
+    "MSFT"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-08 · STATEMENT OF CHANGES IN BENEFICIAL OWNERSHIP OF SECURITIES",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "1ec1fbd2bc6c1f0db4da3f5002794a1936222432",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by MICROSOFT CORP",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000253/xslF345X06/form4.xml",
+   "timestamp": "2026-12-08T18:05:29-05:00",
+   "tickers": [
+    "MSFT"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-08 · STATEMENT OF CHANGES IN BENEFICIAL OWNERSHIP OF SECURITIES",
    "disclosure_lag_label": null
   },
   {
@@ -1070,6 +1920,22 @@
    ],
    "topics": [],
    "summary": "EDGAR 8-K · filed 2026-12-07 · 8-K",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "c2d9c0482589e51b2e67b7b21ed9ee745004973e",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by HERSHEY CO",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/47111/000095014226003217/xslF345X06/es260863205_4-hsy.xml",
+   "timestamp": "2026-12-07T16:02:39-05:00",
+   "tickers": [
+    "HSY"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-07 · OWNERSHIP DOCUMENT",
    "disclosure_lag_label": null
   },
   {
@@ -2689,6 +3555,86 @@
    "disclosure_lag_label": null
   },
   {
+   "id": "b400ed1970281b635e5e8ea89db320f285cb8f6f",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by PEPSICO INC",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/77476/000162828026077072/xslF345X06/wk-form4_1796331867.xml",
+   "timestamp": "2026-12-03T16:04:32-05:00",
+   "tickers": [
+    "PEP"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-03 · FORM 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "0cc545faf87d30cee7ebf8d8994ffde0a2ce1d49",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by PEPSICO INC",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/77476/000162828026077070/xslF345X06/wk-form4_1796331859.xml",
+   "timestamp": "2026-12-03T16:04:22-05:00",
+   "tickers": [
+    "PEP"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-03 · FORM 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "5908cff4a36eda2e6dd60538a8bb079b4a152c74",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by PEPSICO INC",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/77476/000162828026077069/xslF345X06/wk-form4_1796331852.xml",
+   "timestamp": "2026-12-03T16:04:14-05:00",
+   "tickers": [
+    "PEP"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-03 · FORM 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "f328bcd7445aac657fcbd5917f01f39bdb3dbf48",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by PEPSICO INC",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/77476/000162828026077068/xslF345X06/wk-form4_1796331844.xml",
+   "timestamp": "2026-12-03T16:04:07-05:00",
+   "tickers": [
+    "PEP"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-03 · FORM 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "7f1074239798a9934845f020c921b32c7d963ed0",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by PEPSICO INC",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/77476/000162828026077066/xslF345X06/wk-form4_1796331837.xml",
+   "timestamp": "2026-12-03T16:03:59-05:00",
+   "tickers": [
+    "PEP"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-03 · FORM 4",
+   "disclosure_lag_label": null
+  },
+  {
    "id": "ced80ca87e5e9135103cf08c600d88b60916c556",
    "tier": 2,
    "tier_label": "secondary",
@@ -3125,6 +4071,22 @@
    "disclosure_lag_label": "disclosed trade — reports lag the trade by up to 45 days; shown as news only, no signal"
   },
   {
+   "id": "508861b1e3bf2fb9d9e7e7ee33dbb3dd9799b0dd",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "8-K filed by HERSHEY CO",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/47111/000162828026076897/hsy-20261130.htm",
+   "timestamp": "2026-12-03T07:07:30-05:00",
+   "tickers": [
+    "HSY"
+   ],
+   "topics": [],
+   "summary": "EDGAR 8-K · filed 2026-12-03 · FORM 8-K",
+   "disclosure_lag_label": null
+  },
+  {
    "id": "300753ce8c55815022f128e1bf8cdd8b705a87b0",
    "tier": 1,
    "tier_label": "primary",
@@ -3267,950 +4229,36 @@
    "topics": [],
    "summary": "EDGAR 4 · filed 2026-12-02 · FORM 4",
    "disclosure_lag_label": null
-  },
-  {
-   "id": "b00993cd16ecb2ce87178a9ee0b1d12e42760612",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "10-Q filed by Salesforce, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm",
-   "timestamp": "2026-12-02T18:25:09-05:00",
-   "tickers": [
-    "CRM"
-   ],
-   "topics": [],
-   "summary": "EDGAR 10-Q · filed 2026-12-03 · 10-Q",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "8c8f61b4d23936f5454959716d694e996b7a08d3",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by GE Vernova Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1996810/000183114926000004/xslF345X06/wk-form4_1796251392.xml",
-   "timestamp": "2026-12-02T17:43:15-05:00",
-   "tickers": [
-    "GEV"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "b5f943e0282648e17147a70829a8351d95837f0f",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by GE Vernova Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1996810/000155125626000005/xslF345X06/wk-form4_1796251341.xml",
-   "timestamp": "2026-12-02T17:42:23-05:00",
-   "tickers": [
-    "GEV"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "a07bcc0fd6ffec03ce8dcfb9acbfe1dd40368984",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by PayPal Holdings, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000119312526485518/xslF345X06/ownership.xml",
-   "timestamp": "2026-12-02T17:40:13-05:00",
-   "tickers": [
-    "PYPL"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "12b6002c90dacc0ebb7da2539c85ac4ebc342240",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by PayPal Holdings, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000119312526485517/xslF345X06/ownership.xml",
-   "timestamp": "2026-12-02T17:40:11-05:00",
-   "tickers": [
-    "PYPL"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "960cd41cf2ed1264be6b02afaae3dccb3e1059fb",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by PayPal Holdings, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000119312526485516/xslF345X06/ownership.xml",
-   "timestamp": "2026-12-02T17:40:09-05:00",
-   "tickers": [
-    "PYPL"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "9147acc0045ef8a72ab2f054d3eb3a8016c777c6",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by PayPal Holdings, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000119312526485514/xslF345X06/ownership.xml",
-   "timestamp": "2026-12-02T17:40:07-05:00",
-   "tickers": [
-    "PYPL"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "f82f8eda5a3b129fb9762e80d28e27331462eea7",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by PayPal Holdings, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000119312526485515/xslF345X06/ownership.xml",
-   "timestamp": "2026-12-02T17:40:06-05:00",
-   "tickers": [
-    "PYPL"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "67ec7616519a8464b1ee25a13c92fb6749dcff32",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by PayPal Holdings, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000119312526485513/xslF345X06/ownership.xml",
-   "timestamp": "2026-12-02T17:40:04-05:00",
-   "tickers": [
-    "PYPL"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "c35318267276729c647fae7dc4fba7932038fd6d",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by Workday, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1327811/000206077426000019/xslF345X06/wk-form4_1796251022.xml",
-   "timestamp": "2026-12-02T17:37:04-05:00",
-   "tickers": [
-    "WDAY"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "bc9dd60ed1846daf3d98df209373c735f37ea258",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by Workday, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1327811/000093807126000069/xslF345X06/wk-form4_1796250968.xml",
-   "timestamp": "2026-12-02T17:36:12-05:00",
-   "tickers": [
-    "WDAY"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "df18bd887867f8dc07669874efc115b4dadee5fb",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by Workday, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1327811/000178794426000015/xslF345X06/wk-form4_1796250867.xml",
-   "timestamp": "2026-12-02T17:34:29-05:00",
-   "tickers": [
-    "WDAY"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "989fcc114f384f052ca8d57f1e1312ed899ad0af",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by DEXCOM INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1093557/000109355726000215/xslF345X06/wk-form4_1796249298.xml",
-   "timestamp": "2026-12-02T17:08:21-05:00",
-   "tickers": [
-    "DXCM"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "438446f405495b5c0396a42d010f6c4dc268a818",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by MOODYS CORP /DE/",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1059556/000148115326000022/xslF345X06/wk-form4_1796247972.xml",
-   "timestamp": "2026-12-02T16:46:15-05:00",
-   "tickers": [
-    "MCO"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "04ac92ce8b2b35ef4d47826062ff70a90dcab8dc",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by NETFLIX INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000340/xslF345X06/wk-form4_1796247321.xml",
-   "timestamp": "2026-12-02T16:35:24-05:00",
-   "tickers": [
-    "NFLX"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "92be6dce4a41c22af826be47bd67e0e75e0596de",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by NETFLIX INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000338/xslF345X06/wk-form4_1796247290.xml",
-   "timestamp": "2026-12-02T16:34:53-05:00",
-   "tickers": [
-    "NFLX"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "f970c11cc4777b075f2d2c17a1b266d7fa84fb1c",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by NETFLIX INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000336/xslF345X06/wk-form4_1796247253.xml",
-   "timestamp": "2026-12-02T16:34:15-05:00",
-   "tickers": [
-    "NFLX"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "b14ac5f1ecf6265273b0c189322ec840d71c26fc",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by NETFLIX INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000334/xslF345X06/wk-form4_1796247222.xml",
-   "timestamp": "2026-12-02T16:33:45-05:00",
-   "tickers": [
-    "NFLX"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "a0025e17ba4c204d3558c502e0b958425de8afa1",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by NETFLIX INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000332/xslF345X06/wk-form4_1796247183.xml",
-   "timestamp": "2026-12-02T16:33:07-05:00",
-   "tickers": [
-    "NFLX"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "d5d82e02ba7fab245b91d674d1ca10d755e233eb",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by NETFLIX INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000330/xslF345X06/wk-form4_1796247137.xml",
-   "timestamp": "2026-12-02T16:32:19-05:00",
-   "tickers": [
-    "NFLX"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "7523723e27c78baf9f996926d24dc83859b786e7",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by NETFLIX INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000328/xslF345X06/wk-form4_1796247096.xml",
-   "timestamp": "2026-12-02T16:31:38-05:00",
-   "tickers": [
-    "NFLX"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "d4caf5c2ed7acef7158eed44d44e9491038d0b98",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by NETFLIX INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000326/xslF345X06/wk-form4_1796247021.xml",
-   "timestamp": "2026-12-02T16:30:23-05:00",
-   "tickers": [
-    "NFLX"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "b0a7327d5199b29af31757e19c58bb22deead482",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by Zoetis Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1555280/000162828026076791/xslF345X06/wk-form4_1796246982.xml",
-   "timestamp": "2026-12-02T16:29:45-05:00",
-   "tickers": [
-    "ZTS"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "452e3fbf4c692dc429cb870f91433012cb93c270",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by Zoetis Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1555280/000162828026076790/xslF345X06/wk-form4_1796246977.xml",
-   "timestamp": "2026-12-02T16:29:39-05:00",
-   "tickers": [
-    "ZTS"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "6ee48895a4d77177088f7f7e99e8539b4826d1f2",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by NETFLIX INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000324/xslF345X06/wk-form4_1796246975.xml",
-   "timestamp": "2026-12-02T16:29:37-05:00",
-   "tickers": [
-    "NFLX"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "b4f5479519e6e54d2c51de7ae4e8c96fbcdd428e",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by NETFLIX INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1065280/000110465926133806/xslF345X06/tm2631102-1_4seq1.xml",
-   "timestamp": "2026-12-02T16:27:33-05:00",
-   "tickers": [
-    "NFLX"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · OWNERSHIP DOCUMENT",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "b13387f0b2e9fb4f3909e0f64a4d1f36846f5a58",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by RAYMOND JAMES FINANCIAL INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/720005/000122520826009300/xslF345X06/doc4.xml",
-   "timestamp": "2026-12-02T16:26:44-05:00",
-   "tickers": [
-    "RJF"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "eb671ef7e5aa61f2ea68cf848361e496c55ebdba",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by GARTNER INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/749251/000074925126000347/xslF345X06/form4.xml",
-   "timestamp": "2026-12-02T16:19:53-05:00",
-   "tickers": [
-    "IT"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · PRIMARY DOCUMENT",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "5552724ed673eb0b04afbacddcd62a8d4bab7fca",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by GARTNER INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/749251/000074925126000346/xslF345X06/form4.xml",
-   "timestamp": "2026-12-02T16:18:56-05:00",
-   "tickers": [
-    "IT"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · PRIMARY DOCUMENT",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "437d429e1b0ce58cc1ccc5c8a576e7cbee22e02f",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by GARTNER INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/749251/000074925126000345/xslF345X06/form4.xml",
-   "timestamp": "2026-12-02T16:17:39-05:00",
-   "tickers": [
-    "IT"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · PRIMARY DOCUMENT",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "499d59ee8564d0f66b2d56a92d2f08217264af5c",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by GARTNER INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/749251/000074925126000344/xslF345X06/form4.xml",
-   "timestamp": "2026-12-02T16:16:37-05:00",
-   "tickers": [
-    "IT"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · PRIMARY DOCUMENT",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "63fdbbd889ec9974b0a9bda2c4de8535eaa36934",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by GARTNER INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/749251/000074925126000343/xslF345X06/form4.xml",
-   "timestamp": "2026-12-02T16:15:30-05:00",
-   "tickers": [
-    "IT"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · PRIMARY DOCUMENT",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "1b513b9813aced2d0368da23c495a2147c7d63a1",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by RAYMOND JAMES FINANCIAL INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/720005/000122520826009299/xslF345X06/doc4.xml",
-   "timestamp": "2026-12-02T16:11:25-05:00",
-   "tickers": [
-    "RJF"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "0d45092b73bad2e924304480f377d4dc0e36c5b6",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by RAYMOND JAMES FINANCIAL INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/720005/000122520826009298/xslF345X06/doc4.xml",
-   "timestamp": "2026-12-02T16:10:24-05:00",
-   "tickers": [
-    "RJF"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "fd9ad33e4697fb5c2e06c7066bf4d62598dc1fab",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by RAYMOND JAMES FINANCIAL INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/720005/000122520826009297/xslF345X06/doc4.xml",
-   "timestamp": "2026-12-02T16:08:20-05:00",
-   "tickers": [
-    "RJF"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "cbb2cf7fd269820565ec7442d90eb45f4a6bd5f3",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "8-K filed by Salesforce, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-20261202.htm",
-   "timestamp": "2026-12-02T16:06:37-05:00",
-   "tickers": [
-    "CRM"
-   ],
-   "topics": [],
-   "summary": "EDGAR 8-K · filed 2026-12-02 · 8-K",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "78f57432ef1f1b35d94da9792f6867f9cdc3e003",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by RAYMOND JAMES FINANCIAL INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/720005/000122520826009296/xslF345X06/doc4.xml",
-   "timestamp": "2026-12-02T16:06:18-05:00",
-   "tickers": [
-    "RJF"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "71ccbcafb734d5df383b4590676174a785bee02e",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by RAYMOND JAMES FINANCIAL INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/720005/000122520826009295/xslF345X06/doc4.xml",
-   "timestamp": "2026-12-02T16:05:15-05:00",
-   "tickers": [
-    "RJF"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "87dcf95839c12e77ffe3bf53f53db52c48f12492",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by RAYMOND JAMES FINANCIAL INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/720005/000122520826009294/xslF345X06/doc4.xml",
-   "timestamp": "2026-12-02T16:04:12-05:00",
-   "tickers": [
-    "RJF"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "1fcb20b396083eaea1923a4f9831c9b1c45084da",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by RAYMOND JAMES FINANCIAL INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/720005/000122520826009293/xslF345X06/doc4.xml",
-   "timestamp": "2026-12-02T16:03:11-05:00",
-   "tickers": [
-    "RJF"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "9e6cda8d0a5275e19f49ccc01977f8a76664c142",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by RAYMOND JAMES FINANCIAL INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/720005/000122520826009292/xslF345X06/doc4.xml",
-   "timestamp": "2026-12-02T16:02:09-05:00",
-   "tickers": [
-    "RJF"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "95eef931d56aaec860c8e8b6bd4b63db77391d4f",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by RAYMOND JAMES FINANCIAL INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/720005/000122520826009291/xslF345X06/doc4.xml",
-   "timestamp": "2026-12-02T16:02:07-05:00",
-   "tickers": [
-    "RJF"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "ae4170752d6db04e9a5bd1a6f6011848fcf6ee54",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by RAYMOND JAMES FINANCIAL INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/720005/000122520826009290/xslF345X06/doc4.xml",
-   "timestamp": "2026-12-02T16:00:04-05:00",
-   "tickers": [
-    "RJF"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "d7248ebdca5a40062939191ceb400414343a7b7a",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by RAYMOND JAMES FINANCIAL INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/720005/000122520826009289/xslF345X06/doc4.xml",
-   "timestamp": "2026-12-02T15:59:02-05:00",
-   "tickers": [
-    "RJF"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "16c41a95a973b5dc00cce2c95edc3e28fee9ee87",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by RAYMOND JAMES FINANCIAL INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/720005/000122520826009288/xslF345X06/doc4.xml",
-   "timestamp": "2026-12-02T15:59:00-05:00",
-   "tickers": [
-    "RJF"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "28997e774fc8212f970f8bace1868aec0fd177d8",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by RAYMOND JAMES FINANCIAL INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/720005/000122520826009287/xslF345X06/doc4.xml",
-   "timestamp": "2026-12-02T15:54:56-05:00",
-   "tickers": [
-    "RJF"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-02 · 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "68d0043abb0e23f688a66f7850443bcbc958257f",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Bitmine's Tom Lee Is Making the Case That \"ETH Is Money.\" Is It the Key to Unlocking Ethereum's Value?",
-   "source": "Motley Fool",
-   "source_id": "yahoo_headlines:BMNR",
-   "url": "https://www.fool.com/investing/2026/12/02/bitmine-s-tom-lee-is-making-the-case-that-eth-is-money-is-it-the-key-to-unlocking-ethereum-s-value/",
-   "timestamp": "2026-12-02T13:45:02-05:00",
-   "tickers": [
-    "BMNR"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Motley Fool · about BMNR",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "b01e28f90a6632aaa2ce1d147b207489010df081",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "GE Vernova (GEV) Lifted Guidance Following Permitting Progress, Is It Fully Valued?",
-   "source": "Simply Wall St.",
-   "source_id": "yahoo_headlines:GEV",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/ge-vernova-gev-lifted-guidance-172116268.html",
-   "timestamp": "2026-12-02T12:21:16-05:00",
-   "tickers": [
-    "GEV"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Simply Wall St. · about GEV",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "d99c953e1807c81c9eb0083deba45564cd181f40",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Tom Lee Buys $99K in Bitmine Shares as BMNR Stock Nears Yearly Lows",
-   "source": "CryptoProwl",
-   "source_id": "yahoo_headlines:BMNR",
-   "url": "https://www.cryptoprowl.com/releases/tom-lee-buys-99k-in-bitmine-shares-as-bmnr-stock-nears-yearly-lows-8178",
-   "timestamp": "2026-12-02T11:59:00-05:00",
-   "tickers": [
-    "BMNR"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · CryptoProwl · about BMNR",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "7fb287cb6131c1e74389ccc2659ff3371fb81f7a",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Tom Lee Finally Buys BMNR Again, 68% Below His 2025 Bitmine Stock Price",
-   "source": "BeInCrypto",
-   "source_id": "yahoo_headlines:BMNR",
-   "url": "https://beincrypto.com/tom-lee-buys-bmnr-stock-again/",
-   "timestamp": "2026-12-02T11:21:43-05:00",
-   "tickers": [
-    "BMNR"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · BeInCrypto · about BMNR",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "b55167f83bd33aa1b6c1105f14a655a1e378cb7a",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "GDP by County and Personal Income by County, 2025",
-   "source": "BEA release",
-   "source_id": "bea",
-   "url": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
-   "timestamp": "2026-12-02T08:30:00-05:00",
-   "tickers": [],
-   "topics": [
-    "GDP"
-   ],
-   "summary": "Tier 1 · BEA release · topics: GDP · next release December 1, 2027",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "016fc03789cf76c4747c7a713bf572c512533783",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Dow Jones Futures Rise, Techs Fall As Lawmakers Rip Nvidia CEO Jensen Huang; Warren Buffett Dies At 96",
-   "source": "Investor's Business Daily",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-nvidia-bloom-energy-lead-ai-rebound-okta/?src=A00220&yptr=yahoo",
-   "timestamp": "2026-12-02T07:09:14-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Investor's Business Daily · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "0600b76b88bbd2dfa27b73fc8b929e7726efa086",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Nvidia shares fall premarket as lawmakers accuse Huang of \"willful blindness\"",
-   "source": "Investing.com",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-shares-fall-premarket-lawmakers-120122048.html",
-   "timestamp": "2026-12-02T07:01:22-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Investing.com · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "b9f72d46d1291024e1b83cd282fdf48a36ff118c",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Nvidia, Alphabet, Oracle, and Meta Platforms Are Rattling Wall Street With This $20 Billion Warning",
-   "source": "Motley Fool",
-   "source_id": "yahoo_headlines:GOOG",
-   "url": "https://www.fool.com/investing/2026/12/02/nvidia-alphabet-oracle-and-meta-platforms-rattle-wall-street-with-20-billion-warning/",
-   "timestamp": "2026-12-02T05:26:02-05:00",
-   "tickers": [
-    "GOOG",
-    "META",
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Motley Fool · about GOOG, META, NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "1b88dac20bb71fe2135f866ec188055f477073a1",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Cathie Wood, George Soros and Another Famous Investor Own Broadcom. Here’s Who Bought and Sold Recently",
-   "source": "TIKR",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://www.tikr.com/blog/cathie-wood-george-soros-and-another-famous-investor-own-broadcom-heres-who-bought-and-sold-recently?ref=yahoofinance&tlnk=yf-261202-c8j4f976",
-   "timestamp": "2026-12-02T04:45:35-05:00",
-   "tickers": [
-    "AVGO"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · TIKR · about AVGO",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "9ba87345b723f6f81b52344700ce8565e913754a",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Broadcom Stock Just Fell 4 Months in a Row for Only the 4th Time Since 2009. History Says What Came Next.",
-   "source": "Motley Fool",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://www.fool.com/investing/2026/12/02/broadcom-stock-just-fell-4-months-in-a-row-for-only-the-4th-time-since-2009-history-says-what-came-next/",
-   "timestamp": "2026-12-02T04:43:01-05:00",
-   "tickers": [
-    "AVGO"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Motley Fool · about AVGO",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "3b0184faffa35e70e4927eb33b427bc4a46eea71",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Cathie Wood Just Bought $8 Million of Alphabet",
-   "source": "TIKR",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://www.tikr.com/blog/cathie-wood-just-bought-8-million-of-alphabet?ref=yahoofinance&tlnk=yf-261202-g2c3phf3",
-   "timestamp": "2026-12-02T04:16:22-05:00",
-   "tickers": [
-    "GOOG"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · TIKR · about GOOG",
-   "disclosure_lag_label": null
   }
  ],
  "per_name": {
   "GEV": [
-   "a934c0782bb65493cd9a9147b58f9d5a413482a9",
-   "d61f69e460cccfab742722a97f839ec73179b7c7",
-   "eab5dcdbea2f96feb235e88f0fcdd6906109f4d1",
-   "f1a526383d42d6036a68a5010b1f0d89c787c4d1",
-   "0d4fc7b5f415f2d2912a9033613b2e91ef3755c4"
+   "3f5c38dcc191db5cafc9f38ae5e404b55f9c440a",
+   "c57f8efa64d613c8906f590415b92d43a1774125",
+   "a60aa21f53197b84ef677a4ccf7c7e52b14154b9",
+   "cf3a02ec4e9409b4024a4a4edad1f5bd67276123",
+   "a934c0782bb65493cd9a9147b58f9d5a413482a9"
   ],
   "NVDA": [
-   "b6b7cee8b6bc13ae7635346deb00540a10ed7aaf",
-   "eb57a53db6c939b856271e6c53185de865f24227",
-   "c8c437a839c83a31863b65c1e98ae2906baf296f",
-   "9c141c005277178e2324d60b31c2a658ddcf1fe4",
-   "52b4e8d615f5bf931dc0918bddf504ce7959e51c"
+   "8ac6c0a41f067137200d865e276c35f1fe100aad",
+   "c2b8e0a18e720ae29874c63b7bed27b0a05869b2",
+   "b41ecf6f80fd362107c2fd195f79f9efd175bcab",
+   "fbe5c906039a6c2890f4cdb44d8512adf88ee050",
+   "60c4becc57175daec2168843922d08cd78d5098b"
   ],
   "AVGO": [
-   "c46199165deb0166960befe926bf4cac831d7fc0",
-   "794c8415a0b0a9c44d8d614f3a4666610180e3ba",
-   "ba760bf4b5372e6f6157240908c166c6cf4b37e4",
-   "c88af10920498b547af63b9a8a6738592ddaedc5",
-   "78f253d488d699592460856ced1adf7564304990"
+   "8ac6c0a41f067137200d865e276c35f1fe100aad",
+   "f5ac8b8ee1f4467a7206e5d988201221c715ed58",
+   "c239f372bb993922410ba458b07dd817b9c6b5e4",
+   "86435eb1f7b261a24b4ba18cdf42840c0040c62c",
+   "efa977e4a12642c23e6e5204e184754ff524fa7c"
   ],
   "GOOG": [
+   "837e329deaec893f0a25dbcb66f69a16e9c6a263",
+   "eab71efe91b7c28704c720108fe8b8dbb31b3c5f",
+   "699d501fd85301f4bd9c66c887800aca5cf8dd17",
    "cf4fc2045ae939d988988ff09cc231b63ad7cc88",
-   "af4450a727d62351a9590b7cca82b3536b43e0b4",
-   "21eb4a8de6a44f53d23b383e2b2f97b4a5368703",
-   "c91c0672003ec3927bef603cb015ab2b6a5876bf",
-   "ddcfe1c9534f4122618006ff6b13c149bf1716ae"
+   "af4450a727d62351a9590b7cca82b3536b43e0b4"
   ],
   "BMNR": [
    "47f31a83d85cb737098df17c2da5e3752c109e9c",
@@ -4221,52 +4269,55 @@
   ]
  },
  "last24h": [
+  "7e3d78d6c6989e4099045170b2f64d0454090250",
+  "c821205cce44187fec6e69af99257d7e35a306c2",
+  "3c8294254c7f511d12118da2d591d944abd6e81f",
+  "da389bb74cd9aa8ab5832efec68f226bd39b86ea",
+  "5782997475c03a919559824ff270e56f75506322",
+  "60c4becc57175daec2168843922d08cd78d5098b",
+  "7bb8c1df826441596ad9e0177d3b049b161408c3",
+  "7119fe4ea642e362e5cf8e6c912f9d61e6495a3f",
+  "409b5c1d276c682d52ac5fdf8c7eb97bcfb8a758",
+  "9122299210eecd9945fae91bccb632b102ca3d05",
+  "d8a6d0ce4ab702926e64dc6eec503020eec9f38a",
+  "a374d82e6bf2ae3544158266891c5fdb469fdbe3",
+  "7abba3c431c356da4fad6256b90068a433635617",
+  "df5e436ca74d4a86d3b979286b84999986dcecaa",
+  "7d236629684d16d9c297b28923f1c61290d21dc4",
+  "3182cbf709ea93a3f3bc3196e0dc5c6f57794fe4",
+  "a60aa21f53197b84ef677a4ccf7c7e52b14154b9",
   "82467cdce80444bc5f50d367db2fe0fa53ffb441",
   "3e8d0be00fe4632a16aa8a166dc734d575a31a9d",
   "9008a2dc8cad783986f456a923b3d1c9fa57468e",
   "429e5c6e126416b6b7ebf45a009aeaabad01b544",
   "2541b0966588a98d323c89731c7f9f129da76bd2",
   "946eafda089bfd4924c832f07fceacae4ec0899e",
-  "23ad6a4c6eef757b4e135d7d0be813f2a450fd63",
-  "6d39bd4724a97219ce028ef11b0db01b27457372",
-  "aa48e418e9b713b92602c2d5c4accc83348fe019",
-  "462c450d67044b6f8ca1ba1cd55a8c9b948d2e2c",
-  "cbadd00bb36e531afbad0b4fc6e765bb5e28999c",
-  "be579ec318104f07066141a40cceacbe597f353f",
-  "d58800474c27a861c91311faf0d6dea66bd7c6cd",
-  "02691d558ca0741d2415025efb1a6751acd4fc20",
-  "e045f35b61ccba3c34fa6870ea6a14ca2d1a4da7",
-  "a0a627773a79a5a996fb275f7850e66553218101",
-  "51b48aaec7dde193906fcea26207e3fe7f620710",
-  "9488e201e9e51af1ff4d7088e56c04e2299046a3",
-  "40b5e58c982f2244ccf2a432d3a710e19e5ce0e9",
-  "18bde364ad335c874bf6a09b90a291ba23aab49b",
+  "8ac6c0a41f067137200d865e276c35f1fe100aad",
+  "837e329deaec893f0a25dbcb66f69a16e9c6a263",
+  "c2b8e0a18e720ae29874c63b7bed27b0a05869b2",
+  "34fd25e91c75778f37b8a89559ad9b7db9b0896d",
+  "b41ecf6f80fd362107c2fd195f79f9efd175bcab",
+  "43afb348706ad13ea10e04f425a256005b1a3bf3",
+  "eab71efe91b7c28704c720108fe8b8dbb31b3c5f",
+  "fbe5c906039a6c2890f4cdb44d8512adf88ee050",
+  "699d501fd85301f4bd9c66c887800aca5cf8dd17",
+  "f5ac8b8ee1f4467a7206e5d988201221c715ed58",
+  "c239f372bb993922410ba458b07dd817b9c6b5e4",
+  "86435eb1f7b261a24b4ba18cdf42840c0040c62c",
+  "efa977e4a12642c23e6e5204e184754ff524fa7c",
+  "2d6854151060c6d885903dd9de3386d8675bb06f",
+  "b8ed135fe96e88028b0075d9f8b37770aae1c5a0",
+  "dea13850c421669dd97d5121141049153c4c4def",
+  "0d6db612e712e765e40e50f323f6809a331f749a",
+  "f09311ed1a0a3f885fabc107a6122e30230d8dcb",
+  "d50d1fcc87aec1aa23086735f88bd18e113d30f5",
+  "939e12d40a8f27c8d3df3919299dfa42e3baecd1",
+  "a6762ec507f083857da4e7cbcadf78e6f5d219ea",
+  "3f5c38dcc191db5cafc9f38ae5e404b55f9c440a",
+  "c57f8efa64d613c8906f590415b92d43a1774125",
   "b6b7cee8b6bc13ae7635346deb00540a10ed7aaf",
   "503832ae0e4e9398778601d160069ef979f6b3b1",
-  "eb57a53db6c939b856271e6c53185de865f24227",
-  "a934c0782bb65493cd9a9147b58f9d5a413482a9",
-  "c8c437a839c83a31863b65c1e98ae2906baf296f",
-  "c46199165deb0166960befe926bf4cac831d7fc0",
-  "cf4fc2045ae939d988988ff09cc231b63ad7cc88",
-  "794c8415a0b0a9c44d8d614f3a4666610180e3ba",
-  "9c141c005277178e2324d60b31c2a658ddcf1fe4",
-  "d61f69e460cccfab742722a97f839ec73179b7c7",
-  "af4450a727d62351a9590b7cca82b3536b43e0b4",
-  "ba760bf4b5372e6f6157240908c166c6cf4b37e4",
-  "eab5dcdbea2f96feb235e88f0fcdd6906109f4d1",
-  "52b4e8d615f5bf931dc0918bddf504ce7959e51c",
-  "6e1fe2339a418c99ed36ff32cad7dc573084c8e9",
-  "81a39e0d66804065555ff4993fd51f9d8df49a11",
-  "47f31a83d85cb737098df17c2da5e3752c109e9c",
-  "d53c528bb0f23e73bdccb7f65caf06055d1b53fe",
-  "ac9a8cd694cefcbc959101e3cb00a105b6da9f38",
-  "e52167d01f79bf1c7a4a94ad048d1db734a99bf3",
-  "5593262703563c50fabfea16ea3213765ba97553",
-  "09aed2738de49e3d6558269550c8e72f5e786dd4",
-  "db75521ad987c06e75178142d62efdc3011b964d",
-  "f1a526383d42d6036a68a5010b1f0d89c787c4d1",
-  "9a9eba5bd241e60ee9c2de3738c389b622da8c79",
-  "0d4fc7b5f415f2d2912a9033613b2e91ef3755c4",
-  "fca7a5695695ddf851a2f482cbaacde6ac374df4"
+  "cf3a02ec4e9409b4024a4a4edad1f5bd67276123",
+  "eb57a53db6c939b856271e6c53185de865f24227"
  ]
 }

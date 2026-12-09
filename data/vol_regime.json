@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-09T06:41:16.371113",
-  "as_of": "2026-12-08",
-  "session_date": "2026-12-08",
+  "updated": "2026-12-09T23:19:16.137357",
+  "as_of": "2026-12-09",
+  "session_date": "2026-12-09",
   "cadence": "daily",
-  "tradable_at": "2026-12-09",
+  "tradable_at": "2026-12-10",
   "history_backfill": [
     {
       "d": "2026-07-20",
@@ -604,6 +604,12 @@
       "state": "flattening",
       "spread": -0.99,
       "source": "cboe"
+    },
+    {
+      "d": "2026-12-09",
+      "state": "contango",
+      "spread": -1.35,
+      "source": "yfinance"
     }
   ],
   "backfill_note": "2026-07-20 onward recomputed from the repaired canonical closes (Cboe official history overlaid on vol_indicators); source recorded per day",
@@ -623,17 +629,17 @@
     "reversion_X_sigma": 0.5,
     "futures_spread_status": "not_run (CBOE VX1/VX2 EOD settlements not sourced)"
   },
-  "state": "flattening",
-  "state_age": 3,
-  "spread": -0.99,
-  "delta_spread": -0.45,
-  "sigma_threshold": 1.437,
+  "state": "contango",
+  "state_age": 1,
+  "spread": -1.35,
+  "delta_spread": -0.36,
+  "sigma_threshold": 1.438,
   "trigger_fired": false,
   "entry": {
-    "current_entry_dspread": 0.98,
-    "state_mean_entry": 0.259,
-    "state_sigma_entry": 1.183,
-    "entry_zscore": 0.61,
+    "current_entry_dspread": -0.36,
+    "state_mean_entry": -0.096,
+    "state_sigma_entry": 0.847,
+    "entry_zscore": -0.31,
     "atypical_entry": false,
     "rule": "Atypical when |entry \u0394spread \u2212 state mean| > 2\u03c3. Caveat: pooled transition stats may not describe a shock-entered episode."
   },
@@ -653,7 +659,7 @@
       "entry_dspread_n": 216
     },
     "contango": {
-      "n_episodes": 446,
+      "n_episodes": 447,
       "p25_sessions": 1,
       "median_sessions": 3,
       "p75_sessions": 7,
@@ -662,9 +668,9 @@
         "deep_contango": 215,
         "backwardation": 13
       },
-      "entry_dspread_mean": -0.09544843271708812,
-      "entry_dspread_sigma": 0.8479941594322514,
-      "entry_dspread_n": 446
+      "entry_dspread_mean": -0.09604027169929522,
+      "entry_dspread_sigma": 0.8471353776316249,
+      "entry_dspread_n": 447
     },
     "flattening": {
       "n_episodes": 311,
@@ -672,7 +678,7 @@
       "median_sessions": 2,
       "p75_sessions": 4,
       "next_state_distribution": {
-        "contango": 228,
+        "contango": 229,
         "backwardation": 82
       },
       "entry_dspread_mean": 0.25871381741244703,
@@ -695,34 +701,39 @@
     }
   },
   "curve": {
-    "spot_vix": 21.83,
-    "vix1d": 20.45,
-    "vix3m": 22.82,
-    "spread_spot_3m": -0.99,
+    "spot_vix": 20.73,
+    "vix1d": 22.54,
+    "vix3m": 22.08,
+    "spread_spot_3m": -1.35,
     "headline_spread": "spot \u2212 3M (VIX \u2212 VIX3M); 1-day VIX1D is event-vol context, plotted but NOT in the spread definition."
   },
   "next_event": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "types": [
+      "CLAIMS",
+      "CPI",
       "EARNINGS",
-      "EARNINGS",
-      "FOMC"
+      "TREASURY"
     ],
     "sessions_away": 1
   },
   "event_today": [
-    "TREASURY"
+    "EARNINGS",
+    "EARNINGS",
+    "FOMC"
   ],
   "conditioning": {
     "event_flag": true,
     "event_types": [
-      "TREASURY"
+      "EARNINGS",
+      "EARNINGS",
+      "FOMC"
     ],
-    "delta_2y_bps": 3.2,
+    "delta_2y_bps": -0.4,
     "delta_2y_source": "ZT 2Y futures, prior settle \u2192 current (spans 08:30 ET release)",
     "delta_2y_fred_t1": null,
     "front_end_repriced": false,
-    "held_close_proxy": 0.24,
+    "held_close_proxy": 0.14,
     "held_close": false
   },
   "attribution": {
@@ -730,23 +741,23 @@
     "primary_reversion": "n/a",
     "equity_drag": false,
     "equity_drag_inputs": {
-      "smh_1d_return": -0.001,
-      "breadth_delta_pp": -2.45,
+      "smh_1d_return": 0.03,
+      "breadth_delta_pp": -0.38,
       "breadth_holds": true,
-      "breadth_delta_sigma_1y_pp": 5.178,
-      "breadth_z": -0.47,
+      "breadth_delta_sigma_1y_pp": 5.169,
+      "breadth_z": -0.07,
       "rule": "breadth holds when \u0394breadth \u2265 \u2212k\u03c3 of 1y daily \u0394 distribution (k = 1.0)"
     }
   },
   "overlay_scalar": {
-    "value": 0.0,
+    "value": 0.7,
     "label": "DIAGNOSTIC",
     "caption": "Regime-sized overlay scalar. Gated as DIAGNOSTIC until backtest shows regime-conditional sizing beats static sizing on risk-adjusted return. Do not execute on this value."
   },
   "validation": {
     "today_excluded": true,
     "walk_forward": {
-      "today_excluded_from_metrics": "2026-12-08",
+      "today_excluded_from_metrics": "2026-12-09",
       "all_triggers_reversion": {
         "n": 807,
         "n_reverted": 693,
@@ -780,11 +791,6 @@
     "canonical_close_check": "PASS"
   },
   "history_recent": [
-    {
-      "d": "2025-12-08",
-      "state": "deep_contango",
-      "spread": -3.25
-    },
     {
       "d": "2025-12-09",
       "state": "deep_contango",
@@ -2039,6 +2045,11 @@
       "d": "2026-12-08",
       "state": "flattening",
       "spread": -0.99
+    },
+    {
+      "d": "2026-12-09",
+      "state": "contango",
+      "spread": -1.35
     }
   ],
   "past_spikes": [
