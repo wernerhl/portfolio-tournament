@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-08T07:37:51.425432",
-  "as_of": "2026-12-07",
-  "session_date": "2026-12-07",
+  "updated": "2026-12-09T06:41:16.371113",
+  "as_of": "2026-12-08",
+  "session_date": "2026-12-08",
   "cadence": "daily",
-  "tradable_at": "2026-12-08",
+  "tradable_at": "2026-12-09",
   "history_backfill": [
     {
       "d": "2026-07-20",
@@ -598,6 +598,12 @@
       "state": "flattening",
       "spread": -0.54,
       "source": "cboe"
+    },
+    {
+      "d": "2026-12-08",
+      "state": "flattening",
+      "spread": -0.99,
+      "source": "cboe"
     }
   ],
   "backfill_note": "2026-07-20 onward recomputed from the repaired canonical closes (Cboe official history overlaid on vol_indicators); source recorded per day",
@@ -618,10 +624,10 @@
     "futures_spread_status": "not_run (CBOE VX1/VX2 EOD settlements not sourced)"
   },
   "state": "flattening",
-  "state_age": 2,
-  "spread": -0.54,
-  "delta_spread": 0.33,
-  "sigma_threshold": 1.5,
+  "state_age": 3,
+  "spread": -0.99,
+  "delta_spread": -0.45,
+  "sigma_threshold": 1.437,
   "trigger_fired": false,
   "entry": {
     "current_entry_dspread": 0.98,
@@ -689,16 +695,18 @@
     }
   },
   "curve": {
-    "spot_vix": 23.26,
-    "vix1d": 17.94,
-    "vix3m": 23.8,
-    "spread_spot_3m": -0.54,
+    "spot_vix": 21.83,
+    "vix1d": 20.45,
+    "vix3m": 22.82,
+    "spread_spot_3m": -0.99,
     "headline_spread": "spot \u2212 3M (VIX \u2212 VIX3M); 1-day VIX1D is event-vol context, plotted but NOT in the spread definition."
   },
   "next_event": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "types": [
-      "TREASURY"
+      "EARNINGS",
+      "EARNINGS",
+      "FOMC"
     ],
     "sessions_away": 1
   },
@@ -710,11 +718,11 @@
     "event_types": [
       "TREASURY"
     ],
-    "delta_2y_bps": -3.2,
+    "delta_2y_bps": 3.2,
     "delta_2y_source": "ZT 2Y futures, prior settle \u2192 current (spans 08:30 ET release)",
     "delta_2y_fred_t1": null,
     "front_end_repriced": false,
-    "held_close_proxy": 0.31,
+    "held_close_proxy": 0.24,
     "held_close": false
   },
   "attribution": {
@@ -722,11 +730,11 @@
     "primary_reversion": "n/a",
     "equity_drag": false,
     "equity_drag_inputs": {
-      "smh_1d_return": -0.04,
-      "breadth_delta_pp": -3.48,
+      "smh_1d_return": -0.001,
+      "breadth_delta_pp": -2.45,
       "breadth_holds": true,
-      "breadth_delta_sigma_1y_pp": 5.176,
-      "breadth_z": -0.67,
+      "breadth_delta_sigma_1y_pp": 5.178,
+      "breadth_z": -0.47,
       "rule": "breadth holds when \u0394breadth \u2265 \u2212k\u03c3 of 1y daily \u0394 distribution (k = 1.0)"
     }
   },
@@ -738,7 +746,7 @@
   "validation": {
     "today_excluded": true,
     "walk_forward": {
-      "today_excluded_from_metrics": "2026-12-07",
+      "today_excluded_from_metrics": "2026-12-08",
       "all_triggers_reversion": {
         "n": 807,
         "n_reverted": 693,
@@ -772,11 +780,6 @@
     "canonical_close_check": "PASS"
   },
   "history_recent": [
-    {
-      "d": "2025-12-05",
-      "state": "deep_contango",
-      "spread": -3.86
-    },
     {
       "d": "2025-12-08",
       "state": "deep_contango",
@@ -2031,6 +2034,11 @@
       "d": "2026-12-07",
       "state": "flattening",
       "spread": -0.54
+    },
+    {
+      "d": "2026-12-08",
+      "state": "flattening",
+      "spread": -0.99
     }
   ],
   "past_spikes": [
