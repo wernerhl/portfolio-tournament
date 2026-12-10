@@ -9,7 +9,6 @@ last trading session: 2026-12-09
 [HIGH    ] options:vintage_missing      no chain vintage for the last session 2026-12-09 (latest: 2026-12-03); reason no_run_in_window (no run of the workflow that day)
 [HIGH    ] options:captured_share       5 of the last 20 trading days captured (25% < 90%); missing: ['2026-11-16 no_run_in_window', '2026-11-17 no_run_in_window', '2026-11-18 no_run_in_window', '2026-11-19 no_run_in_window', '2026-11-23 no_run_in_window', '2026-11-24 no_run_in_window', '2026-11-25 no_run_in_window', '2026-11-27 no_run_in_window']
 [HIGH    ] options:lens_spot_stale      held names whose lens spot is not the last session 2026-12-09: ['AVGO: provider 1-minute tape', 'BMNR: provider 1-minute tape', 'GEV: provider 1-minute tape', 'GOOG: provider 1-minute tape', 'NVDA: provider 1-minute tape']
-[HIGH    ] rates:stale                  global-rates series older than their expected lag: ['uk10: 2026-12-07 (2 business days behind 2026-12-09, allowed 1)']
 [HIGH    ] governance:review_overdue    visibility override AVGO review_by 2026-09-17 passed (decay should be active)
 [HIGH    ] governance:review_overdue    visibility override GEV review_by 2026-11-11 passed (decay should be active)
 [HIGH    ] governance:review_overdue    visibility override GOOG review_by 2026-11-11 passed (decay should be active)
@@ -21,7 +20,6 @@ last trading session: 2026-12-09
 [HIGH    ] calendar:treasury_source     1 tentative auction(s) past their announcement date and not announced in TA_WS: 2026-12-10 30Y reopening (scheduled announcement 2026-12-03)
 [HIGH    ] universe:stale_ticker        universe names with no price bar in the last five sessions (2026-12-03..2026-12-09): ['TECH']
 [MEDIUM  ] v4:calibration_evaluation    v4_calibration.json lacks evaluation: out_of_fold with a fold definition (in-sample reliability is not calibration evidence)
-[MEDIUM  ] long_range:stale             card names whose long-range history is more than 14 days old: ['MA', 'META', 'MRK', 'MSFT', 'MU', 'NDAQ', 'NEM', 'NOC']
 [MEDIUM  ] universe:retired_unverified  retired names whose cause (delisting, acquisition, symbol change) is unconfirmed: ['AVB', 'CFLT', 'EA', 'PSKY', 'PSTG', 'WBD']
 [INFO    ] tournament:freshness         loco_cv_results.csv: no date axis found (static config?)
 [INFO    ] tournament:freshness         ml_indicator_weights.csv: no date axis found (static config?)
@@ -34,12 +32,13 @@ last trading session: 2026-12-09
 [INFO    ] errata:applied               corrected values applied for ['2026-10-06'] (data/errata.json; the published rows are unchanged)
 [INFO    ] tournament:backfilled        27 history row(s) are backfilled under the as-published convention (marked backfilled: true)
 [INFO    ] book:export                  no brokerage export on record (holdings_export.json absent); holdings.json source: brokerage positions, 2026-09-30 (manual transcription from the account summary; replaced by export ingestion per B-series)
+[INFO    ] bond:sleeve_yield            sleeves with distribution yield unavailable (not substituted): ['SHV', 'SHY', 'IEF', 'TLT', 'GOVT', 'TIP', 'VCSH', 'VCIT', 'LQD', 'HYG', 'JNK', 'BKLN', 'FLOT', 'EMB', 'MUB', 'MBB', 'AGG', 'BND']
 [INFO    ] options:snapshot_window_errata vintage 2026-11-20: ['completed_at 2026-11-20T16:00', 'GEV.written_at 2026-11-20T16:00'] outside 15:30–16:00 ET, covered by ['erratum-2026-11-20-options-1', 'erratum-2026-11-20-options-2'] (the chains are excluded; the file stays as written)
 [INFO    ] analyst:available_from_restated 1 snapshot file(s) whose stored available_from differs from the derived date (G5 rule; files unchanged): ['2026-10-07: stored 2026-10-07 -> 2026-10-08']
 [INFO    ] analyst:snapshot_index       14 missed day(s) on record: ['2026-11-27', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03']
 [INFO    ] rates:vintage_session        rates vintage 2026-10-06 holds the 2026-10-05 session (erratum erratum-2026-10-06-rates-vintage-1; the file stays as written)
 [INFO    ] universe:index_gap           9 current index members (as of 2026-09-30) not in the universe; listed for the owner, never added by the pipeline: ['BE', 'FDXF', 'FERG', 'FLEX', 'HONA', 'ILMN', 'P', 'Q', 'RDDT']
-[INFO    ] site:session                 live site session 2026-12-08, 17.0 h since its last publish (last session 2026-12-09)
+[INFO    ] site:session                 live site session 2026-12-09, 11.2 h since its last publish (last session 2026-12-09)
 
-41 findings; 0 CRITICAL
-REFEREE COMPLETE: 41 findings; 0 CRITICAL
+40 findings; 0 CRITICAL
+REFEREE COMPLETE: 40 findings; 0 CRITICAL

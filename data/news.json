@@ -1,7 +1,7 @@
 {
  "cadence": "intraday",
  "as_of": "2026-12-09",
- "fetched_at": "2026-12-09T23:54:50-05:00",
+ "fetched_at": "2026-12-10T05:21:46-05:00",
  "window_hours": 24,
  "stored_days": 7,
  "rule": "primary sources first: Tier 1 = the issuer's own release (Fed, BEA, BLS, Census, DOL, SEC EDGAR filings, company investor relations); Tier 2 = secondary headline feeds, labeled; bodies never stored; summaries system-written",
@@ -15,9 +15,9 @@
   ],
   "top40": [
    "META",
-   "ADBE",
    "ADSK",
    "AMP",
+   "ADBE",
    "GEV",
    "EXPE",
    "CEG",
@@ -35,18 +35,18 @@
    "RJF",
    "CF",
    "DXCM",
-   "LMT",
-   "GOOG",
    "HIG",
+   "LMT",
    "TPR",
+   "GOOG",
    "UHS",
    "EXE",
    "MSFT",
    "JKHY",
    "HSY",
    "AON",
-   "IT",
    "EQT",
+   "IT",
    "PFG",
    "PEP",
    "ALL",
@@ -65,7 +65,7 @@
   "census": "ok n=2 (parsed 18)",
   "dol": "ok n=2 (parsed 10)",
   "edgar": "ok n=69 (parsed 43 names)",
-  "ir_avgo": "ok n=1 (parsed 10)",
+  "ir_avgo": "failed: HTTPError: HTTP Error 403: Forbidden",
   "ir_nvda": "ok n=0 (parsed 20)",
   "ir_gev": "ok n=3 (parsed 20)",
   "ir_goog": "skipped: no feed found (checked 2026-09-30)",
@@ -73,25 +73,202 @@
   "ir_mu": "skipped: blocked: 403 to automated clients (checked 2026-09-30)",
   "ir_anet": "skipped: blocked: 403 to automated clients (checked 2026-09-30)",
   "yahoo_headlines:GEV": "ok n=6 (parsed 10)",
-  "yahoo_headlines:NVDA": "ok n=7 (parsed 10)",
-  "yahoo_headlines:AVGO": "ok n=8 (parsed 10)",
-  "yahoo_headlines:GOOG": "ok n=5 (parsed 10)",
+  "yahoo_headlines:NVDA": "ok n=8 (parsed 10)",
+  "yahoo_headlines:AVGO": "ok n=9 (parsed 10)",
+  "yahoo_headlines:GOOG": "ok n=6 (parsed 10)",
   "yahoo_headlines:BMNR": "ok n=8 (parsed 10)"
  },
  "excluded": {
   "vocabulary_rule": 1,
   "directive_rule": 1,
-  "irrelevant": 21,
-  "out_of_window": 30369,
+  "irrelevant": 18,
+  "out_of_window": 30351,
   "unparseable": 0
  },
  "counts": {
-  "items": 261,
+  "items": 270,
   "tier1": 106,
-  "tier2": 155,
-  "last24h": 49
+  "tier2": 164,
+  "last24h": 58
  },
  "items": [
+  {
+   "id": "f7efb5a15c0514539119de1e5aae5e4227cbb6bc",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "US Stock Futures Fall as Nvidia Warns of Potential Fines and Investors Await Inflation Data Following Fed Rate Hike: Dow Jones, S&P, Nasdaq, Wall Street",
+   "source": "InvestorsHub",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://investorshub.advfn.com/market-news/article/41600/us-stock-futures-fall-as-nvidia-warns-of-potential-fines-and-investors-await-inflation-data-following-fed-rate-hike-dow-jones-sp-nasdaq-wall-street",
+   "timestamp": "2026-12-10T04:57:31-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · InvestorsHub · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "c6e9bea56ee066ed3280ab0b2e75e91a050971b4",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Buy the Nvidia Dip: Jensen Huang Congressional Hearing Noise and Delayed Filing Doesn't Change the AI Bull Case",
+   "source": "Motley Fool",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://www.fool.com/investing/2026/12/10/buy-nvidia-dip-jensen-huang-congressional-hearing-noise-delayed-filing-change-ai-bull-case/",
+   "timestamp": "2026-12-10T04:15:02-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Motley Fool · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "6c174450bf5234ff4492081a9e8776db9f20bb20",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Google Backs Upgrade of 16 Hydropower Plants in Japan",
+   "source": "Oilprice.com",
+   "source_id": "yahoo_headlines:GOOG",
+   "url": "https://finance.yahoo.com/energy/articles/google-backs-upgrade-16-hydropower-081500774.html",
+   "timestamp": "2026-12-10T03:15:00-05:00",
+   "tickers": [
+    "GOOG"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Oilprice.com · about GOOG",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "5d4f72e0bdc04bfaf067b5e9656fc17704a6f1a3",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Fervo Energy (FRVO) Could Be 55% Undervalued Following Its Google Power Deal",
+   "source": "Simply Wall St.",
+   "source_id": "yahoo_headlines:GOOG",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/fervo-energy-frvo-could-55-081256111.html",
+   "timestamp": "2026-12-10T03:12:56-05:00",
+   "tickers": [
+    "GOOG"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Simply Wall St. · about GOOG",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "7e09124cd993a0dcece134430809c10a0b3a9861",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "GE Vernova Expects $250 Billion in Orders Waiting to Be Filled by the End of 2027. Here's What That Could Mean for the Stock.",
+   "source": "Motley Fool",
+   "source_id": "yahoo_headlines:GEV",
+   "url": "https://www.fool.com/investing/2026/12/10/ge-vernova-expects-250-billion-in-orders-waiting-to-be-filled-by-the-end-of-2027-heres-what-that-could-mean-for-the-stock/",
+   "timestamp": "2026-12-10T02:50:01-05:00",
+   "tickers": [
+    "GEV"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Motley Fool · about GEV",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "a635022691b5f85ad14da06550f86fb48890d3a7",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Broadcom CEO Hock Tan Is Only Counting on 60% of AI Data Centers Coming Online in 2028: Here's Why AI Demand Will Get a 'Haircut'",
+   "source": "Benzinga",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-ceo-hock-tan-only-074134865.html",
+   "timestamp": "2026-12-10T02:41:34-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Benzinga · about AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "8097c64c796e77cfd35b9b618981083ea5966573",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Morningstar Sees Value In AVGO, MRVL, AMAT Stocks: ‘Communication-Services And Technology Most Undervalued’",
+   "source": "Stocktwits",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://stocktwits.com/news-articles/markets/equity/morningstar-sees-value-in-avgo-mrvl-amat-stocks-communication-services-and-technology-most-undervalued/cN5ZHoVR9Dx",
+   "timestamp": "2026-12-10T02:38:10-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Stocktwits · about AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "2b055b9caad4e1d125cea9565a51b14c6e897ff7",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Broadcom CEO Hock Tan Just Delivered Great News for AI Investors",
+   "source": "Motley Fool",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://www.fool.com/investing/2026/12/10/broadcom-ceo-hock-tan-just-delivered-great-news-for-ai-investors/",
+   "timestamp": "2026-12-10T01:51:02-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Motley Fool · about AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "6eb3d4c1ef2e9846c4fad26f522bdffb24c0248d",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Broadcom Is Propping Up Two AI Startups, but Hock Tan Expects Them to Walk Soon: 'We Expect Them to Be Independent…'",
+   "source": "Benzinga",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-propping-two-ai-startups-064840324.html",
+   "timestamp": "2026-12-10T01:48:40-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Benzinga · about AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "46879a68718a0e9f7bb21c2e64fc3e1a73d2e779",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Zacks Earnings Trends Highlights: Nvidia Micron and Alphabet",
+   "source": "Zacks",
+   "source_id": "yahoo_headlines:GOOG",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/zacks-earnings-trends-highlights-nvidia-052500450.html",
+   "timestamp": "2026-12-10T00:25:00-05:00",
+   "tickers": [
+    "GOOG",
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Zacks · about GOOG, NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "fc28ef115a44c9fb143710354b3f93b9865c31de",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "SK Hynix, Samsung shares jump tracking Micron rally, Broadcom earnings",
+   "source": "Investing.com",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-samsung-shares-jump-050554902.html",
+   "timestamp": "2026-12-10T00:05:54-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Investing.com · about AVGO",
+   "disclosure_lag_label": null
+  },
   {
    "id": "c95bd83ee6c03eda232435d7aa4a0f5d0491293d",
    "tier": 2,
@@ -700,6 +877,22 @@
    ],
    "topics": [],
    "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "39a8575b55235ca5e563d17ae88e59f691077ddd",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Broadcom stock climbs on strong outlook, revenue and earnings beats",
+   "source": "Yahoo Finance",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://finance.yahoo.com/markets/article/broadcom-stock-climbs-on-strong-outlook-revenue-and-earnings-beats-094354142.html",
+   "timestamp": "2026-12-09T13:34:59-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance · about AVGO",
    "disclosure_lag_label": null
   },
   {
@@ -4230,84 +4423,36 @@
    "topics": [],
    "summary": "Tier 2 headline · Yahoo Finance · about NVDA",
    "disclosure_lag_label": null
-  },
-  {
-   "id": "a1cebe39c4c9b4d5ed31ad86e0bacb25bb3cbaf6",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "GE Vernova Soars 15% in a Week as Morgan Stanley Says “the Next Leg of the Bull Market Is Beginning”",
-   "source": "TIKR",
-   "source_id": "yahoo_headlines:GEV",
-   "url": "https://www.tikr.com/blog/ge-vernova-soars-15-in-a-week-as-morgan-stanley-says-the-next-leg-of-the-bull-market-is-beginning?ref=yahoofinance&tlnk=yf-261203-wcc5478h",
-   "timestamp": "2026-12-03T05:04:41-05:00",
-   "tickers": [
-    "GEV"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · TIKR · about GEV",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "8b8c9bff4083ff368335ddc4912315f7c4157239",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Trump Calls Permitting Reform “a Big Deal.” That’s Great News for GE Vernova",
-   "source": "TIKR",
-   "source_id": "yahoo_headlines:GEV",
-   "url": "https://www.tikr.com/blog/trump-calls-permitting-reform-a-big-deal-thats-great-news-for-ge-vernova?ref=yahoofinance&tlnk=yf-261203-qg26vv5v",
-   "timestamp": "2026-12-03T04:19:02-05:00",
-   "tickers": [
-    "GEV"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · TIKR · about GEV",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "e5237178e3f4c9f1a1299e41990049c7204676ed",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Data Centers Could Pay “$35 to $171 Billion” to Fix the US Grid. That’s Good News for GE Vernova",
-   "source": "TIKR",
-   "source_id": "yahoo_headlines:GEV",
-   "url": "https://www.tikr.com/blog/data-centers-could-pay-35-to-171-billion-to-fix-the-us-grid-thats-good-news-for-ge-vernova?ref=yahoofinance&tlnk=yf-261203-crjg5376",
-   "timestamp": "2026-12-03T02:02:11-05:00",
-   "tickers": [
-    "GEV"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · TIKR · about GEV",
-   "disclosure_lag_label": null
   }
  ],
  "per_name": {
   "GEV": [
+   "7e09124cd993a0dcece134430809c10a0b3a9861",
    "3f5c38dcc191db5cafc9f38ae5e404b55f9c440a",
    "c57f8efa64d613c8906f590415b92d43a1774125",
    "a60aa21f53197b84ef677a4ccf7c7e52b14154b9",
-   "cf3a02ec4e9409b4024a4a4edad1f5bd67276123",
-   "a934c0782bb65493cd9a9147b58f9d5a413482a9"
+   "cf3a02ec4e9409b4024a4a4edad1f5bd67276123"
   ],
   "NVDA": [
+   "f7efb5a15c0514539119de1e5aae5e4227cbb6bc",
+   "c6e9bea56ee066ed3280ab0b2e75e91a050971b4",
+   "46879a68718a0e9f7bb21c2e64fc3e1a73d2e779",
    "8ac6c0a41f067137200d865e276c35f1fe100aad",
-   "7adb7d1a2323cbbff403e1581bcccb6b283754a0",
-   "c2b8e0a18e720ae29874c63b7bed27b0a05869b2",
-   "b41ecf6f80fd362107c2fd195f79f9efd175bcab",
-   "fbe5c906039a6c2890f4cdb44d8512adf88ee050"
+   "7adb7d1a2323cbbff403e1581bcccb6b283754a0"
   ],
   "AVGO": [
-   "c95bd83ee6c03eda232435d7aa4a0f5d0491293d",
-   "8ac6c0a41f067137200d865e276c35f1fe100aad",
-   "d4410d40aa1bbb554f7b499ef5f5bb919de69b5c",
-   "fd57ff22f44db0c6b475472bd45f4d77c1a41bbe",
-   "78d6a7300cdd1ed72a726944134f54c7f80a0ad9"
+   "a635022691b5f85ad14da06550f86fb48890d3a7",
+   "8097c64c796e77cfd35b9b618981083ea5966573",
+   "2b055b9caad4e1d125cea9565a51b14c6e897ff7",
+   "6eb3d4c1ef2e9846c4fad26f522bdffb24c0248d",
+   "fc28ef115a44c9fb143710354b3f93b9865c31de"
   ],
   "GOOG": [
+   "6c174450bf5234ff4492081a9e8776db9f20bb20",
+   "5d4f72e0bdc04bfaf067b5e9656fc17704a6f1a3",
+   "46879a68718a0e9f7bb21c2e64fc3e1a73d2e779",
    "067324bc1e25a3607b714e8c73e480dc2594c22e",
-   "837e329deaec893f0a25dbcb66f69a16e9c6a263",
-   "eab71efe91b7c28704c720108fe8b8dbb31b3c5f",
-   "699d501fd85301f4bd9c66c887800aca5cf8dd17",
-   "cf4fc2045ae939d988988ff09cc231b63ad7cc88"
+   "837e329deaec893f0a25dbcb66f69a16e9c6a263"
   ],
   "BMNR": [
    "47f31a83d85cb737098df17c2da5e3752c109e9c",
@@ -4335,7 +4480,17 @@
   "df5e436ca74d4a86d3b979286b84999986dcecaa",
   "7d236629684d16d9c297b28923f1c61290d21dc4",
   "3182cbf709ea93a3f3bc3196e0dc5c6f57794fe4",
-  "a60aa21f53197b84ef677a4ccf7c7e52b14154b9",
+  "f7efb5a15c0514539119de1e5aae5e4227cbb6bc",
+  "c6e9bea56ee066ed3280ab0b2e75e91a050971b4",
+  "6c174450bf5234ff4492081a9e8776db9f20bb20",
+  "5d4f72e0bdc04bfaf067b5e9656fc17704a6f1a3",
+  "7e09124cd993a0dcece134430809c10a0b3a9861",
+  "a635022691b5f85ad14da06550f86fb48890d3a7",
+  "8097c64c796e77cfd35b9b618981083ea5966573",
+  "2b055b9caad4e1d125cea9565a51b14c6e897ff7",
+  "6eb3d4c1ef2e9846c4fad26f522bdffb24c0248d",
+  "46879a68718a0e9f7bb21c2e64fc3e1a73d2e779",
+  "fc28ef115a44c9fb143710354b3f93b9865c31de",
   "c95bd83ee6c03eda232435d7aa4a0f5d0491293d",
   "8ac6c0a41f067137200d865e276c35f1fe100aad",
   "7adb7d1a2323cbbff403e1581bcccb6b283754a0",
@@ -4358,14 +4513,13 @@
   "2d6854151060c6d885903dd9de3386d8675bb06f",
   "b8ed135fe96e88028b0075d9f8b37770aae1c5a0",
   "dea13850c421669dd97d5121141049153c4c4def",
+  "39a8575b55235ca5e563d17ae88e59f691077ddd",
   "0d6db612e712e765e40e50f323f6809a331f749a",
   "f09311ed1a0a3f885fabc107a6122e30230d8dcb",
   "d50d1fcc87aec1aa23086735f88bd18e113d30f5",
   "939e12d40a8f27c8d3df3919299dfa42e3baecd1",
   "a6762ec507f083857da4e7cbcadf78e6f5d219ea",
   "3f5c38dcc191db5cafc9f38ae5e404b55f9c440a",
-  "c57f8efa64d613c8906f590415b92d43a1774125",
-  "b6b7cee8b6bc13ae7635346deb00540a10ed7aaf",
-  "503832ae0e4e9398778601d160069ef979f6b3b1"
+  "c57f8efa64d613c8906f590415b92d43a1774125"
  ]
 }
