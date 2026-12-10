@@ -1,12 +1,12 @@
 {
-  "cadence": "daily",
-  "mode": "close",
-  "intraday": false,
-  "intraday_as_of": null,
-  "intraday_note": null,
+  "cadence": "intraday",
+  "mode": "intraday",
+  "intraday": true,
+  "intraday_as_of": "2026-12-09T23:54:49-05:00",
+  "intraday_note": "intraday: the book-integration figures (NAV, the conditional message, the whole-portfolio stress) are on the live tape; the curve, credit and breakeven states are the daily FRED vintage and do not move intraday",
   "session_date": "2026-12-09",
-  "as_of": "2026-12-09",
-  "computed_at": "2026-12-09T23:24:04+00:00",
+  "as_of": "2026-12-10",
+  "computed_at": "2026-12-09T23:54:49-05:00",
   "vintage": {
     "store": "revised (as-published latest; point-in-time overlay rebuilds on the vintage workflow)",
     "fred_through": "2026-12-09",
@@ -362,7 +362,7 @@
           "ticker": "TIP",
           "asset_class": "tips",
           "role": "TIPS (inflation-linked Treasury)",
-          "correlation_to_book": -0.2144,
+          "correlation_to_book": -0.2143,
           "curve_implied_yield_pct": null,
           "real_yield_pct": 2.79,
           "pickup_bp": null,
@@ -516,7 +516,7 @@
           "ticker": "LQD",
           "asset_class": "ig_credit",
           "role": "broad investment-grade corporate",
-          "correlation_to_book": -0.0102,
+          "correlation_to_book": -0.0101,
           "curve_implied_yield_pct": 6.257,
           "real_yield_pct": null,
           "pickup_bp": 188.7,
@@ -602,25 +602,25 @@
       "fires": false,
       "top_name": {
         "ticker": "GEV",
-        "risk_share": 0.338049,
-        "share_nav": 0.087273
+        "risk_share": 0.337887,
+        "share_nav": 0.087249
       },
       "threshold": 0.4,
-      "book_vol_with_cash": 0.1242,
+      "book_vol_with_cash": 0.1243,
       "reference_stress": {
         "id": "spy_-20",
-        "loss": -25999.86,
+        "loss": -26004.88,
         "share_nav": -0.1224
       },
       "add_fraction_of_nav": 0.1,
-      "add_dollars": 21240.51,
+      "add_dollars": 21241.49,
       "representative_diversifier": "IEF",
-      "book_vol_with_representative": 0.1235,
+      "book_vol_with_representative": 0.1236,
       "trim_comparison": {
         "action": "halve GEV to cash",
-        "spy20_loss": -22399.31,
+        "spy20_loss": -22405.15,
         "spy20_share_nav": -0.1055,
-        "improvement_vs_current_share": 0.017
+        "improvement_vs_current_share": 0.0169
       },
       "marginal": [
         {
@@ -740,28 +740,28 @@
         {
           "id": "smh_-30",
           "label": "Semiconductors (SMH) \u221230%",
-          "loss": -12754.61,
-          "share_nav": -0.06,
+          "loss": -12756.61,
+          "share_nav": -0.0601,
           "share_equity": -0.199
         },
         {
           "id": "spy_-20",
           "label": "Market (SPY) \u221220%",
-          "loss": -25999.86,
+          "loss": -26004.88,
           "share_nav": -0.1224,
           "share_equity": -0.4057
         },
         {
           "id": "spy_-34",
           "label": "Market (SPY) \u221234%, 2020-scale",
-          "loss": -44199.76,
+          "loss": -44208.29,
           "share_nav": -0.2081,
           "share_equity": -0.6897
         },
         {
           "id": "ai_infra_-30",
           "label": "AI infrastructure basket \u221230%",
-          "loss": -14998.06,
+          "loss": -15000.63,
           "share_nav": -0.0706,
           "share_equity": -0.234
         },
@@ -775,7 +775,7 @@
         {
           "id": "bmnr_0",
           "label": "BMNR to zero",
-          "loss": -2500.88,
+          "loss": -2502.88,
           "share_nav": -0.0118,
           "share_equity": -0.039
         }
