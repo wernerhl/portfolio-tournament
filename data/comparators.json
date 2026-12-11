@@ -2,7 +2,7 @@
   "cadence": "daily",
   "session_date": "2026-12-10",
   "as_of": "2026-12-10",
-  "computed_at": "2026-12-10T23:05:38-05:00",
+  "computed_at": "2026-12-11T06:31:18-05:00",
   "index": "SPY (data/source/sector_etfs.parquet, dividend-adjusted)",
   "index_through": "2026-12-10",
   "index_last_close": 703.5,
@@ -11,11 +11,11 @@
   "regime": {
     "rule": "24-indicator regime index R_full (data/regime_v2_daily.csv), tier-4 mapping: cash = clamp(floor + R_full x slope, floor, max), exposure = 1 - cash",
     "state": "HIGH RISK",
-    "R_full": 0.6124,
-    "cash": 0.6124,
-    "exposure": 0.3876,
+    "R_full": 0.6134,
+    "cash": 0.6134,
+    "exposure": 0.3866,
     "computed_from": {
-      "R_full": 0.6124,
+      "R_full": 0.6134,
       "R_full_date": "2026-12-10",
       "label": "HIGH RISK",
       "label_date": "2026-12-10",
@@ -46,7 +46,7 @@
         "month_end_closes_used": [
           [
             "2026-02-27",
-            680.6734
+            680.6735
           ],
           [
             "2026-03-31",
@@ -111,7 +111,7 @@
       "computed_from": {
         "P_m_1": 755.72,
         "P_m_1_date": "2026-10-30",
-        "P_m_12": 676.0959,
+        "P_m_12": 676.0958,
         "P_m_12_date": "2025-11-28",
         "ret_12_1": 0.1178,
         "month_end_date": "2026-11-30",
@@ -180,86 +180,86 @@
         "rule": "regime schedule \u00b7 CAP PRES",
         "kind": "regime_schedule",
         "tier": "1_cap_pres",
-        "index_share": 0.2907,
-        "book_share": 0.147,
+        "index_share": 0.29,
+        "book_share": 0.1467,
         "full_deployment_index_share": 0.75,
         "full_deployment_book_share": 0.3793,
         "computed_from": {
-          "R_full": 0.6124,
+          "R_full": 0.6134,
           "cash_floor": 0.25,
           "cash_slope": 0.75,
           "cash_max": 1.0,
-          "cash": 0.7093
+          "cash": 0.71
         },
-        "label": "cash = clamp(0.25 + R \u00d7 0.75, 0.25, 1.0) at R_full 0.612"
+        "label": "cash = clamp(0.25 + R \u00d7 0.75, 0.25, 1.0) at R_full 0.613"
       },
       {
         "rule": "regime schedule \u00b7 BALANCED",
         "kind": "regime_schedule",
         "tier": "2_balanced",
-        "index_share": 0.4213,
-        "book_share": 0.2131,
+        "index_share": 0.4206,
+        "book_share": 0.2127,
         "full_deployment_index_share": 0.85,
         "full_deployment_book_share": 0.4299,
         "computed_from": {
-          "R_full": 0.6124,
+          "R_full": 0.6134,
           "cash_floor": 0.15,
           "cash_slope": 0.7,
           "cash_max": 0.85,
-          "cash": 0.5787
+          "cash": 0.5794
         },
-        "label": "cash = clamp(0.15 + R \u00d7 0.7, 0.15, 0.85) at R_full 0.612"
+        "label": "cash = clamp(0.15 + R \u00d7 0.7, 0.15, 0.85) at R_full 0.613"
       },
       {
         "rule": "regime schedule \u00b7 AGGRESSIVE",
         "kind": "regime_schedule",
         "tier": "3_aggressive",
-        "index_share": 0.655,
-        "book_share": 0.3313,
+        "index_share": 0.6546,
+        "book_share": 0.3311,
         "full_deployment_index_share": 0.9,
         "full_deployment_book_share": 0.4552,
         "computed_from": {
-          "R_full": 0.6124,
+          "R_full": 0.6134,
           "cash_floor": 0.1,
           "cash_slope": 0.4,
           "cash_max": 0.5,
-          "cash": 0.345
+          "cash": 0.3454
         },
-        "label": "cash = clamp(0.1 + R \u00d7 0.4, 0.1, 0.5) at R_full 0.612"
+        "label": "cash = clamp(0.1 + R \u00d7 0.4, 0.1, 0.5) at R_full 0.613"
       },
       {
         "rule": "regime schedule \u00b7 TACTICAL",
         "kind": "regime_schedule",
         "tier": "4_tactical",
-        "index_share": 0.3876,
-        "book_share": 0.196,
+        "index_share": 0.3866,
+        "book_share": 0.1955,
         "full_deployment_index_share": 1.0,
         "full_deployment_book_share": 0.5058,
         "computed_from": {
-          "R_full": 0.6124,
+          "R_full": 0.6134,
           "cash_floor": 0.0,
           "cash_slope": 1.0,
           "cash_max": 1.0,
-          "cash": 0.6124
+          "cash": 0.6134
         },
-        "label": "cash = clamp(0.0 + R \u00d7 1.0, 0.0, 1.0) at R_full 0.612"
+        "label": "cash = clamp(0.0 + R \u00d7 1.0, 0.0, 1.0) at R_full 0.613"
       },
       {
         "rule": "regime schedule \u00b7 WERNER",
         "kind": "regime_schedule",
         "tier": "5_werner",
-        "index_share": 0.4213,
-        "book_share": 0.2131,
+        "index_share": 0.4206,
+        "book_share": 0.2127,
         "full_deployment_index_share": 0.85,
         "full_deployment_book_share": 0.4299,
         "computed_from": {
-          "R_full": 0.6124,
+          "R_full": 0.6134,
           "cash_floor": 0.15,
           "cash_slope": 0.7,
           "cash_max": 0.85,
-          "cash": 0.5787
+          "cash": 0.5794
         },
-        "label": "cash = clamp(0.15 + R \u00d7 0.7, 0.15, 0.85) at R_full 0.612"
+        "label": "cash = clamp(0.15 + R \u00d7 0.7, 0.15, 0.85) at R_full 0.613"
       },
       {
         "rule": "Ten-month simple moving average on SPY month-end closes",
