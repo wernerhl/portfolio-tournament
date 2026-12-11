@@ -1,28 +1,32 @@
 {
   "cadence": "daily",
-  "session_date": "2026-12-09",
-  "as_of": "2026-12-09",
-  "updated": "2026-12-10T10:23:33+00:00",
+  "session_date": "2026-12-10",
+  "as_of": "2026-12-10",
+  "updated": "2026-12-11T04:11:00+00:00",
   "schema": 1,
   "regime": {
     "label": "HIGH RISK",
     "served_label": "HIGH RISK",
-    "R_full": 0.547,
-    "session": "2026-12-09"
+    "R_full": 0.6124,
+    "session": "2026-12-10"
   },
   "shock": {
-    "active": false,
-    "reasons": [],
-    "session": "2026-12-09"
+    "active": true,
+    "reasons": [
+      "VIX +27%",
+      "SPX -2.9%",
+      "VIX term backwardated (VIX 26.2 > VIX3M 25.8)"
+    ],
+    "session": "2026-12-10"
   },
   "complacency": {
     "kind": null,
     "reason": null,
-    "session": "2026-12-09"
+    "session": "2026-12-10"
   },
   "intraday": {
     "session_date": "2026-12-10",
-    "timestamp": "2026-12-10T10:20:04"
+    "timestamp": "2026-12-11T04:06:56"
   },
   "issues": {
     "regime": {
@@ -35,19 +39,30 @@
       "R_full": 0.5393,
       "session": "2026-11-16"
     },
-    "shock": null,
+    "shock": {
+      "number": 63,
+      "url": "https://github.com/wernerhl/portfolio-tournament/issues/63",
+      "dry_run": false,
+      "opened_session": "2026-12-10",
+      "reasons": [
+        "VIX +27%",
+        "SPX -2.9%",
+        "VIX term backwardated (VIX 26.2 > VIX3M 25.8)"
+      ],
+      "session": "2026-12-10"
+    },
     "complacency": null
   },
   "last_opened": {
     "regime": "2026-11-16",
-    "shock": "2026-11-19",
+    "shock": "2026-12-10",
     "complacency": "2026-11-03"
   },
   "last_run": {
-    "session_date": "2026-12-09",
+    "session_date": "2026-12-10",
     "mode": "live",
     "actions": [
-      "no state change"
+      "[shock] opened"
     ]
   },
   "cadence_note": "alerts bookkeeping, rewritten after each publish; changes only when an alert opens or closes \u2014 not a served daily artifact (order 26-Sept referee deadlock fix)"
