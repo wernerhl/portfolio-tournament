@@ -1,12 +1,12 @@
 {
-  "cadence": "intraday",
-  "mode": "intraday",
-  "intraday": true,
-  "intraday_as_of": "2026-12-16T01:54:15-05:00",
-  "intraday_note": "intraday: the book-integration figures (NAV, the conditional message, the whole-portfolio stress) are on the live tape; the curve, credit and breakeven states are the daily FRED vintage and do not move intraday",
+  "cadence": "daily",
+  "mode": "close",
+  "intraday": false,
+  "intraday_as_of": null,
+  "intraday_note": null,
   "session_date": "2026-12-15",
   "as_of": "2026-12-16",
-  "computed_at": "2026-12-16T01:54:15-05:00",
+  "computed_at": "2026-12-16T09:49:33+00:00",
   "vintage": {
     "store": "revised (as-published latest; point-in-time overlay rebuilds on the vintage workflow)",
     "fred_through": "2026-12-15",
@@ -310,14 +310,14 @@
     "gate": "DIAGNOSTIC: not read by R, the headline, the overlay scalar, any sizing or the brief's colours. Using it needs a registered test that passes and the operator's written authorization (reports/rates_stress_registration_2026-10-01.md, proposed, not run).",
     "window_change_sessions": 60,
     "move": {
-      "level": 92.6,
-      "date": "2026-12-15",
+      "level": 92.36,
+      "date": "2026-12-14",
       "series": "^MOVE",
-      "provider": "yfinance",
-      "pctile_1y": 77.4,
-      "pctile_10y": 66.0,
-      "change_60": 16.38,
-      "level_60_sessions_earlier": 76.22,
+      "provider": "unavailable",
+      "pctile_1y": 77.0,
+      "pctile_10y": 65.8,
+      "change_60": 11.63,
+      "level_60_sessions_earlier": 80.73,
       "note": "ICE publishes no free official close; a session without a yfinance bar is unavailable, not substituted"
     },
     "real_10y": {
@@ -376,7 +376,7 @@
           "ticker": "IEF",
           "asset_class": "treasury",
           "role": "7-10y Treasury",
-          "correlation_to_book": -0.2346,
+          "correlation_to_book": -0.2345,
           "curve_implied_yield_pct": 4.807,
           "real_yield_pct": null,
           "pickup_bp": 41.7,
@@ -390,7 +390,7 @@
           "ticker": "GOVT",
           "asset_class": "treasury",
           "role": "broad Treasury",
-          "correlation_to_book": -0.2252,
+          "correlation_to_book": -0.2251,
           "curve_implied_yield_pct": 4.772,
           "real_yield_pct": null,
           "pickup_bp": 38.2,
@@ -586,7 +586,7 @@
           "ticker": "BKLN",
           "asset_class": "bank_loans",
           "role": "senior bank loans (floating rate)",
-          "correlation_to_book": 0.5342,
+          "correlation_to_book": 0.5343,
           "curve_implied_yield_pct": null,
           "real_yield_pct": null,
           "pickup_bp": null,
@@ -602,25 +602,25 @@
       "fires": false,
       "top_name": {
         "ticker": "GEV",
-        "risk_share": 0.33083,
-        "share_nav": 0.083865
+        "risk_share": 0.324658,
+        "share_nav": 0.08332
       },
       "threshold": 0.4,
       "book_vol_with_cash": 0.121,
       "reference_stress": {
         "id": "spy_-20",
-        "loss": -24165.7,
-        "share_nav": -0.1148
+        "loss": -24650.66,
+        "share_nav": -0.1168
       },
       "add_fraction_of_nav": 0.1,
-      "add_dollars": 21051.35,
+      "add_dollars": 21052.72,
       "representative_diversifier": "IEF",
       "book_vol_with_representative": 0.1199,
       "trim_comparison": {
         "action": "halve GEV to cash",
-        "spy20_loss": -20869.36,
-        "spy20_share_nav": -0.0991,
-        "improvement_vs_current_share": 0.0157
+        "spy20_loss": -21334.33,
+        "spy20_share_nav": -0.1013,
+        "improvement_vs_current_share": 0.0158
       },
       "marginal": [
         {
@@ -692,7 +692,7 @@
         {
           "ticker": "BKLN",
           "d_vol": 0.0015,
-          "beta_spy": 0.198,
+          "beta_spy": 0.199,
           "d_stress_spy20_share": -0.004
         },
         {
@@ -740,29 +740,29 @@
         {
           "id": "smh_-30",
           "label": "Semiconductors (SMH) \u221230%",
-          "loss": -12515.17,
-          "share_nav": -0.0595,
-          "share_equity": -0.2012
+          "loss": -12545.6,
+          "share_nav": -0.0594,
+          "share_equity": -0.1998
         },
         {
           "id": "spy_-20",
           "label": "Market (SPY) \u221220%",
-          "loss": -24165.7,
-          "share_nav": -0.1148,
-          "share_equity": -0.3885
+          "loss": -24650.66,
+          "share_nav": -0.1168,
+          "share_equity": -0.3926
         },
         {
           "id": "spy_-34",
           "label": "Market (SPY) \u221234%, 2020-scale",
-          "loss": -41081.7,
-          "share_nav": -0.1951,
-          "share_equity": -0.6605
+          "loss": -41906.12,
+          "share_nav": -0.1985,
+          "share_equity": -0.6674
         },
         {
           "id": "ai_infra_-30",
           "label": "AI infrastructure basket \u221230%",
-          "loss": -14724.01,
-          "share_nav": -0.0699,
+          "loss": -14864.03,
+          "share_nav": -0.0704,
           "share_equity": -0.2367
         },
         {
@@ -775,9 +775,9 @@
         {
           "id": "bmnr_0",
           "label": "BMNR to zero",
-          "loss": -2170.76,
-          "share_nav": -0.0103,
-          "share_equity": -0.0349
+          "loss": -2262.79,
+          "share_nav": -0.0107,
+          "share_equity": -0.036
         }
       ],
       "fixed_income": {

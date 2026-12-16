@@ -1,7 +1,7 @@
 {
  "cadence": "intraday",
  "as_of": "2026-12-15",
- "fetched_at": "2026-12-16T01:54:16-05:00",
+ "fetched_at": "2026-12-16T04:52:36-05:00",
  "window_hours": 24,
  "stored_days": 7,
  "rule": "primary sources first: Tier 1 = the issuer's own release (Fed, BEA, BLS, Census, DOL, SEC EDGAR filings, company investor relations); Tier 2 = secondary headline feeds, labeled; bodies never stored; summaries system-written",
@@ -25,11 +25,11 @@
    "WDAY",
    "ZTS",
    "AXP",
-   "GEV",
    "ESTC",
+   "GEV",
+   "NEM",
    "HON",
    "BMY",
-   "NEM",
    "COP",
    "PYPL",
    "HIG",
@@ -38,9 +38,9 @@
    "ALL",
    "DXCM",
    "PAYX",
+   "TPR",
    "EOG",
    "RJF",
-   "TPR",
    "GOOG",
    "AON",
    "EXE",
@@ -65,33 +65,130 @@
   "census": "ok n=0 (parsed 18)",
   "dol": "ok n=1 (parsed 10)",
   "edgar": "ok n=61 (parsed 43 names)",
-  "ir_avgo": "ok n=1 (parsed 10)",
+  "ir_avgo": "failed: HTTPError: HTTP Error 403: Forbidden",
   "ir_nvda": "ok n=0 (parsed 20)",
-  "ir_gev": "ok n=2 (parsed 20)",
+  "ir_gev": "ok n=1 (parsed 20)",
   "ir_goog": "skipped: no feed found (checked 2026-09-30)",
   "ir_bmnr": "skipped: no feed found (checked 2026-09-30)",
   "ir_mu": "skipped: blocked: 403 to automated clients (checked 2026-09-30)",
   "ir_anet": "skipped: blocked: 403 to automated clients (checked 2026-09-30)",
   "yahoo_headlines:GEV": "ok n=4 (parsed 10)",
-  "yahoo_headlines:NVDA": "ok n=8 (parsed 10)",
-  "yahoo_headlines:AVGO": "ok n=4 (parsed 10)",
-  "yahoo_headlines:GOOG": "ok n=4 (parsed 10)",
+  "yahoo_headlines:NVDA": "ok n=5 (parsed 10)",
+  "yahoo_headlines:AVGO": "ok n=6 (parsed 10)",
+  "yahoo_headlines:GOOG": "ok n=6 (parsed 10)",
   "yahoo_headlines:BMNR": "ok n=4 (parsed 10)"
  },
  "excluded": {
   "vocabulary_rule": 0,
   "directive_rule": 1,
-  "irrelevant": 36,
-  "out_of_window": 30278,
+  "irrelevant": 35,
+  "out_of_window": 30270,
   "unparseable": 0
  },
  "counts": {
-  "items": 252,
-  "tier1": 101,
-  "tier2": 151,
-  "last24h": 53
+  "items": 257,
+  "tier1": 100,
+  "tier2": 157,
+  "last24h": 56
  },
  "items": [
+  {
+   "id": "c5b7f4146a3d7613db22b6f8a79b0a6d9ba4dfb2",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Stock market today: Dow, S&P 500, Nasdaq futures drift higher, Nvidia stock rises",
+   "source": "Yahoo Finance",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-16-dow-sp-500-nasdaq-093640971.html",
+   "timestamp": "2026-12-16T04:36:40-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "110bcc8a6e137f4b82b7b1f08e9a93a5f4334206",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Why Broadcom Is a Top AI Stock for 2027",
+   "source": "Motley Fool",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://www.fool.com/investing/2026/12/16/why-broadcom-is-a-top-ai-stock-for-2027/",
+   "timestamp": "2026-12-16T04:26:01-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Motley Fool · about AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "951ea3c43d7a15fb3feafedd4882207ff52fab43",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Google Unveils New Flow Agent to Expand AI Video Creation",
+   "source": "GuruFocus.com",
+   "source_id": "yahoo_headlines:GOOG",
+   "url": "https://finance.yahoo.com/technology/ai/articles/google-unveils-flow-agent-expand-090126699.html",
+   "timestamp": "2026-12-16T04:01:26-05:00",
+   "tickers": [
+    "GOOG"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · GuruFocus.com · about GOOG",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "bf85acce26401237fa25a52fa2dd00725566ca84",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Where Will Nvidia Stock Be in 3 Years?",
+   "source": "Motley Fool",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://www.fool.com/investing/2026/12/16/where-will-nvidia-stock-be-in-3-years/",
+   "timestamp": "2026-12-16T03:30:02-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Motley Fool · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "4801136cf743e528443419120a0212b88cb1ca93",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Zacks Investment Ideas feature highlights: Anthropic, Google, Meta, Microsoft, Amazon and Oracle",
+   "source": "Zacks",
+   "source_id": "yahoo_headlines:GOOG",
+   "url": "https://finance.yahoo.com/technology/ai/articles/zacks-investment-ideas-feature-highlights-075000502.html",
+   "timestamp": "2026-12-16T02:50:00-05:00",
+   "tickers": [
+    "GOOG"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Zacks · about GOOG",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "367f02cc9c4e5027e141eebb41f726869438711e",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "NVDA, AVGO, MU, AMD Jump Overnight: China Reportedly Says Trump Is Open To More Chip Exports — Nvidia Misses BofA’s Top 5 For 2027",
+   "source": "Stocktwits",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://stocktwits.com/news-articles/markets/equity/nvda-avgo-mu-amd-china-trump-chip-exports-nvidia-misses-bofa-top-5-2027/cNdGbpxRaRp",
+   "timestamp": "2026-12-16T02:44:36-05:00",
+   "tickers": [
+    "AVGO",
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Stocktwits · about AVGO, NVDA",
+   "disclosure_lag_label": null
+  },
   {
    "id": "93a82ce48d537de3415fc5c2ddc91aeeb90e33ba",
    "tier": 2,
@@ -4116,22 +4213,6 @@
    "topics": [],
    "summary": "Tier 2 headline · Simply Wall St. · about GEV",
    "disclosure_lag_label": null
-  },
-  {
-   "id": "a60aa21f53197b84ef677a4ccf7c7e52b14154b9",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "GE Vernova to modernize Shin Oita power station with advanced gas turbine technology in Japan",
-   "source": "GE Vernova investor relations",
-   "source_id": "ir_gev",
-   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-modernize-shin-oita-power-station-advanced-gas-turbine-technology-japan",
-   "timestamp": "2026-12-09T04:52:19-05:00",
-   "tickers": [
-    "GEV"
-   ],
-   "topics": [],
-   "summary": "Tier 1 · issuer press release · GEV · GE Vernova investor relations",
-   "disclosure_lag_label": null
   }
  ],
  "per_name": {
@@ -4143,25 +4224,25 @@
    "12a4bd658cfe5a6f044a22d57f781d51260e535b"
   ],
   "NVDA": [
+   "c5b7f4146a3d7613db22b6f8a79b0a6d9ba4dfb2",
+   "bf85acce26401237fa25a52fa2dd00725566ca84",
+   "367f02cc9c4e5027e141eebb41f726869438711e",
    "9abd2fe24dff2a0fe17b2d9774b2796120bb420e",
-   "a130399e4d930e68a9d630d2302ac4f30ec30361",
-   "a0d7eee32923c8610a6a5e2a3a0b288633d485ac",
-   "bd61985d71f092b6f30606e897ccff2790c3c669",
-   "b733cba03416ee7ec83ca3aab74550dd7674512a"
+   "a130399e4d930e68a9d630d2302ac4f30ec30361"
   ],
   "AVGO": [
+   "110bcc8a6e137f4b82b7b1f08e9a93a5f4334206",
+   "367f02cc9c4e5027e141eebb41f726869438711e",
    "9ce5d0b0709c38745debbd48917a9cd984103037",
    "3168df8cbeb70b28f2a571583b81461c6b2a7645",
-   "3b8df58e354bf4789e82ae41f0e551f068fbf03e",
-   "63e9f7bf998801bb4cd1064a9ec692833f544d58",
-   "e7c39b9255aef6c47e48e9522d4d2093e30cab4c"
+   "3b8df58e354bf4789e82ae41f0e551f068fbf03e"
   ],
   "GOOG": [
+   "951ea3c43d7a15fb3feafedd4882207ff52fab43",
+   "4801136cf743e528443419120a0212b88cb1ca93",
    "579f0b56564d8194cc777f0febb020698ada13ab",
    "2b479444cb30e8ff35102955fefc402c84af95c2",
-   "c18cc456cce18892f3ac7902f91782c040e7d6a0",
-   "8b092ae1495a5845cd085c6a2d1f3bc4067786d3",
-   "63e9f7bf998801bb4cd1064a9ec692833f544d58"
+   "c18cc456cce18892f3ac7902f91782c040e7d6a0"
   ],
   "BMNR": [
    "fa34a69a677a1ed4134a1e4a406c97e3e56e4210",
@@ -4187,6 +4268,12 @@
   "efadecc7a8d7e08e41379e16a6716ae7b18ba20d",
   "50b3cce78a90d12500aab6f4d9b22dc1f82e9fa5",
   "60a3f24e7ce0630e088d2149a655cad38354a8ba",
+  "c5b7f4146a3d7613db22b6f8a79b0a6d9ba4dfb2",
+  "110bcc8a6e137f4b82b7b1f08e9a93a5f4334206",
+  "951ea3c43d7a15fb3feafedd4882207ff52fab43",
+  "bf85acce26401237fa25a52fa2dd00725566ca84",
+  "4801136cf743e528443419120a0212b88cb1ca93",
+  "367f02cc9c4e5027e141eebb41f726869438711e",
   "93a82ce48d537de3415fc5c2ddc91aeeb90e33ba",
   "9abd2fe24dff2a0fe17b2d9774b2796120bb420e",
   "a130399e4d930e68a9d630d2302ac4f30ec30361",
@@ -4221,9 +4308,6 @@
   "2888f315aa4708da6b6df63445afcf4723b373d4",
   "c88d5950f76459e41ff26cdcada76951a67057e3",
   "ed623709799c10fcfd640fa9968217262945872e",
-  "a9f84a544672ef5010661d31cbe4ccf9cfe81299",
-  "a7a8290a30de4856da28c8df10b5f25061bd64f2",
-  "bc33d4d9d422e30c9e2ad4bb69b4c028b5008351",
-  "287f7692084754e6fdbfd7696a4d7c2763f148af"
+  "a9f84a544672ef5010661d31cbe4ccf9cfe81299"
  ]
 }

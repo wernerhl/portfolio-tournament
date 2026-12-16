@@ -1,30 +1,32 @@
 {
   "date": "2026-12-15",
   "session_date": "2026-12-15",
-  "fetched_at": "2026-12-15T23:43:06Z",
+  "fetched_at": "2026-12-16T09:44:28Z",
   "provider_chain": "Cboe official close (us_indices/daily_prices/*_History.csv) \u2192 yfinance daily bar",
   "providers": {
-    "vix": "yfinance",
+    "vix": "cboe",
     "vix3m": "cboe",
     "vvix": "cboe",
     "vix1d": "cboe",
-    "skew": "yfinance_direct",
-    "move": "yfinance"
+    "skew": "cboe",
+    "move": "unavailable"
   },
-  "null_reasons": {},
+  "null_reasons": {
+    "move": "no ^MOVE bar for 2026-12-15: ICE publishes no free official close and yfinance had none; unavailable, not substituted"
+  },
   "vix": 25.4,
   "vix3m": 25.83,
   "vvix": 105.82,
   "vix1d": 24.06,
   "skew": 135.63,
-  "move": 92.6031,
+  "move": null,
   "spread_spot_3m": -0.43,
   "series_sources": {
     "vix": {
       "provider": "cboe",
       "from": "1990-01-02",
-      "to": "2026-12-14",
-      "n": 9337
+      "to": "2026-12-15",
+      "n": 9338
     },
     "vix3m": {
       "provider": "cboe",
@@ -47,8 +49,8 @@
     "skew": {
       "provider": "cboe",
       "from": "1990-01-02",
-      "to": "2026-12-14",
-      "n": 9290
+      "to": "2026-12-15",
+      "n": 9291
     }
   },
   "source": "CANONICAL close for the vol complex \u2014 the single close of record. intraday.json is a live snapshot; post-close it reconciles to this file.",
