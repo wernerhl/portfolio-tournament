@@ -1,25 +1,25 @@
 {
  "cadence": "daily",
- "session_date": "2026-12-15",
- "computed_at": "2026-12-16T04:49:16-05:00",
+ "session_date": "2026-12-16",
+ "computed_at": "2026-12-17T05:37:01-05:00",
  "built_by": "scripts/screen/reconcile_views.py (order 6.2, 2026-09-16)",
  "inputs": {
   "tournament": {
    "path": "data/scored_universe.csv",
    "n": 542,
-   "file_mtime": "2026-12-16T04:48:37-05:00",
+   "file_mtime": "2026-12-17T05:36:23-05:00",
    "composite": "tech_score + fund_score (0\u201350), rank-based factor scores; rebuilt monthly"
   },
   "screen": {
    "path": "data/screen/scored_universe.csv",
    "n": 527,
-   "session_date": "2026-12-15",
+   "session_date": "2026-12-16",
    "composite": "fundamental + technical + visibility + corr_penalty + leverage_penalty (0\u201375); rebuilt nightly",
    "data_source": {
     "mode": "canonical",
     "base": ".",
-    "canonical_session": "2026-12-15",
-    "canonical_built_at": "2026-12-16T09:48:12+00:00",
+    "canonical_session": "2026-12-16",
+    "canonical_built_at": "2026-12-17T10:35:59+00:00",
     "canonical_coverage_pct": 99.6,
     "fund_topups": [
      "CFLT",
@@ -32,7 +32,7 @@
    "path": "data/screen/visibility_registry.json",
    "version": 1,
    "frozen_at": "2026-07-29",
-   "n_entries": 12,
+   "n_entries": 11,
    "fallback_cap": 10.0
   }
  },
@@ -56,9 +56,9 @@
  ],
  "only_screen": [],
  "spearman": {
-  "composite": 0.5773,
-  "technical": 0.4202,
-  "fundamental": 0.622
+  "composite": 0.5695,
+  "technical": 0.4273,
+  "fundamental": 0.6152
  },
  "method": {
   "correlation": "Spearman rank correlation on the common names: composite vs composite, tech_score vs technical, fund_score vs fundamental",
@@ -71,25 +71,25 @@
    "ticker": "FISV",
    "name": "Fiserv, Inc.",
    "sector": "",
-   "divergence_pct_points": 84.26,
+   "divergence_pct_points": 82.93,
    "direction": "screen ranks it lower (further down the board) than the tournament",
    "tournament": {
     "rank": 1,
     "n": 542,
     "pct": 0.18,
-    "composite": 39.67,
-    "tech_score": 15.75,
+    "composite": 39.99,
+    "tech_score": 16.06,
     "fund_score": 23.93
    },
    "screen": {
-    "rank": 445,
+    "rank": 438,
     "n": 527,
-    "pct": 84.44,
-    "rank_method_min": 445,
+    "pct": 83.11,
+    "rank_method_min": 438,
     "composite": 37.5,
     "fundamental": 15.5,
     "technical": 12.0,
-    "technical_precap": 21.2,
+    "technical_precap": 21.5,
     "visibility": 10.0,
     "visibility_fallback": 10.0,
     "sector_prior": 12.5,
@@ -104,64 +104,64 @@
    "components": {
     "visibility_override_excess": {
      "contribution_pts": 0.0,
-     "counterfactual_rank": 445,
+     "counterfactual_rank": 438,
      "rank_points": 0.0
     },
     "correlation_penalty": {
      "contribution_pts": 0.0,
-     "counterfactual_rank": 445,
+     "counterfactual_rank": 438,
      "rank_points": 0.0
     },
     "leverage_penalty": {
      "contribution_pts": 0.0,
-     "counterfactual_rank": 445,
+     "counterfactual_rank": 438,
      "rank_points": 0.0
     },
     "broken_base_cap": {
-     "contribution_pts": -9.2,
-     "counterfactual_rank": 119,
-     "rank_points": 61.86
+     "contribution_pts": -9.5,
+     "counterfactual_rank": 110,
+     "rank_points": 62.24
     },
     "technical_disagreement": {
-     "tournament_pct": 19.73,
-     "screen_pct": 5.5,
-     "rank_points": -14.23
+     "tournament_pct": 15.18,
+     "screen_pct": 5.12,
+     "rank_points": -10.06
     },
     "fundamental_disagreement": {
      "tournament_pct": 0.19,
-     "screen_pct": 67.17,
-     "rank_points": 66.98
+     "screen_pct": 66.79,
+     "rank_points": 66.6
     }
    },
    "cause": "fundamental_disagreement",
-   "cause_rank_points": 66.98,
-   "cause_share_of_divergence": 0.79,
+   "cause_rank_points": 66.6,
+   "cause_share_of_divergence": 0.8,
    "cause_flag": null
   },
   {
    "ticker": "GEV",
    "name": "GE Vernova Inc.",
    "sector": "Industrials",
-   "divergence_pct_points": -78.9,
+   "divergence_pct_points": -81.37,
    "direction": "screen ranks it higher (further up the board) than the tournament",
    "tournament": {
-    "rank": 441,
+    "rank": 476,
     "n": 542,
-    "pct": 81.37,
-    "composite": 20.45,
-    "tech_score": 7.89,
-    "fund_score": 12.56
+    "pct": 87.82,
+    "composite": 19.1,
+    "tech_score": 6.55,
+    "fund_score": 12.55
    },
    "screen": {
-    "rank": 13,
+    "rank": 34,
     "n": 527,
-    "pct": 2.47,
-    "rank_method_min": 13,
-    "composite": 52.1,
+    "pct": 6.45,
+    "rank_method_min": 32,
+    "composite": 50.2,
     "fundamental": 21.5,
-    "technical": 14.7,
-    "technical_precap": 14.7,
-    "visibility": 17.9,
+    "technical": 12.9,
+    "technical_precap": 12.9,
+    "visibility": 17.8,
     "visibility_fallback": 10.0,
     "sector_prior": 14.0,
     "sector_prior_source": "registry entry sector_prior",
@@ -174,65 +174,65 @@
    },
    "components": {
     "visibility_override_excess": {
-     "contribution_pts": 7.9,
-     "counterfactual_rank": 209,
-     "rank_points": -37.19
+     "contribution_pts": 7.8,
+     "counterfactual_rank": 284,
+     "rank_points": -47.82
     },
     "correlation_penalty": {
      "contribution_pts": -2.0,
-     "counterfactual_rank": 3,
-     "rank_points": 1.9
+     "counterfactual_rank": 12,
+     "rank_points": 3.8
     },
     "leverage_penalty": {
      "contribution_pts": 0.0,
-     "counterfactual_rank": 13,
+     "counterfactual_rank": 32,
      "rank_points": 0.0
     },
     "broken_base_cap": {
      "contribution_pts": 0.0,
-     "counterfactual_rank": 13,
+     "counterfactual_rank": 32,
      "rank_points": 0.0
     },
     "technical_disagreement": {
-     "tournament_pct": 87.29,
-     "screen_pct": 91.84,
-     "rank_points": 4.55
+     "tournament_pct": 93.93,
+     "screen_pct": 96.77,
+     "rank_points": 2.85
     },
     "fundamental_disagreement": {
      "tournament_pct": 44.97,
-     "screen_pct": 4.17,
-     "rank_points": -40.8
+     "screen_pct": 3.98,
+     "rank_points": -40.99
     }
    },
-   "cause": "fundamental_disagreement",
-   "cause_rank_points": -40.8,
-   "cause_share_of_divergence": 0.52,
+   "cause": "visibility_override_excess",
+   "cause_rank_points": -47.82,
+   "cause_share_of_divergence": 0.59,
    "cause_flag": null
   },
   {
    "ticker": "RTX",
    "name": "RTX Corporation",
    "sector": "Industrials",
-   "divergence_pct_points": -74.46,
+   "divergence_pct_points": -76.38,
    "direction": "screen ranks it higher (further up the board) than the tournament",
    "tournament": {
-    "rank": 456,
+    "rank": 450,
     "n": 542,
-    "pct": 84.13,
-    "composite": 19.95,
-    "tech_score": 11.09,
-    "fund_score": 8.86
+    "pct": 83.03,
+    "composite": 20.42,
+    "tech_score": 11.56,
+    "fund_score": 8.85
    },
    "screen": {
-    "rank": 51,
+    "rank": 35,
     "n": 527,
-    "pct": 9.68,
-    "rank_method_min": 50,
-    "composite": 49.2,
+    "pct": 6.64,
+    "rank_method_min": 35,
+    "composite": 50.1,
     "fundamental": 15.5,
-    "technical": 18.5,
-    "technical_precap": 18.5,
-    "visibility": 15.7,
+    "technical": 19.5,
+    "technical_precap": 19.5,
+    "visibility": 15.6,
     "visibility_fallback": 10.0,
     "sector_prior": 14.0,
     "sector_prior_source": "registry entry sector_prior",
@@ -245,65 +245,65 @@
    },
    "components": {
     "visibility_override_excess": {
-     "contribution_pts": 5.7,
-     "counterfactual_rank": 235,
-     "rank_points": -35.1
+     "contribution_pts": 5.6,
+     "counterfactual_rank": 195,
+     "rank_points": -30.36
     },
     "correlation_penalty": {
      "contribution_pts": 0.0,
-     "counterfactual_rank": 50,
+     "counterfactual_rank": 35,
      "rank_points": 0.0
     },
     "leverage_penalty": {
      "contribution_pts": -0.5,
-     "counterfactual_rank": 38,
-     "rank_points": 2.28
+     "counterfactual_rank": 28,
+     "rank_points": 1.33
     },
     "broken_base_cap": {
      "contribution_pts": 0.0,
-     "counterfactual_rank": 50,
+     "counterfactual_rank": 35,
      "rank_points": 0.0
     },
     "technical_disagreement": {
-     "tournament_pct": 67.36,
-     "screen_pct": 48.96,
-     "rank_points": -18.41
+     "tournament_pct": 66.6,
+     "screen_pct": 32.83,
+     "rank_points": -33.78
     },
     "fundamental_disagreement": {
-     "tournament_pct": 87.29,
-     "screen_pct": 67.17,
-     "rank_points": -20.11
+     "tournament_pct": 87.67,
+     "screen_pct": 66.79,
+     "rank_points": -20.87
     }
    },
-   "cause": "visibility_override_excess",
-   "cause_rank_points": -35.1,
-   "cause_share_of_divergence": 0.47,
+   "cause": "technical_disagreement",
+   "cause_rank_points": -33.78,
+   "cause_share_of_divergence": 0.44,
    "cause_flag": null
   },
   {
    "ticker": "NOC",
    "name": "Northrop Grumman Corporation",
    "sector": "Industrials",
-   "divergence_pct_points": -74.01,
+   "divergence_pct_points": -74.31,
    "direction": "screen ranks it higher (further up the board) than the tournament",
    "tournament": {
-    "rank": 433,
+    "rank": 412,
     "n": 542,
-    "pct": 79.89,
-    "composite": 20.69,
-    "tech_score": 10.76,
-    "fund_score": 9.93
+    "pct": 76.01,
+    "composite": 21.74,
+    "tech_score": 11.82,
+    "fund_score": 9.92
    },
    "screen": {
-    "rank": 31,
+    "rank": 9,
     "n": 527,
-    "pct": 5.88,
-    "rank_method_min": 31,
-    "composite": 50.0,
-    "fundamental": 16.0,
-    "technical": 18.8,
-    "technical_precap": 18.8,
-    "visibility": 15.7,
+    "pct": 1.71,
+    "rank_method_min": 9,
+    "composite": 52.8,
+    "fundamental": 17.5,
+    "technical": 20.2,
+    "technical_precap": 20.2,
+    "visibility": 15.6,
     "visibility_fallback": 10.0,
     "sector_prior": 14.0,
     "sector_prior_source": "registry entry sector_prior",
@@ -316,277 +316,135 @@
    },
    "components": {
     "visibility_override_excess": {
-     "contribution_pts": 5.7,
-     "counterfactual_rank": 207,
-     "rank_points": -33.4
+     "contribution_pts": 5.6,
+     "counterfactual_rank": 106,
+     "rank_points": -18.41
     },
     "correlation_penalty": {
      "contribution_pts": 0.0,
-     "counterfactual_rank": 31,
+     "counterfactual_rank": 9,
      "rank_points": 0.0
     },
     "leverage_penalty": {
      "contribution_pts": -0.5,
-     "counterfactual_rank": 29,
-     "rank_points": 0.38
+     "counterfactual_rank": 5,
+     "rank_points": 0.76
     },
     "broken_base_cap": {
      "contribution_pts": 0.0,
-     "counterfactual_rank": 31,
+     "counterfactual_rank": 9,
      "rank_points": 0.0
     },
     "technical_disagreement": {
-     "tournament_pct": 69.83,
-     "screen_pct": 44.97,
-     "rank_points": -24.86
+     "tournament_pct": 63.76,
+     "screen_pct": 19.73,
+     "rank_points": -44.02
     },
     "fundamental_disagreement": {
-     "tournament_pct": 78.18,
-     "screen_pct": 60.53,
-     "rank_points": -17.65
+     "tournament_pct": 78.37,
+     "screen_pct": 40.23,
+     "rank_points": -38.14
     }
    },
-   "cause": "visibility_override_excess",
-   "cause_rank_points": -33.4,
-   "cause_share_of_divergence": 0.45,
+   "cause": "technical_disagreement",
+   "cause_rank_points": -44.02,
+   "cause_share_of_divergence": 0.59,
    "cause_flag": null
   },
   {
-   "ticker": "POWL",
-   "name": "Powell Industries, Inc.",
-   "sector": "Industrials",
-   "divergence_pct_points": -71.83,
-   "direction": "screen ranks it higher (further up the board) than the tournament",
-   "tournament": {
-    "rank": 451,
-    "n": 542,
-    "pct": 83.21,
-    "composite": 20.07,
-    "tech_score": 7.67,
-    "fund_score": 12.4
-   },
-   "screen": {
-    "rank": 60,
-    "n": 527,
-    "pct": 11.39,
-    "rank_method_min": 60,
-    "composite": 48.6,
-    "fundamental": 20.0,
-    "technical": 14.6,
-    "technical_precap": 14.6,
-    "visibility": 18.0,
-    "visibility_fallback": 10.0,
-    "sector_prior": 14.0,
-    "sector_prior_source": "registry entry sector_prior",
-    "visibility_legacy": 18.0,
-    "registry_override": true,
-    "override_rationale": "Backlog at record levels",
-    "corr_penalty": -4.0,
-    "leverage_penalty": 0.0,
-    "broken_base": false
-   },
-   "components": {
-    "visibility_override_excess": {
-     "contribution_pts": 8.0,
-     "counterfactual_rank": 357,
-     "rank_points": -56.36
-    },
-    "correlation_penalty": {
-     "contribution_pts": -4.0,
-     "counterfactual_rank": 10,
-     "rank_points": 9.49
-    },
-    "leverage_penalty": {
-     "contribution_pts": 0.0,
-     "counterfactual_rank": 60,
-     "rank_points": 0.0
-    },
-    "broken_base_cap": {
-     "contribution_pts": 0.0,
-     "counterfactual_rank": 60,
-     "rank_points": 0.0
-    },
-    "technical_disagreement": {
-     "tournament_pct": 88.61,
-     "screen_pct": 92.6,
-     "rank_points": 3.98
-    },
-    "fundamental_disagreement": {
-     "tournament_pct": 46.87,
-     "screen_pct": 12.52,
-     "rank_points": -34.35
-    }
-   },
-   "cause": "visibility_override_excess",
-   "cause_rank_points": -56.36,
-   "cause_share_of_divergence": 0.78,
-   "cause_flag": null
-  },
-  {
-   "ticker": "MSFT",
-   "name": "Microsoft Corporation",
+   "ticker": "ANET",
+   "name": "Arista Networks, Inc.",
    "sector": "Technology",
-   "divergence_pct_points": 70.23,
+   "divergence_pct_points": 73.11,
    "direction": "screen ranks it lower (further down the board) than the tournament",
    "tournament": {
-    "rank": 5,
+    "rank": 83,
     "n": 542,
-    "pct": 0.92,
-    "composite": 36.16,
-    "tech_score": 17.63,
-    "fund_score": 18.53
+    "pct": 15.31,
+    "composite": 30.09,
+    "tech_score": 11.4,
+    "fund_score": 18.68
    },
    "screen": {
-    "rank": 375,
+    "rank": 466,
     "n": 527,
-    "pct": 71.16,
-    "rank_method_min": 375,
-    "composite": 40.0,
-    "fundamental": 18.0,
-    "technical": 12.0,
-    "technical_precap": 21.9,
+    "pct": 88.43,
+    "rank_method_min": 465,
+    "composite": 35.6,
+    "fundamental": 20.0,
+    "technical": 12.6,
+    "technical_precap": 12.6,
     "visibility": 10.0,
     "visibility_fallback": 10.0,
     "sector_prior": 13.0,
     "sector_prior_source": "SECTOR_VIS_PRIORS[sector]",
-    "visibility_legacy": 18.0,
+    "visibility_legacy": 20.0,
     "registry_override": false,
     "override_rationale": null,
-    "corr_penalty": 0.0,
+    "corr_penalty": -7.0,
     "leverage_penalty": 0.0,
-    "broken_base": true
-   },
-   "components": {
-    "visibility_override_excess": {
-     "contribution_pts": 0.0,
-     "counterfactual_rank": 375,
-     "rank_points": 0.0
-    },
-    "correlation_penalty": {
-     "contribution_pts": 0.0,
-     "counterfactual_rank": 375,
-     "rank_points": 0.0
-    },
-    "leverage_penalty": {
-     "contribution_pts": 0.0,
-     "counterfactual_rank": 375,
-     "rank_points": 0.0
-    },
-    "broken_base_cap": {
-     "contribution_pts": -9.9,
-     "counterfactual_rank": 33,
-     "rank_points": 64.9
-    },
-    "technical_disagreement": {
-     "tournament_pct": 4.36,
-     "screen_pct": 1.71,
-     "rank_points": -2.66
-    },
-    "fundamental_disagreement": {
-     "tournament_pct": 5.69,
-     "screen_pct": 33.4,
-     "rank_points": 27.7
-    }
-   },
-   "cause": "broken_base_cap",
-   "cause_rank_points": 64.9,
-   "cause_share_of_divergence": 0.92,
-   "cause_flag": null
-  },
-  {
-   "ticker": "LMT",
-   "name": "Lockheed Martin Corporation",
-   "sector": "Industrials",
-   "divergence_pct_points": -68.99,
-   "direction": "screen ranks it higher (further up the board) than the tournament",
-   "tournament": {
-    "rank": 377,
-    "n": 542,
-    "pct": 69.56,
-    "composite": 22.67,
-    "tech_score": 12.24,
-    "fund_score": 10.43
-   },
-   "screen": {
-    "rank": 3,
-    "n": 527,
-    "pct": 0.57,
-    "rank_method_min": 3,
-    "composite": 53.9,
-    "fundamental": 18.0,
-    "technical": 20.1,
-    "technical_precap": 20.1,
-    "visibility": 16.3,
-    "visibility_fallback": 10.0,
-    "sector_prior": 14.0,
-    "sector_prior_source": "registry entry sector_prior",
-    "visibility_legacy": 22.0,
-    "registry_override": true,
-    "override_rationale": "$166B defense backlog",
-    "corr_penalty": 0.0,
-    "leverage_penalty": -0.5,
     "broken_base": false
    },
    "components": {
     "visibility_override_excess": {
-     "contribution_pts": 6.3,
-     "counterfactual_rank": 87,
-     "rank_points": -15.94
-    },
-    "correlation_penalty": {
      "contribution_pts": 0.0,
-     "counterfactual_rank": 3,
+     "counterfactual_rank": 465,
      "rank_points": 0.0
     },
+    "correlation_penalty": {
+     "contribution_pts": -7.0,
+     "counterfactual_rank": 277,
+     "rank_points": 35.67
+    },
     "leverage_penalty": {
-     "contribution_pts": -0.5,
-     "counterfactual_rank": 3,
+     "contribution_pts": 0.0,
+     "counterfactual_rank": 465,
      "rank_points": 0.0
     },
     "broken_base_cap": {
      "contribution_pts": 0.0,
-     "counterfactual_rank": 3,
+     "counterfactual_rank": 465,
      "rank_points": 0.0
     },
     "technical_disagreement": {
-     "tournament_pct": 58.06,
-     "screen_pct": 18.6,
-     "rank_points": -39.47
+     "tournament_pct": 68.12,
+     "screen_pct": 98.29,
+     "rank_points": 30.17
     },
     "fundamental_disagreement": {
-     "tournament_pct": 72.68,
-     "screen_pct": 33.4,
-     "rank_points": -39.28
+     "tournament_pct": 5.12,
+     "screen_pct": 11.95,
+     "rank_points": 6.83
     }
    },
-   "cause": "technical_disagreement",
-   "cause_rank_points": -39.47,
-   "cause_share_of_divergence": 0.57,
+   "cause": "correlation_penalty",
+   "cause_rank_points": 35.67,
+   "cause_share_of_divergence": 0.49,
    "cause_flag": null
   },
   {
    "ticker": "CEG",
    "name": "Constellation Energy Corporati",
    "sector": "Utilities",
-   "divergence_pct_points": -66.13,
+   "divergence_pct_points": -70.83,
    "direction": "screen ranks it higher (further up the board) than the tournament",
    "tournament": {
-    "rank": 379,
+    "rank": 423,
     "n": 542,
-    "pct": 69.93,
-    "composite": 22.63,
-    "tech_score": 9.84,
-    "fund_score": 12.8
+    "pct": 78.04,
+    "composite": 21.49,
+    "tech_score": 8.7,
+    "fund_score": 12.79
    },
    "screen": {
-    "rank": 20,
+    "rank": 38,
     "n": 527,
-    "pct": 3.8,
-    "rank_method_min": 20,
-    "composite": 51.4,
+    "pct": 7.21,
+    "rank_method_min": 38,
+    "composite": 49.7,
     "fundamental": 13.5,
-    "technical": 20.4,
-    "technical_precap": 20.4,
+    "technical": 18.7,
+    "technical_precap": 18.7,
     "visibility": 21.0,
     "visibility_fallback": 10.0,
     "sector_prior": 18.0,
@@ -601,28 +459,28 @@
    "components": {
     "visibility_override_excess": {
      "contribution_pts": 11.0,
-     "counterfactual_rank": 366,
-     "rank_points": -65.65
+     "counterfactual_rank": 408,
+     "rank_points": -70.21
     },
     "correlation_penalty": {
      "contribution_pts": -2.0,
-     "counterfactual_rank": 5,
-     "rank_points": 2.85
+     "counterfactual_rank": 16,
+     "rank_points": 4.17
     },
     "leverage_penalty": {
      "contribution_pts": -1.5,
-     "counterfactual_rank": 9,
-     "rank_points": 2.09
+     "counterfactual_rank": 22,
+     "rank_points": 3.04
     },
     "broken_base_cap": {
      "contribution_pts": 0.0,
-     "counterfactual_rank": 20,
+     "counterfactual_rank": 38,
      "rank_points": 0.0
     },
     "technical_disagreement": {
-     "tournament_pct": 75.71,
-     "screen_pct": 13.09,
-     "rank_points": -62.62
+     "tournament_pct": 82.73,
+     "screen_pct": 47.44,
+     "rank_points": -35.29
     },
     "fundamental_disagreement": {
      "tournament_pct": 43.26,
@@ -631,104 +489,104 @@
     }
    },
    "cause": "visibility_override_excess",
-   "cause_rank_points": -65.65,
+   "cause_rank_points": -70.21,
    "cause_share_of_divergence": 0.99,
    "cause_flag": null
   },
   {
-   "ticker": "REGN",
-   "name": "Regeneron Pharmaceuticals, Inc",
-   "sector": "Healthcare",
-   "divergence_pct_points": 63.78,
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "sector": "Technology",
+   "divergence_pct_points": 70.06,
    "direction": "screen ranks it lower (further down the board) than the tournament",
    "tournament": {
-    "rank": 77,
+    "rank": 8,
     "n": 542,
-    "pct": 14.21,
-    "composite": 30.3,
-    "tech_score": 13.62,
-    "fund_score": 16.68
+    "pct": 1.48,
+    "composite": 35.59,
+    "tech_score": 17.06,
+    "fund_score": 18.52
    },
    "screen": {
-    "rank": 411,
+    "rank": 377,
     "n": 527,
-    "pct": 77.99,
-    "rank_method_min": 409,
-    "composite": 39.0,
-    "fundamental": 16.0,
-    "technical": 13.0,
-    "technical_precap": 13.0,
+    "pct": 71.54,
+    "rank_method_min": 376,
+    "composite": 40.0,
+    "fundamental": 18.0,
+    "technical": 12.0,
+    "technical_precap": 22.6,
     "visibility": 10.0,
     "visibility_fallback": 10.0,
-    "sector_prior": 15.0,
+    "sector_prior": 13.0,
     "sector_prior_source": "SECTOR_VIS_PRIORS[sector]",
-    "visibility_legacy": 16.0,
+    "visibility_legacy": 18.0,
     "registry_override": false,
     "override_rationale": null,
     "corr_penalty": 0.0,
     "leverage_penalty": 0.0,
-    "broken_base": false
+    "broken_base": true
    },
    "components": {
     "visibility_override_excess": {
      "contribution_pts": 0.0,
-     "counterfactual_rank": 409,
+     "counterfactual_rank": 376,
      "rank_points": 0.0
     },
     "correlation_penalty": {
      "contribution_pts": 0.0,
-     "counterfactual_rank": 409,
+     "counterfactual_rank": 376,
      "rank_points": 0.0
     },
     "leverage_penalty": {
      "contribution_pts": 0.0,
-     "counterfactual_rank": 409,
+     "counterfactual_rank": 376,
      "rank_points": 0.0
     },
     "broken_base_cap": {
-     "contribution_pts": 0.0,
-     "counterfactual_rank": 409,
-     "rank_points": 0.0
+     "contribution_pts": -10.6,
+     "counterfactual_rank": 28,
+     "rank_points": 66.03
     },
     "technical_disagreement": {
-     "tournament_pct": 41.75,
-     "screen_pct": 97.72,
-     "rank_points": 55.98
+     "tournament_pct": 6.07,
+     "screen_pct": 1.14,
+     "rank_points": -4.93
     },
     "fundamental_disagreement": {
-     "tournament_pct": 15.18,
-     "screen_pct": 60.53,
-     "rank_points": 45.35
+     "tournament_pct": 5.69,
+     "screen_pct": 33.02,
+     "rank_points": 27.32
     }
    },
-   "cause": "technical_disagreement",
-   "cause_rank_points": 55.98,
-   "cause_share_of_divergence": 0.88,
+   "cause": "broken_base_cap",
+   "cause_rank_points": 66.03,
+   "cause_share_of_divergence": 0.94,
    "cause_flag": null
   },
   {
    "ticker": "JKHY",
    "name": "Jack Henry & Associates, Inc.",
    "sector": "Technology",
-   "divergence_pct_points": 60.69,
+   "divergence_pct_points": 69.02,
    "direction": "screen ranks it lower (further down the board) than the tournament",
    "tournament": {
-    "rank": 31,
+    "rank": 26,
     "n": 542,
-    "pct": 5.72,
-    "composite": 33.08,
-    "tech_score": 18.27,
-    "fund_score": 14.8
+    "pct": 4.8,
+    "composite": 33.18,
+    "tech_score": 18.38,
+    "fund_score": 14.79
    },
    "screen": {
-    "rank": 350,
+    "rank": 389,
     "n": 527,
-    "pct": 66.41,
-    "rank_method_min": 343,
-    "composite": 41.0,
-    "fundamental": 19.0,
+    "pct": 73.81,
+    "rank_method_min": 386,
+    "composite": 39.5,
+    "fundamental": 17.5,
     "technical": 12.0,
-    "technical_precap": 22.8,
+    "technical_precap": 22.2,
     "visibility": 10.0,
     "visibility_fallback": 10.0,
     "sector_prior": 13.0,
@@ -743,38 +601,180 @@
    "components": {
     "visibility_override_excess": {
      "contribution_pts": 0.0,
-     "counterfactual_rank": 343,
+     "counterfactual_rank": 386,
      "rank_points": 0.0
     },
     "correlation_penalty": {
      "contribution_pts": 0.0,
-     "counterfactual_rank": 343,
+     "counterfactual_rank": 386,
      "rank_points": 0.0
     },
     "leverage_penalty": {
      "contribution_pts": 0.0,
-     "counterfactual_rank": 343,
+     "counterfactual_rank": 386,
      "rank_points": 0.0
     },
     "broken_base_cap": {
-     "contribution_pts": -10.8,
-     "counterfactual_rank": 14,
-     "rank_points": 62.43
+     "contribution_pts": -10.2,
+     "counterfactual_rank": 38,
+     "rank_points": 66.03
     },
     "technical_disagreement": {
-     "tournament_pct": 2.28,
-     "screen_pct": 0.57,
-     "rank_points": -1.71
+     "tournament_pct": 1.33,
+     "screen_pct": 1.71,
+     "rank_points": 0.38
     },
     "fundamental_disagreement": {
      "tournament_pct": 24.29,
-     "screen_pct": 22.39,
-     "rank_points": -1.9
+     "screen_pct": 40.23,
+     "rank_points": 15.94
     }
    },
    "cause": "broken_base_cap",
-   "cause_rank_points": 62.43,
-   "cause_share_of_divergence": 1.03,
+   "cause_rank_points": 66.03,
+   "cause_share_of_divergence": 0.96,
+   "cause_flag": null
+  },
+  {
+   "ticker": "POWL",
+   "name": "Powell Industries, Inc.",
+   "sector": "Industrials",
+   "divergence_pct_points": -68.46,
+   "direction": "screen ranks it higher (further up the board) than the tournament",
+   "tournament": {
+    "rank": 477,
+    "n": 542,
+    "pct": 88.01,
+    "composite": 19.1,
+    "tech_score": 6.71,
+    "fund_score": 12.39
+   },
+   "screen": {
+    "rank": 103,
+    "n": 527,
+    "pct": 19.54,
+    "rank_method_min": 100,
+    "composite": 47.3,
+    "fundamental": 19.0,
+    "technical": 14.3,
+    "technical_precap": 14.3,
+    "visibility": 18.0,
+    "visibility_fallback": 10.0,
+    "sector_prior": 14.0,
+    "sector_prior_source": "registry entry sector_prior",
+    "visibility_legacy": 18.0,
+    "registry_override": true,
+    "override_rationale": "Backlog at record levels",
+    "corr_penalty": -4.0,
+    "leverage_penalty": 0.0,
+    "broken_base": false
+   },
+   "components": {
+    "visibility_override_excess": {
+     "contribution_pts": 8.0,
+     "counterfactual_rank": 392,
+     "rank_points": -55.41
+    },
+    "correlation_penalty": {
+     "contribution_pts": -4.0,
+     "counterfactual_rank": 21,
+     "rank_points": 14.99
+    },
+    "leverage_penalty": {
+     "contribution_pts": 0.0,
+     "counterfactual_rank": 100,
+     "rank_points": 0.0
+    },
+    "broken_base_cap": {
+     "contribution_pts": 0.0,
+     "counterfactual_rank": 100,
+     "rank_points": 0.0
+    },
+    "technical_disagreement": {
+     "tournament_pct": 92.79,
+     "screen_pct": 91.46,
+     "rank_points": -1.33
+    },
+    "fundamental_disagreement": {
+     "tournament_pct": 46.87,
+     "screen_pct": 21.63,
+     "rank_points": -25.24
+    }
+   },
+   "cause": "visibility_override_excess",
+   "cause_rank_points": -55.41,
+   "cause_share_of_divergence": 0.81,
+   "cause_flag": null
+  },
+  {
+   "ticker": "EQT",
+   "name": "EQT Corporation",
+   "sector": "Energy",
+   "divergence_pct_points": 65.56,
+   "direction": "screen ranks it lower (further down the board) than the tournament",
+   "tournament": {
+    "rank": 19,
+    "n": 542,
+    "pct": 3.51,
+    "composite": 33.59,
+    "tech_score": 14.15,
+    "fund_score": 19.44
+   },
+   "screen": {
+    "rank": 364,
+    "n": 527,
+    "pct": 69.07,
+    "rank_method_min": 361,
+    "composite": 40.5,
+    "fundamental": 18.5,
+    "technical": 12.0,
+    "technical_precap": 17.9,
+    "visibility": 10.0,
+    "visibility_fallback": 10.0,
+    "sector_prior": 12.0,
+    "sector_prior_source": "SECTOR_VIS_PRIORS[sector]",
+    "visibility_legacy": 14.0,
+    "registry_override": false,
+    "override_rationale": null,
+    "corr_penalty": 0.0,
+    "leverage_penalty": 0.0,
+    "broken_base": true
+   },
+   "components": {
+    "visibility_override_excess": {
+     "contribution_pts": 0.0,
+     "counterfactual_rank": 361,
+     "rank_points": 0.0
+    },
+    "correlation_penalty": {
+     "contribution_pts": 0.0,
+     "counterfactual_rank": 361,
+     "rank_points": 0.0
+    },
+    "leverage_penalty": {
+     "contribution_pts": 0.0,
+     "counterfactual_rank": 361,
+     "rank_points": 0.0
+    },
+    "broken_base_cap": {
+     "contribution_pts": -5.9,
+     "counterfactual_rank": 130,
+     "rank_points": 43.83
+    },
+    "technical_disagreement": {
+     "tournament_pct": 35.86,
+     "screen_pct": 55.6,
+     "rank_points": 19.73
+    },
+    "fundamental_disagreement": {
+     "tournament_pct": 3.04,
+     "screen_pct": 26.0,
+     "rank_points": 22.96
+    }
+   },
+   "cause": "broken_base_cap",
+   "cause_rank_points": 43.83,
+   "cause_share_of_divergence": 0.67,
    "cause_flag": null
   }
  ]
