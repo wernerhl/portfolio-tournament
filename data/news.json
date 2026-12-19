@@ -1,7 +1,7 @@
 {
  "cadence": "intraday",
  "as_of": "2026-12-18",
- "fetched_at": "2026-12-18T18:21:28-05:00",
+ "fetched_at": "2026-12-19T04:51:52-05:00",
  "window_hours": 24,
  "stored_days": 7,
  "rule": "primary sources first: Tier 1 = the issuer's own release (Fed, BEA, BLS, Census, DOL, SEC EDGAR filings, company investor relations); Tier 2 = secondary headline feeds, labeled; bodies never stored; summaries system-written",
@@ -14,57 +14,57 @@
    "BMNR"
   ],
   "top40": [
+   "ADSK",
    "APA",
-   "LMT",
-   "NOC",
    "EXPE",
-   "IT",
    "CF",
+   "IT",
    "META",
-   "AMP",
-   "ZTS",
-   "GEV",
-   "SCHW",
-   "ESTC",
    "WDAY",
+   "GEV",
+   "LMT",
+   "ADBE",
    "COP",
+   "AMP",
+   "NOC",
    "NEM",
-   "BMY",
    "AXP",
-   "HON",
-   "DASH",
-   "HIG",
-   "EOG",
-   "HSY",
-   "DXCM",
+   "BMY",
    "PAYX",
-   "TPR",
-   "INTU",
+   "DXCM",
+   "ESTC",
+   "ZTS",
+   "SCHW",
+   "HSY",
+   "HIG",
+   "EXE",
+   "HON",
+   "EOG",
    "FDS",
    "MSFT",
-   "EXE",
-   "RJF",
-   "RTX",
-   "ALL",
    "AON",
-   "MCO",
+   "TPR",
+   "RTX",
    "OXY",
+   "DASH",
+   "GOOG",
+   "INTU",
    "ISRG",
-   "BX",
    "MKC",
-   "JKHY",
-   "CTSH"
+   "PYPL",
+   "MCO",
+   "ALL"
   ]
  },
  "sources_status": {
-  "fed_press": "failed: HTTPError: HTTP Error 404: Not Found",
+  "fed_press": "ok n=3 (parsed 20)",
   "fed_speeches": "ok n=3 (parsed 15)",
   "bea": "ok n=0 (parsed 51)",
   "bea_release_day": "skipped: primary feed ok",
   "bls_release_day": "ok n=1 (constructed 1)",
   "census": "ok n=1 (parsed 18)",
   "dol": "ok n=1 (parsed 10)",
-  "edgar": "ok n=92 (parsed 44 names)",
+  "edgar": "ok n=71 (parsed 43 names)",
   "ir_avgo": "failed: HTTPError: HTTP Error 403: Forbidden",
   "ir_nvda": "ok n=0 (parsed 20)",
   "ir_gev": "ok n=1 (parsed 20)",
@@ -73,25 +73,73 @@
   "ir_mu": "skipped: blocked: 403 to automated clients (checked 2026-09-30)",
   "ir_anet": "skipped: blocked: 403 to automated clients (checked 2026-09-30)",
   "yahoo_headlines:GEV": "ok n=8 (parsed 10)",
-  "yahoo_headlines:NVDA": "ok n=5 (parsed 10)",
-  "yahoo_headlines:AVGO": "ok n=6 (parsed 10)",
+  "yahoo_headlines:NVDA": "ok n=3 (parsed 10)",
+  "yahoo_headlines:AVGO": "ok n=5 (parsed 10)",
   "yahoo_headlines:GOOG": "ok n=2 (parsed 10)",
   "yahoo_headlines:BMNR": "ok n=4 (parsed 10)"
  },
  "excluded": {
   "vocabulary_rule": 0,
-  "directive_rule": 0,
-  "irrelevant": 34,
-  "out_of_window": 31406,
+  "directive_rule": 1,
+  "irrelevant": 36,
+  "out_of_window": 30495,
   "unparseable": 0
  },
  "counts": {
-  "items": 270,
-  "tier1": 109,
+  "items": 274,
+  "tier1": 113,
   "tier2": 161,
-  "last24h": 44
+  "last24h": 33
  },
  "items": [
+  {
+   "id": "950607ade3fab0645b5050543b2669b08d0b8176",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Nvidia Shock Has Investors Looking At Okta Datadog And MongoDB Stock",
+   "source": "Simply Wall St.",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-shock-investors-looking-okta-071106617.html",
+   "timestamp": "2026-12-19T02:11:06-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Simply Wall St. · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "9d5ef5ad6401146de08ecaecaf9305a03b6a5a33",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "‘Not True’: Elon Musk Shuts Down Report of SpaceX-Broadcom AI Chip Deal",
+   "source": "Benzinga",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://finance.yahoo.com/technology/ai/articles/not-true-elon-musk-shuts-043004049.html",
+   "timestamp": "2026-12-18T23:30:04-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Benzinga · about AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "1fdfe121a81010e70cff4e8f221515e850b9eec2",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Alphabet (GOOGL) Is Being Sued By Four States Over Advanced AI Development",
+   "source": "Simply Wall St.",
+   "source_id": "yahoo_headlines:GOOG",
+   "url": "https://finance.yahoo.com/technology/ai/articles/alphabet-googl-being-sued-four-011555996.html",
+   "timestamp": "2026-12-18T20:15:55-05:00",
+   "tickers": [
+    "GOOG"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Simply Wall St. · about GOOG",
+   "disclosure_lag_label": null
+  },
   {
    "id": "01a9610fc7c6bf4b15546460782bb008c6e49bf7",
    "tier": 2,
@@ -828,6 +876,70 @@
    "timestamp": "2026-12-17T17:45:49-05:00",
    "tickers": [
     "INTU"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-17 · FORM 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "12995e0330afe0493f47a02bf6d634c710713c70",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by ADOBE INC.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000185/xslF345X06/wk-form4_1797547182.xml",
+   "timestamp": "2026-12-17T17:39:45-05:00",
+   "tickers": [
+    "ADBE"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-17 · FORM 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "094656b5e404010e2f44496d7d1cc15f2fbc3621",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by ADOBE INC.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000184/xslF345X06/wk-form4_1797547172.xml",
+   "timestamp": "2026-12-17T17:39:35-05:00",
+   "tickers": [
+    "ADBE"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-17 · FORM 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "963668c6f1685933728e5ac9663ec75b338b95f4",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by ADOBE INC.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000183/xslF345X06/wk-form4_1797547164.xml",
+   "timestamp": "2026-12-17T17:39:27-05:00",
+   "tickers": [
+    "ADBE"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-17 · FORM 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "e7beb4c1e464f5cd257c98cfd91c900bbc33f0ba",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by ADOBE INC.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000182/xslF345X06/wk-form4_1797547152.xml",
+   "timestamp": "2026-12-17T17:39:14-05:00",
+   "tickers": [
+    "ADBE"
    ],
    "topics": [],
    "summary": "EDGAR 4 · filed 2026-12-17 · FORM 4",
@@ -4370,54 +4482,6 @@
    "topics": [],
    "summary": "Tier 2 headline · TIKR · about GEV",
    "disclosure_lag_label": null
-  },
-  {
-   "id": "96580ac4e187828313f4eb1333e50e3b02c834d5",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Broadcom (AVGO) Shares Soar. Investors Cheer Over 3 Reasons",
-   "source": "Insider Monkey",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-shares-soar-investors-023705008.html",
-   "timestamp": "2026-12-11T21:37:05-05:00",
-   "tickers": [
-    "AVGO"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Insider Monkey · about AVGO",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "3ab68d1f4b9a177221304b08637ddece6a2886a5",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Opinion: 21x Earnings Would Put Alphabet Stock Back at $399. Its 5-Year Average Is 22x",
-   "source": "TIKR",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://www.tikr.com/blog/opinion-21x-earnings-would-put-alphabet-stock-back-at-399-its-5-year-average-is-22x?ref=yahoofinance&tlnk=yf-261211-29p3jvq5",
-   "timestamp": "2026-12-11T18:50:33-05:00",
-   "tickers": [
-    "GOOG"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · TIKR · about GOOG",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "a098d59226aaca16d36c2c8fb1ede9d905331b87",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Is Google's Pain Meta's Gain?",
-   "source": "Motley Fool",
-   "source_id": "yahoo_headlines:GOOG",
-   "url": "https://www.fool.com/investing/2026/12/11/is-google-s-pain-meta-s-gain/",
-   "timestamp": "2026-12-11T18:50:02-05:00",
-   "tickers": [
-    "GOOG"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Motley Fool · about GOOG",
-   "disclosure_lag_label": null
   }
  ],
  "per_name": {
@@ -4429,25 +4493,25 @@
    "2c5f1df1ad1ac52dd620bf67e65f9ec1bb7b3c07"
   ],
   "NVDA": [
+   "950607ade3fab0645b5050543b2669b08d0b8176",
    "01a9610fc7c6bf4b15546460782bb008c6e49bf7",
    "b5c13f5b84a46b327c97047428074819a8adb661",
    "a9b3775e32cfdc813d96f64b5e82dc9c698c50f3",
-   "5077063830a0646a53467cc544f8836a49f9f17a",
-   "f87817428c41c307ff9e49e50cbbdbbbc354b8f3"
+   "5077063830a0646a53467cc544f8836a49f9f17a"
   ],
   "AVGO": [
+   "9d5ef5ad6401146de08ecaecaf9305a03b6a5a33",
    "dc74d5047ec8f42c70f984db32171890a578b499",
    "b5c13f5b84a46b327c97047428074819a8adb661",
    "17903d470c015e4d85b72117dbde892fdabe84f1",
-   "866bffef6b9cccf3d9486b077cc4cc3e3a9473ea",
-   "0381d03e949ca92ce02bdefddf515c5a1112dff8"
+   "866bffef6b9cccf3d9486b077cc4cc3e3a9473ea"
   ],
   "GOOG": [
+   "1fdfe121a81010e70cff4e8f221515e850b9eec2",
    "3cc496164aad69b35ac15fb9b68cac30729341be",
    "c40b8df415d250b83658cf1319e39c181a2087b9",
    "83fe1e57b49fc38d70748eecb2620e673a7b30cf",
-   "160b3cf665aa54cf6c71fc1c6165845a507ba270",
-   "fc29b1fbfa9ebedc7147c71f9bed598c970e267e"
+   "160b3cf665aa54cf6c71fc1c6165845a507ba270"
   ],
   "BMNR": [
    "4966d29f4f9589b842d80946c1af59bb8257237c",
@@ -4462,10 +4526,9 @@
   "55d9272b129906b8159bcbe7059d2fef6e9966a8",
   "ef7ad72085f0d8ee50a00ccfe215e098224c060a",
   "d5d572e570280556ab12099863cec38f26d97e7f",
-  "271f1c469e1562006016380a31f4995bf7f904db",
-  "cf625a0d979cf3e99175ed30727f9f95a747cf9e",
-  "3f7b1a07e3aefec1dd14b93e8397f8c6ad958429",
-  "5957be6d90b4c00a9e44aae3a551b87e774a1ccf",
+  "950607ade3fab0645b5050543b2669b08d0b8176",
+  "9d5ef5ad6401146de08ecaecaf9305a03b6a5a33",
+  "1fdfe121a81010e70cff4e8f221515e850b9eec2",
   "01a9610fc7c6bf4b15546460782bb008c6e49bf7",
   "dc74d5047ec8f42c70f984db32171890a578b499",
   "b5c13f5b84a46b327c97047428074819a8adb661",
@@ -4491,16 +4554,6 @@
   "52fa6255a4309cd83a4f27e67484ad7d273785ff",
   "81161b3935fec18e6f527599c75ea638ca97a12f",
   "33f6f57183e842ec0712e457c62aef906acdcf5e",
-  "edcb101bd638fcd43efa7b8f6d9ff0d529489930",
-  "37142b07c41b8b2fe1e8ac3c763c29fc00c9947f",
-  "f0fafa069f0847b01364fcb7f8475a5278b80502",
-  "29157c701c76c2d545db7fe5aa2d2e91799ae73f",
-  "4838f6ffb180a6629feb3767cc4f07250728d124",
-  "f3262698105740836ed5b36b69980127cff66188",
-  "b70b4d8cac4b51397084da8fd2327e66e1c95ced",
-  "4966d29f4f9589b842d80946c1af59bb8257237c",
-  "a8ad6a340c55caf9f9668db84ae3e1214ab316ac",
-  "dfc6273719c23f702156818ebb80d3efc30f2dc1",
-  "a932ec7891c86629549d04baa17ec7393df19525"
+  "edcb101bd638fcd43efa7b8f6d9ff0d529489930"
  ]
 }

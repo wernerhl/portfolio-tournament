@@ -1,62 +1,62 @@
 {
-  "cadence": "intraday",
-  "mode": "intraday",
-  "intraday": true,
-  "intraday_as_of": "2026-12-18T18:21:27-05:00",
-  "intraday_note": "intraday: the book-integration figures (NAV, the conditional message, the whole-portfolio stress) are on the live tape; the curve, credit and breakeven states are the daily FRED vintage and do not move intraday",
-  "session_date": "2026-12-17",
-  "as_of": "2026-12-18",
-  "computed_at": "2026-12-18T18:21:27-05:00",
+  "cadence": "daily",
+  "mode": "close",
+  "intraday": false,
+  "intraday_as_of": null,
+  "intraday_note": null,
+  "session_date": "2026-12-18",
+  "as_of": "2026-12-19",
+  "computed_at": "2026-12-19T09:48:12+00:00",
   "vintage": {
     "store": "revised (as-published latest; point-in-time overlay rebuilds on the vintage workflow)",
-    "fred_through": "2026-12-17",
+    "fred_through": "2026-12-18",
     "history_years": 10
   },
   "config_frozen_at": "2026-09-16",
   "curve": {
     "series": "yield_2s10s",
     "label": "2s10s slope (10y minus 2y Treasury)",
-    "slope_2s10s_pct": 0.19,
-    "slope_2s10s_bps": 19.0,
-    "slope_2s10s_pctile_10y": 34.0,
-    "slope_3m10y_pct": 0.51,
+    "slope_2s10s_pct": 0.18,
+    "slope_2s10s_bps": 18.0,
+    "slope_2s10s_pctile_10y": 33.0,
+    "slope_3m10y_pct": 0.59,
     "state": "flat",
-    "as_of": "2026-12-16",
+    "as_of": "2026-12-17",
     "maturities": [
       {
         "maturity": "3m",
         "series": "us03m",
-        "level_pct": 4.39,
-        "pctile_10y": 78.3,
-        "as_of": "2026-12-16"
+        "level_pct": 4.4,
+        "pctile_10y": 78.6,
+        "as_of": "2026-12-17"
       },
       {
         "maturity": "2y",
         "series": "us02y",
-        "level_pct": 4.71,
-        "pctile_10y": 91.0,
-        "as_of": "2026-12-16"
+        "level_pct": 4.81,
+        "pctile_10y": 93.8,
+        "as_of": "2026-12-17"
       },
       {
         "maturity": "5y",
         "series": "us05y",
-        "level_pct": 4.73,
-        "pctile_10y": 97.2,
-        "as_of": "2026-12-16"
+        "level_pct": 4.82,
+        "pctile_10y": 98.0,
+        "as_of": "2026-12-17"
       },
       {
         "maturity": "10y",
         "series": "us10y",
-        "level_pct": 4.9,
-        "pctile_10y": 97.4,
-        "as_of": "2026-12-16"
+        "level_pct": 4.99,
+        "pctile_10y": 98.4,
+        "as_of": "2026-12-17"
       },
       {
         "maturity": "30y",
         "series": "us30y",
-        "level_pct": 5.3,
-        "pctile_10y": 97.8,
-        "as_of": "2026-12-16"
+        "level_pct": 5.38,
+        "pctile_10y": 98.8,
+        "as_of": "2026-12-17"
       }
     ],
     "chart": {
@@ -71,31 +71,31 @@
         {
           "label": "today",
           "yields": [
-            4.39,
-            4.71,
-            4.73,
-            4.9,
-            5.3
+            4.4,
+            4.81,
+            4.82,
+            4.99,
+            5.38
           ]
         },
         {
           "label": "3 months ago",
           "yields": [
-            4.11,
-            4.67,
-            4.83,
-            5.0,
-            5.36
+            4.14,
+            4.74,
+            4.86,
+            5.01,
+            5.35
           ]
         },
         {
           "label": "1 year ago",
           "yields": [
-            3.63,
-            3.52,
-            3.75,
-            4.19,
-            4.85
+            3.65,
+            3.51,
+            3.73,
+            4.18,
+            4.84
           ]
         }
       ]
@@ -129,22 +129,22 @@
   "credit": {
     "method": "option-adjusted spread (OAS) series \u2014 IG BAMLC0A0CM, HY BAMLH0A0HYM2 \u2014 which are duration-controlled by construction; NOT an ETF price ratio",
     "ig": {
-      "oas_pct": 1.03,
-      "oas_bps": 103.0,
-      "pctile_10y": 79.0,
+      "oas_pct": 0.99,
+      "oas_bps": 99.0,
+      "pctile_10y": 74.4,
       "state": "wide",
       "pctile_window_from": "2023-06-05",
       "pctile_window_years": 3.5,
-      "as_of": "2026-12-16"
+      "as_of": "2026-12-17"
     },
     "hy": {
-      "oas_pct": 3.89,
-      "oas_bps": 389.0,
-      "pctile_10y": 87.5,
+      "oas_pct": 3.71,
+      "oas_bps": 371.0,
+      "pctile_10y": 81.6,
       "state": "wide",
       "pctile_window_from": "2023-06-05",
       "pctile_window_years": 3.5,
-      "as_of": "2026-12-16"
+      "as_of": "2026-12-17"
     },
     "bands": [
       {
@@ -174,13 +174,13 @@
     "footnote": "States against the OAS history on record, up to ten years (FRED distributes the ICE BofA spread series for about three years, so the window starts 2023-06-05): tight (<20th percentile), normal (20\u201360th), wide (60\u201390th), stressed (>90th). Descriptive; no spread direction implied. Tight spreads mean little compensation for default and illiquidity risk."
   },
   "real_nominal": {
-    "breakeven_10y_pct": 2.13,
-    "breakeven_10y_pctile_10y": 40.0,
-    "priced_inflation": 2.13,
+    "breakeven_10y_pct": 2.14,
+    "breakeven_10y_pctile_10y": 41.2,
+    "priced_inflation": 2.14,
     "priced_inflation_note": "the 10-year breakeven is the market's priced average inflation over ten years",
     "fwd_5y5y_infl_pct": 2.15,
-    "real_10y_yield_pct": 2.81,
-    "as_of": "2026-12-17",
+    "real_10y_yield_pct": 2.86,
+    "as_of": "2026-12-18",
     "footnote": "This read decides only whether TIPS or nominal Treasuries carry better at a given maturity; it is not an inflation forecast."
   },
   "allocation_questions": {
@@ -189,54 +189,54 @@
       "basis": "curve-implied yields (FRED CMT par yields at each sleeve's weighted-average maturity); not distribution yields",
       "cash": {
         "series": "DGS3MO",
-        "yield_pct": 4.39,
-        "date": "2026-12-16"
+        "yield_pct": 4.4,
+        "date": "2026-12-17"
       },
       "short": {
         "ticker": "SHY",
-        "curve_implied_yield_pct": 4.708,
+        "curve_implied_yield_pct": 4.801,
         "avg_maturity_years": 1.89,
         "duration": 1.85,
-        "pickup_bp": 31.8,
-        "breakeven_rise_bp": 17.2,
-        "breakeven_rise_typical_moves": 3.4,
-        "inputs_date": "2026-12-16",
+        "pickup_bp": 40.1,
+        "breakeven_rise_bp": 21.7,
+        "breakeven_rise_typical_moves": 4.2,
+        "inputs_date": "2026-12-17",
         "curve_implied_reason": null,
         "trailing_distribution_yield_pct": 3.6
       },
       "intermediate": {
         "ticker": "IEF",
-        "curve_implied_yield_pct": 4.847,
+        "curve_implied_yield_pct": 4.937,
         "avg_maturity_years": 8.42,
         "duration": 7.3,
-        "pickup_bp": 45.7,
-        "breakeven_rise_bp": 6.3,
-        "breakeven_rise_typical_moves": 1.2,
-        "inputs_date": "2026-12-16",
+        "pickup_bp": 53.7,
+        "breakeven_rise_bp": 7.4,
+        "breakeven_rise_typical_moves": 1.4,
+        "inputs_date": "2026-12-17",
         "curve_implied_reason": null,
         "trailing_distribution_yield_pct": 4.06
       },
       "long": {
         "ticker": "TLT",
-        "curve_implied_yield_pct": 5.312,
+        "curve_implied_yield_pct": 5.392,
         "avg_maturity_years": 26.03,
         "duration": 16.5,
-        "pickup_bp": 92.2,
-        "breakeven_rise_bp": 5.6,
-        "breakeven_rise_typical_moves": 1.1,
-        "inputs_date": "2026-12-16",
+        "pickup_bp": 99.2,
+        "breakeven_rise_bp": 6.0,
+        "breakeven_rise_typical_moves": 1.2,
+        "inputs_date": "2026-12-17",
         "curve_implied_reason": null,
         "trailing_distribution_yield_pct": 4.8
       },
-      "sigma_10y_daily_bp": 5.13,
+      "sigma_10y_daily_bp": 5.17,
       "sigma_window_sessions": 126,
       "term_premium_proxy": {
         "definition": "long-minus-cash yield spread (10y minus 3m)",
-        "value_pct": 0.51,
-        "value_bps": 51.0,
-        "pctile_10y": 49.8
+        "value_pct": 0.59,
+        "value_bps": 59.0,
+        "pctile_10y": 54.3
       },
-      "read": "Bills yield 4.39%. IEF's curve-implied yield is 4.85% at duration 7.3: 46bp over bills, erased by a 6bp rise over a year (1 typical daily move of the 10-year). TLT: 5.31% at duration 16.5: 92bp over bills, erased by a 6bp rise over a year (1 typical daily move of the 10-year).",
+      "read": "Bills yield 4.40%. IEF's curve-implied yield is 4.94% at duration 7.3: 54bp over bills, erased by a 7bp rise over a year (1 typical daily move of the 10-year). TLT: 5.39% at duration 16.5: 99bp over bills, erased by a 6bp rise over a year (1 typical daily move of the 10-year).",
       "footnotes": [
         "CMT yields are par yields on a semiannual basis; a fund's portfolio yield differs by coupon, convexity and composition, so the yield is named curve-implied.",
         "The breakeven rise is pickup / duration, from dP/P = -D dy; roll-down and convexity are omitted.",
@@ -248,26 +248,26 @@
       "question": "Are you paid to take credit?",
       "ig": {
         "index": "IG (BAMLC0A0CM)",
-        "pickup_bps": 103.0,
-        "pctile_10y": 79.0,
+        "pickup_bps": 99.0,
+        "pctile_10y": 74.4,
         "state": "wide"
       },
       "hy": {
         "index": "HY (BAMLH0A0HYM2)",
-        "pickup_bps": 389.0,
-        "pctile_10y": 87.5,
+        "pickup_bps": 371.0,
+        "pctile_10y": 81.6,
         "state": "wide"
       },
-      "read": "IG spreads pick up 103.0bp over duration-matched Treasuries (79.0th percentile, wide); HY 389.0bp (87.5th percentile, wide).",
+      "read": "IG spreads pick up 99.0bp over duration-matched Treasuries (74.4th percentile, wide); HY 371.0bp (81.6th percentile, wide).",
       "note": "The pickup is the option-adjusted spread over duration-matched Treasuries. Credit spreads mean-revert slowly; a tight percentile means little compensation for default and illiquidity risk. Descriptive; no spread-direction prediction."
     },
     "real_vs_nominal": {
       "question": "TIPS or nominal Treasuries?",
       "maturity": "10y",
-      "breakeven_pct": 2.13,
-      "breakeven_pctile_10y": 40.0,
-      "real_10y_yield_pct": 2.81,
-      "read": "At the 10-year maturity, TIPS and nominal Treasuries carry the same real yield when inflation runs at the 2.13% breakeven; TIPS out-carry nominal if realized inflation exceeds 2.13%, nominal out-carry if it runs below. The breakeven sits at its 40.0th percentile over ten years \u2014 the inflation compensation priced into nominals is in its historical range.",
+      "breakeven_pct": 2.14,
+      "breakeven_pctile_10y": 41.2,
+      "real_10y_yield_pct": 2.86,
+      "read": "At the 10-year maturity, TIPS and nominal Treasuries carry the same real yield when inflation runs at the 2.14% breakeven; TIPS out-carry nominal if realized inflation exceeds 2.14%, nominal out-carry if it runs below. The breakeven sits at its 41.2th percentile over ten years \u2014 the inflation compensation priced into nominals is in its historical range.",
       "note": "Descriptive; decides only which carries better at the breakeven, not an inflation forecast."
     }
   },
@@ -310,33 +310,33 @@
     "gate": "DIAGNOSTIC: not read by R, the headline, the overlay scalar, any sizing or the brief's colours. Using it needs a registered test that passes and the operator's written authorization (reports/rates_stress_registration_2026-10-01.md, proposed, not run).",
     "window_change_sessions": 60,
     "move": {
-      "level": 87.84,
-      "date": "2026-12-17",
+      "level": 87.04,
+      "date": "2026-12-18",
       "series": "^MOVE",
       "provider": "yfinance",
-      "pctile_1y": 73.8,
-      "pctile_10y": 62.4,
-      "change_60": 6.64,
-      "level_60_sessions_earlier": 81.2,
+      "pctile_1y": 73.0,
+      "pctile_10y": 62.1,
+      "change_60": 8.48,
+      "level_60_sessions_earlier": 78.56,
       "note": "ICE publishes no free official close; a session without a yfinance bar is unavailable, not substituted"
     },
     "real_10y": {
-      "level_pct": 2.81,
-      "date": "2026-12-16",
+      "level_pct": 2.86,
+      "date": "2026-12-17",
       "series": "DFII10",
       "provider": "FRED",
-      "pctile_10y": 98.9,
-      "change_60_bp": 13.0
+      "pctile_10y": 99.0,
+      "change_60_bp": 24.0
     },
     "nominal_10y": {
-      "level_pct": 4.9,
-      "date": "2026-12-16",
+      "level_pct": 4.99,
+      "date": "2026-12-17",
       "series": "DGS10",
       "provider": "FRED",
-      "pctile_10y": 97.4,
-      "change_60_bp": -11.0
+      "pctile_10y": 98.4,
+      "change_60_bp": 3.0
     },
-    "real_share_of_nominal_change": -1.182,
+    "real_share_of_nominal_change": 8.0,
     "real_share_definition": "60-session change in DFII10 / 60-session change in DGS10 (the rest is the breakeven)"
   },
   "book_integration": {
@@ -348,67 +348,67 @@
           "ticker": "SHY",
           "asset_class": "treasury",
           "role": "1-3y Treasury",
-          "correlation_to_book": -0.3019,
-          "curve_implied_yield_pct": 4.708,
+          "correlation_to_book": -0.3096,
+          "curve_implied_yield_pct": 4.801,
           "real_yield_pct": null,
-          "pickup_bp": 31.8,
-          "breakeven_rise_bp": 17.2,
+          "pickup_bp": 40.1,
+          "breakeven_rise_bp": 21.7,
           "curve_implied_reason": null,
           "distribution_yield_pct": 3.6,
           "effective_duration": 1.85,
-          "vol_126_ann": 0.0158
+          "vol_126_ann": 0.0157
         },
         {
           "ticker": "IEF",
           "asset_class": "treasury",
           "role": "7-10y Treasury",
-          "correlation_to_book": -0.2846,
-          "curve_implied_yield_pct": 4.847,
+          "correlation_to_book": -0.2906,
+          "curve_implied_yield_pct": 4.937,
           "real_yield_pct": null,
-          "pickup_bp": 45.7,
-          "breakeven_rise_bp": 6.3,
+          "pickup_bp": 53.7,
+          "breakeven_rise_bp": 7.4,
           "curve_implied_reason": null,
           "distribution_yield_pct": 4.06,
           "effective_duration": 7.3,
-          "vol_126_ann": 0.0574
-        },
-        {
-          "ticker": "GOVT",
-          "asset_class": "treasury",
-          "role": "broad Treasury",
-          "correlation_to_book": -0.2767,
-          "curve_implied_yield_pct": 4.812,
-          "real_yield_pct": null,
-          "pickup_bp": 42.2,
-          "breakeven_rise_bp": 7.2,
-          "curve_implied_reason": null,
-          "distribution_yield_pct": 3.78,
-          "effective_duration": 5.9,
-          "vol_126_ann": 0.0427
+          "vol_126_ann": 0.0572
         },
         {
           "ticker": "TIP",
           "asset_class": "tips",
           "role": "TIPS (inflation-linked Treasury)",
-          "correlation_to_book": -0.2725,
+          "correlation_to_book": -0.2888,
           "curve_implied_yield_pct": null,
-          "real_yield_pct": 2.72,
+          "real_yield_pct": 2.78,
           "pickup_bp": null,
           "breakeven_rise_bp": null,
           "curve_implied_reason": "a real yield (TIPS curve): excluded from nominal comparisons",
           "distribution_yield_pct": 4.27,
           "effective_duration": 6.8,
-          "vol_126_ann": 0.0404
+          "vol_126_ann": 0.0402
+        },
+        {
+          "ticker": "GOVT",
+          "asset_class": "treasury",
+          "role": "broad Treasury",
+          "correlation_to_book": -0.2839,
+          "curve_implied_yield_pct": 4.902,
+          "real_yield_pct": null,
+          "pickup_bp": 50.2,
+          "breakeven_rise_bp": 8.5,
+          "curve_implied_reason": null,
+          "distribution_yield_pct": 3.78,
+          "effective_duration": 5.9,
+          "vol_126_ann": 0.0425
         },
         {
           "ticker": "SHV",
           "asset_class": "bills",
           "role": "0-1y Treasury bills (cash proxy)",
-          "correlation_to_book": -0.2427,
-          "curve_implied_yield_pct": 4.406,
+          "correlation_to_book": -0.2448,
+          "curve_implied_yield_pct": 4.418,
           "real_yield_pct": null,
-          "pickup_bp": 1.6,
-          "breakeven_rise_bp": 4.6,
+          "pickup_bp": 1.8,
+          "breakeven_rise_bp": 5.1,
           "curve_implied_reason": null,
           "distribution_yield_pct": 3.64,
           "effective_duration": 0.35,
@@ -418,11 +418,11 @@
           "ticker": "VCSH",
           "asset_class": "ig_credit",
           "role": "short investment-grade corporate",
-          "correlation_to_book": -0.2402,
-          "curve_implied_yield_pct": 5.657,
+          "correlation_to_book": -0.2425,
+          "curve_implied_yield_pct": 5.714,
           "real_yield_pct": null,
-          "pickup_bp": 126.7,
-          "breakeven_rise_bp": 48.7,
+          "pickup_bp": 131.4,
+          "breakeven_rise_bp": 50.5,
           "curve_implied_reason": null,
           "distribution_yield_pct": 4.55,
           "effective_duration": 2.6,
@@ -432,7 +432,7 @@
           "ticker": "BND",
           "asset_class": "aggregate",
           "role": "US aggregate",
-          "correlation_to_book": -0.2303,
+          "correlation_to_book": -0.2348,
           "curve_implied_yield_pct": null,
           "real_yield_pct": null,
           "pickup_bp": null,
@@ -440,27 +440,27 @@
           "curve_implied_reason": "a mixed aggregate (Treasuries, MBS, corporates): no single curve or public spread series matches the sleeve; never substituted",
           "distribution_yield_pct": 4.14,
           "effective_duration": 5.9,
-          "vol_126_ann": 0.0453
+          "vol_126_ann": 0.0452
         },
         {
           "ticker": "TLT",
           "asset_class": "treasury",
           "role": "20y+ Treasury",
-          "correlation_to_book": -0.2171,
-          "curve_implied_yield_pct": 5.312,
+          "correlation_to_book": -0.2237,
+          "curve_implied_yield_pct": 5.392,
           "real_yield_pct": null,
-          "pickup_bp": 92.2,
-          "breakeven_rise_bp": 5.6,
+          "pickup_bp": 99.2,
+          "breakeven_rise_bp": 6.0,
           "curve_implied_reason": null,
           "distribution_yield_pct": 4.8,
           "effective_duration": 16.5,
-          "vol_126_ann": 0.1077
+          "vol_126_ann": 0.1073
         },
         {
           "ticker": "AGG",
           "asset_class": "aggregate",
           "role": "US aggregate",
-          "correlation_to_book": -0.1928,
+          "correlation_to_book": -0.1975,
           "curve_implied_yield_pct": null,
           "real_yield_pct": null,
           "pickup_bp": null,
@@ -468,13 +468,13 @@
           "curve_implied_reason": "a mixed aggregate (Treasuries, MBS, corporates): no single curve or public spread series matches the sleeve; never substituted",
           "distribution_yield_pct": 4.14,
           "effective_duration": 6.0,
-          "vol_126_ann": 0.0456
+          "vol_126_ann": 0.0455
         },
         {
           "ticker": "MBB",
           "asset_class": "agency_mbs",
           "role": "agency mortgage-backed",
-          "correlation_to_book": -0.1765,
+          "correlation_to_book": -0.1795,
           "curve_implied_yield_pct": null,
           "real_yield_pct": null,
           "pickup_bp": null,
@@ -482,17 +482,17 @@
           "curve_implied_reason": "no public spread series matches the sleeve (agency MBS, prepayment-sensitive cash flows); never substituted",
           "distribution_yield_pct": 4.44,
           "effective_duration": 5.9,
-          "vol_126_ann": 0.0558
+          "vol_126_ann": 0.0557
         },
         {
           "ticker": "VCIT",
           "asset_class": "ig_credit",
           "role": "intermediate investment-grade corporate",
-          "correlation_to_book": -0.153,
-          "curve_implied_yield_pct": 6.05,
+          "correlation_to_book": -0.1542,
+          "curve_implied_yield_pct": 6.09,
           "real_yield_pct": null,
-          "pickup_bp": 166.0,
-          "breakeven_rise_bp": 26.8,
+          "pickup_bp": 169.0,
+          "breakeven_rise_bp": 27.3,
           "curve_implied_reason": null,
           "distribution_yield_pct": 5.04,
           "effective_duration": 6.2,
@@ -502,7 +502,7 @@
           "ticker": "MUB",
           "asset_class": "municipal",
           "role": "municipal (tax-exempt)",
-          "correlation_to_book": -0.0718,
+          "correlation_to_book": -0.0754,
           "curve_implied_yield_pct": null,
           "real_yield_pct": null,
           "pickup_bp": null,
@@ -510,17 +510,17 @@
           "curve_implied_reason": "tax-exempt: compare at the holder's marginal tax rate, and no rate is assumed; no public spread series matches the sleeve; never substituted",
           "distribution_yield_pct": 3.29,
           "effective_duration": 6.3,
-          "vol_126_ann": 0.0469
+          "vol_126_ann": 0.0471
         },
         {
           "ticker": "LQD",
           "asset_class": "ig_credit",
           "role": "broad investment-grade corporate",
-          "correlation_to_book": -0.0558,
-          "curve_implied_yield_pct": 6.213,
+          "correlation_to_book": -0.0571,
+          "curve_implied_yield_pct": 6.26,
           "real_yield_pct": null,
-          "pickup_bp": 182.3,
-          "breakeven_rise_bp": 21.7,
+          "pickup_bp": 186.0,
+          "breakeven_rise_bp": 22.1,
           "curve_implied_reason": null,
           "distribution_yield_pct": 4.85,
           "effective_duration": 8.4,
@@ -530,7 +530,7 @@
           "ticker": "FLOT",
           "asset_class": "ig_credit_float",
           "role": "floating-rate investment-grade",
-          "correlation_to_book": 0.2626,
+          "correlation_to_book": 0.2643,
           "curve_implied_yield_pct": null,
           "real_yield_pct": null,
           "pickup_bp": null,
@@ -544,7 +544,7 @@
           "ticker": "EMB",
           "asset_class": "em_sovereign",
           "role": "emerging-market USD sovereign",
-          "correlation_to_book": 0.2861,
+          "correlation_to_book": 0.2847,
           "curve_implied_yield_pct": null,
           "real_yield_pct": null,
           "pickup_bp": null,
@@ -558,35 +558,35 @@
           "ticker": "HYG",
           "asset_class": "high_yield",
           "role": "high yield corporate",
-          "correlation_to_book": 0.4377,
-          "curve_implied_yield_pct": 8.615,
+          "correlation_to_book": 0.4391,
+          "curve_implied_yield_pct": 8.528,
           "real_yield_pct": null,
-          "pickup_bp": 422.5,
-          "breakeven_rise_bp": 132.0,
+          "pickup_bp": 412.8,
+          "breakeven_rise_bp": 129.0,
           "curve_implied_reason": null,
           "distribution_yield_pct": 6.12,
           "effective_duration": 3.2,
-          "vol_126_ann": 0.0343
+          "vol_126_ann": 0.0345
         },
         {
           "ticker": "JNK",
           "asset_class": "high_yield",
           "role": "high yield corporate",
-          "correlation_to_book": 0.4484,
-          "curve_implied_yield_pct": 8.622,
+          "correlation_to_book": 0.4497,
+          "curve_implied_yield_pct": 8.532,
           "real_yield_pct": null,
-          "pickup_bp": 423.2,
-          "breakeven_rise_bp": 128.2,
+          "pickup_bp": 413.2,
+          "breakeven_rise_bp": 125.2,
           "curve_implied_reason": null,
           "distribution_yield_pct": 6.9,
           "effective_duration": 3.3,
-          "vol_126_ann": 0.0357
+          "vol_126_ann": 0.0358
         },
         {
           "ticker": "BKLN",
           "asset_class": "bank_loans",
           "role": "senior bank loans (floating rate)",
-          "correlation_to_book": 0.5489,
+          "correlation_to_book": 0.5491,
           "curve_implied_yield_pct": null,
           "real_yield_pct": null,
           "pickup_bp": null,
@@ -602,78 +602,78 @@
       "fires": false,
       "top_name": {
         "ticker": "GEV",
-        "risk_share": 0.326702,
-        "share_nav": 0.093427
+        "risk_share": 0.329187,
+        "share_nav": 0.093374
       },
       "threshold": 0.4,
-      "book_vol_with_cash": 0.1377,
+      "book_vol_with_cash": 0.1375,
       "reference_stress": {
         "id": "spy_-20",
-        "loss": -28604.32,
-        "share_nav": -0.1306
+        "loss": -28341.32,
+        "share_nav": -0.1295
       },
       "add_fraction_of_nav": 0.1,
-      "add_dollars": 21895.54,
+      "add_dollars": 21891.97,
       "representative_diversifier": "IEF",
-      "book_vol_with_representative": 0.1368,
+      "book_vol_with_representative": 0.1365,
       "trim_comparison": {
         "action": "halve GEV to cash",
-        "spy20_loss": -24641.56,
-        "spy20_share_nav": -0.1125,
-        "improvement_vs_current_share": 0.0181
+        "spy20_loss": -24396.27,
+        "spy20_share_nav": -0.1114,
+        "improvement_vs_current_share": 0.018
       },
       "marginal": [
         {
           "ticker": "SHV",
-          "d_vol": 0.0005,
+          "d_vol": 0.0004,
           "beta_spy": -0.003,
           "d_stress_spy20_share": 0.0001
         },
         {
           "ticker": "SHY",
-          "d_vol": 0.0001,
+          "d_vol": 0.0,
           "beta_spy": -0.017,
           "d_stress_spy20_share": 0.0003
         },
         {
           "ticker": "IEF",
-          "d_vol": -0.0009,
+          "d_vol": -0.001,
           "beta_spy": -0.101,
           "d_stress_spy20_share": 0.002
         },
         {
           "ticker": "TLT",
-          "d_vol": -0.0012,
+          "d_vol": -0.0013,
           "beta_spy": -0.227,
           "d_stress_spy20_share": 0.0045
         },
         {
           "ticker": "GOVT",
-          "d_vol": -0.0005,
+          "d_vol": -0.0006,
           "beta_spy": -0.051,
           "d_stress_spy20_share": 0.001
         },
         {
           "ticker": "TIP",
-          "d_vol": -0.0004,
+          "d_vol": -0.0005,
           "beta_spy": -0.032,
           "d_stress_spy20_share": 0.0006
         },
         {
           "ticker": "VCSH",
-          "d_vol": 0.0,
+          "d_vol": -0.0,
           "beta_spy": 0.031,
           "d_stress_spy20_share": -0.0006
         },
         {
           "ticker": "VCIT",
-          "d_vol": -0.0,
+          "d_vol": -0.0001,
           "beta_spy": 0.048,
           "d_stress_spy20_share": -0.001
         },
         {
           "ticker": "LQD",
-          "d_vol": 0.0004,
+          "d_vol": 0.0003,
           "beta_spy": 0.088,
           "d_stress_spy20_share": -0.0018
         },
@@ -691,25 +691,25 @@
         },
         {
           "ticker": "BKLN",
-          "d_vol": 0.0019,
+          "d_vol": 0.0018,
           "beta_spy": 0.198,
           "d_stress_spy20_share": -0.004
         },
         {
           "ticker": "FLOT",
-          "d_vol": 0.0007,
+          "d_vol": 0.0006,
           "beta_spy": 0.067,
           "d_stress_spy20_share": -0.0013
         },
         {
           "ticker": "EMB",
-          "d_vol": 0.0024,
+          "d_vol": 0.0023,
           "beta_spy": 0.215,
           "d_stress_spy20_share": -0.0043
         },
         {
           "ticker": "MUB",
-          "d_vol": 0.0004,
+          "d_vol": 0.0003,
           "beta_spy": 0.036,
           "d_stress_spy20_share": -0.0007
         },
@@ -721,7 +721,7 @@
         },
         {
           "ticker": "AGG",
-          "d_vol": -0.0002,
+          "d_vol": -0.0003,
           "beta_spy": 0.0,
           "d_stress_spy20_share": -0.0
         },
@@ -740,29 +740,29 @@
         {
           "id": "smh_-30",
           "label": "Semiconductors (SMH) \u221230%",
-          "loss": -14602.88,
-          "share_nav": -0.0667,
-          "share_equity": -0.2067
+          "loss": -14669.38,
+          "share_nav": -0.067,
+          "share_equity": -0.2078
         },
         {
           "id": "spy_-20",
           "label": "Market (SPY) \u221220%",
-          "loss": -28604.32,
-          "share_nav": -0.1306,
-          "share_equity": -0.4049
+          "loss": -28341.32,
+          "share_nav": -0.1295,
+          "share_equity": -0.4014
         },
         {
           "id": "spy_-34",
           "label": "Market (SPY) \u221234%, 2020-scale",
-          "loss": -48627.35,
-          "share_nav": -0.2221,
-          "share_equity": -0.6884
+          "loss": -48180.24,
+          "share_nav": -0.2201,
+          "share_equity": -0.6824
         },
         {
           "id": "ai_infra_-30",
           "label": "AI infrastructure basket \u221230%",
-          "loss": -16722.59,
-          "share_nav": -0.0764,
+          "loss": -16713.62,
+          "share_nav": -0.0763,
           "share_equity": -0.2367
         },
         {
@@ -775,7 +775,7 @@
         {
           "id": "bmnr_0",
           "label": "BMNR to zero",
-          "loss": -2532.89,
+          "loss": -2534.89,
           "share_nav": -0.0116,
           "share_equity": -0.0359
         }
@@ -788,14 +788,14 @@
         "spread_shock": {
           "magnitude": "index OAS widened to its 90th percentile over ten years",
           "ig": {
-            "current_bps": 103.0,
+            "current_bps": 99.0,
             "p90_bps": 122.0,
-            "widen_decimal": 0.0019
+            "widen_decimal": 0.0023
           },
           "hy": {
-            "current_bps": 389.0,
+            "current_bps": 371.0,
             "p90_bps": 393.0,
-            "widen_decimal": 0.0004
+            "widen_decimal": 0.0022
           },
           "method": "credit sleeve return \u2248 \u2212 spread duration \u00d7 spread widening"
         },
@@ -861,7 +861,7 @@
             "rate_down_100bp": 0.026,
             "credit_index": "ig",
             "spread_duration": 2.6,
-            "spread_widen_return": -0.0049
+            "spread_widen_return": -0.006
           },
           {
             "ticker": "VCIT",
@@ -870,7 +870,7 @@
             "rate_down_100bp": 0.062,
             "credit_index": "ig",
             "spread_duration": 6.2,
-            "spread_widen_return": -0.0118
+            "spread_widen_return": -0.0143
           },
           {
             "ticker": "LQD",
@@ -879,7 +879,7 @@
             "rate_down_100bp": 0.084,
             "credit_index": "ig",
             "spread_duration": 8.4,
-            "spread_widen_return": -0.016
+            "spread_widen_return": -0.0193
           },
           {
             "ticker": "HYG",
@@ -888,7 +888,7 @@
             "rate_down_100bp": 0.032,
             "credit_index": "hy",
             "spread_duration": 3.2,
-            "spread_widen_return": -0.0013
+            "spread_widen_return": -0.007
           },
           {
             "ticker": "JNK",
@@ -897,7 +897,7 @@
             "rate_down_100bp": 0.033,
             "credit_index": "hy",
             "spread_duration": 3.3,
-            "spread_widen_return": -0.0013
+            "spread_widen_return": -0.0073
           },
           {
             "ticker": "BKLN",
@@ -906,7 +906,7 @@
             "rate_down_100bp": 0.002,
             "credit_index": "hy",
             "spread_duration": 2.5,
-            "spread_widen_return": -0.001
+            "spread_widen_return": -0.0055
           },
           {
             "ticker": "FLOT",
@@ -924,7 +924,7 @@
             "rate_down_100bp": 0.07,
             "credit_index": "hy",
             "spread_duration": 7.0,
-            "spread_widen_return": -0.0028
+            "spread_widen_return": -0.0154
           },
           {
             "ticker": "MUB",
@@ -933,7 +933,7 @@
             "rate_down_100bp": 0.063,
             "credit_index": "ig",
             "spread_duration": 6.3,
-            "spread_widen_return": -0.012
+            "spread_widen_return": -0.0145
           },
           {
             "ticker": "MBB",

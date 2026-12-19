@@ -1,18 +1,30 @@
 {
   "cadence": "daily",
-  "session_date": "2026-12-17",
-  "as_of": "2026-12-18",
-  "computed_at": "2026-12-18T05:14:29-05:00",
-  "fetched_at": "2026-12-18T05:14:29-05:00",
+  "session_date": "2026-12-18",
+  "as_of": "2026-12-19",
+  "computed_at": "2026-12-19T04:51:59-05:00",
+  "fetched_at": "2026-12-19T04:51:59-05:00",
   "status": "ok",
   "source": {
     "mode": "live",
     "feed": "EDGAR submissions + Form 4 ownership XML (data.sec.gov, www.sec.gov); SEC quarterly Insider Transactions data sets",
-    "fetched_at": "2026-12-18T05:14:29-05:00",
+    "fetched_at": "2026-12-19T04:51:59-05:00",
     "user_agent_declared": true,
-    "requests": 721,
+    "requests": 660,
     "cache_hits": 1,
     "per_name": {
+      "ADBE": {
+        "cik": "0000796343",
+        "filings": 13,
+        "parsed": 13,
+        "amendments_skipped": 0
+      },
+      "ADSK": {
+        "cik": "0000769397",
+        "filings": 1,
+        "parsed": 1,
+        "amendments_skipped": 0
+      },
       "ALL": {
         "cik": "0000899051",
         "filings": 11,
@@ -61,12 +73,6 @@
         "parsed": 11,
         "amendments_skipped": 0
       },
-      "BX": {
-        "cik": "0001393818",
-        "filings": 16,
-        "parsed": 16,
-        "amendments_skipped": 0
-      },
       "CF": {
         "cik": "0001324404",
         "filings": 1,
@@ -77,12 +83,6 @@
         "cik": "0001163165",
         "filings": 8,
         "parsed": 8,
-        "amendments_skipped": 0
-      },
-      "CTSH": {
-        "cik": "0001058290",
-        "filings": 34,
-        "parsed": 34,
         "amendments_skipped": 0
       },
       "DASH": {
@@ -147,8 +147,8 @@
       },
       "HON": {
         "cik": "0000773840",
-        "filings": 5,
-        "parsed": 5,
+        "filings": 6,
+        "parsed": 6,
         "amendments_skipped": 0
       },
       "HSY": {
@@ -173,12 +173,6 @@
         "cik": "0000749251",
         "filings": 38,
         "parsed": 38,
-        "amendments_skipped": 0
-      },
-      "JKHY": {
-        "cik": "0000779152",
-        "filings": 20,
-        "parsed": 20,
         "amendments_skipped": 0
       },
       "LMT": {
@@ -241,10 +235,10 @@
         "parsed": 15,
         "amendments_skipped": 0
       },
-      "RJF": {
-        "cik": "0000720005",
-        "filings": 34,
-        "parsed": 34,
+      "PYPL": {
+        "cik": "0001633917",
+        "filings": 17,
+        "parsed": 17,
         "amendments_skipped": 0
       },
       "RTX": {
@@ -279,20 +273,20 @@
       }
     },
     "ignored_rows": {
-      "A": 153,
-      "M": 319,
-      "F": 266,
-      "derivative": 553,
-      "G": 81,
+      "M": 256,
+      "F": 218,
+      "derivative": 422,
+      "A": 143,
+      "G": 68,
       "D": 2,
-      "J": 51,
-      "C": 85,
-      "I": 1
+      "J": 44,
+      "I": 1,
+      "C": 81
     }
   },
   "window": {
-    "start": "2026-09-19",
-    "end": "2026-12-18",
+    "start": "2026-09-20",
+    "end": "2026-12-19",
     "days": 90,
     "cluster_days": 30,
     "cluster_min_distinct": 3
@@ -344,8 +338,21 @@
     "quarters_missing": [],
     "complete": true,
     "store": "data/ownership/insider_history.parquet",
-    "rows": 78338,
-    "fetched_this_run": []
+    "rows": 78249,
+    "fetched_this_run": [
+      "2023q1",
+      "2023q2",
+      "2023q3",
+      "2023q4",
+      "2024q1",
+      "2024q2",
+      "2024q3",
+      "2024q4",
+      "2025q1",
+      "2025q2",
+      "2025q3",
+      "2025q4"
+    ]
   },
   "universe": {
     "held": [
@@ -356,49 +363,134 @@
       "NVDA"
     ],
     "board": [
+      "ADSK",
       "APA",
-      "LMT",
-      "NOC",
       "EXPE",
-      "IT",
       "CF",
+      "IT",
       "META",
-      "AMP",
-      "ZTS",
-      "GEV",
-      "SCHW",
-      "ESTC",
       "WDAY",
+      "GEV",
+      "LMT",
+      "ADBE",
       "COP",
+      "AMP",
+      "NOC",
       "NEM",
-      "BMY",
       "AXP",
-      "HON",
-      "DASH",
-      "HIG",
-      "EOG",
-      "HSY",
-      "DXCM",
+      "BMY",
       "PAYX",
-      "TPR",
-      "INTU",
+      "DXCM",
+      "ESTC",
+      "ZTS",
+      "SCHW",
+      "HSY",
+      "HIG",
+      "EXE",
+      "HON",
+      "EOG",
       "FDS",
       "MSFT",
-      "EXE",
-      "RJF",
-      "RTX",
-      "ALL",
       "AON",
-      "MCO",
+      "TPR",
+      "RTX",
       "OXY",
+      "DASH",
+      "GOOG",
+      "INTU",
       "ISRG",
-      "BX",
       "MKC",
-      "JKHY",
-      "CTSH"
+      "PYPL",
+      "MCO",
+      "ALL"
     ]
   },
   "names": {
+    "ADBE": {
+      "card": false,
+      "cik": "0000796343",
+      "cluster": {
+        "flag": false,
+        "n_distinct_buyers_30d": 0,
+        "window_start": null,
+        "window_end": null,
+        "buyers": [],
+        "rule": "3 or more distinct opportunistic buyers with trade dates spanning at most 30 calendar days"
+      },
+      "counts": {
+        "purchases_90d": {
+          "opportunistic": 0,
+          "routine": 0,
+          "distinct_opportunistic_buyers": 0
+        },
+        "sales_90d": {
+          "opportunistic": 10,
+          "routine": 0,
+          "distinct_opportunistic_sellers": 1
+        }
+      },
+      "roles": [
+        "board"
+      ],
+      "routine_excluded": {
+        "purchases": 0,
+        "sales": 0
+      },
+      "sales_cluster": {
+        "flag": false,
+        "n_distinct_sellers_30d": 1,
+        "window_start": "2026-12-15",
+        "window_end": "2026-12-16",
+        "sellers": [
+          "NARAYEN SHANTANU"
+        ],
+        "rule": "3 or more distinct opportunistic sellers with trade dates spanning at most 30 calendar days"
+      },
+      "sales_shown_label": "sales are mostly compensation or diversification",
+      "window_trades": 10
+    },
+    "ADSK": {
+      "card": false,
+      "cik": "0000769397",
+      "cluster": {
+        "flag": false,
+        "n_distinct_buyers_30d": 0,
+        "window_start": null,
+        "window_end": null,
+        "buyers": [],
+        "rule": "3 or more distinct opportunistic buyers with trade dates spanning at most 30 calendar days"
+      },
+      "counts": {
+        "purchases_90d": {
+          "opportunistic": 0,
+          "routine": 0,
+          "distinct_opportunistic_buyers": 0
+        },
+        "sales_90d": {
+          "opportunistic": 0,
+          "routine": 0,
+          "distinct_opportunistic_sellers": 0
+        }
+      },
+      "note": "no open-market Form 4 transactions in the window (foreign private issuers file no Form 4)",
+      "roles": [
+        "board"
+      ],
+      "routine_excluded": {
+        "purchases": 0,
+        "sales": 0
+      },
+      "sales_cluster": {
+        "flag": false,
+        "n_distinct_sellers_30d": 0,
+        "window_start": null,
+        "window_end": null,
+        "sellers": [],
+        "rule": "3 or more distinct opportunistic sellers with trade dates spanning at most 30 calendar days"
+      },
+      "sales_shown_label": "sales are mostly compensation or diversification",
+      "window_trades": 0
+    },
     "ALL": {
       "card": false,
       "cik": "0000899051",
@@ -787,47 +879,6 @@
       "sales_shown_label": "sales are mostly compensation or diversification",
       "window_trades": 1
     },
-    "BX": {
-      "card": false,
-      "cik": "0001393818",
-      "cluster": {
-        "flag": false,
-        "n_distinct_buyers_30d": 0,
-        "window_start": null,
-        "window_end": null,
-        "buyers": [],
-        "rule": "3 or more distinct opportunistic buyers with trade dates spanning at most 30 calendar days"
-      },
-      "counts": {
-        "purchases_90d": {
-          "opportunistic": 0,
-          "routine": 3,
-          "distinct_opportunistic_buyers": 0
-        },
-        "sales_90d": {
-          "opportunistic": 0,
-          "routine": 0,
-          "distinct_opportunistic_sellers": 0
-        }
-      },
-      "roles": [
-        "board"
-      ],
-      "routine_excluded": {
-        "purchases": 3,
-        "sales": 0
-      },
-      "sales_cluster": {
-        "flag": false,
-        "n_distinct_sellers_30d": 0,
-        "window_start": null,
-        "window_end": null,
-        "sellers": [],
-        "rule": "3 or more distinct opportunistic sellers with trade dates spanning at most 30 calendar days"
-      },
-      "sales_shown_label": "sales are mostly compensation or diversification",
-      "window_trades": 3
-    },
     "CF": {
       "card": false,
       "cik": "0001324404",
@@ -913,51 +964,6 @@
       },
       "sales_shown_label": "sales are mostly compensation or diversification",
       "window_trades": 4
-    },
-    "CTSH": {
-      "card": false,
-      "cik": "0001058290",
-      "cluster": {
-        "flag": false,
-        "n_distinct_buyers_30d": 0,
-        "window_start": null,
-        "window_end": null,
-        "buyers": [],
-        "rule": "3 or more distinct opportunistic buyers with trade dates spanning at most 30 calendar days"
-      },
-      "counts": {
-        "purchases_90d": {
-          "opportunistic": 0,
-          "routine": 0,
-          "distinct_opportunistic_buyers": 0
-        },
-        "sales_90d": {
-          "opportunistic": 5,
-          "routine": 0,
-          "distinct_opportunistic_sellers": 3
-        }
-      },
-      "roles": [
-        "board"
-      ],
-      "routine_excluded": {
-        "purchases": 0,
-        "sales": 0
-      },
-      "sales_cluster": {
-        "flag": true,
-        "n_distinct_sellers_30d": 3,
-        "window_start": "2026-11-24",
-        "window_end": "2026-12-14",
-        "sellers": [
-          "Kerdman Alina",
-          "Kim John Sunshin",
-          "Singisetti Ravi Kumar"
-        ],
-        "rule": "3 or more distinct opportunistic sellers with trade dates spanning at most 30 calendar days"
-      },
-      "sales_shown_label": "sales are mostly compensation or diversification",
-      "window_trades": 5
     },
     "DASH": {
       "card": false,
@@ -1387,7 +1393,8 @@
       },
       "opportunistic_purchases_90d": [],
       "roles": [
-        "held"
+        "held",
+        "board"
       ],
       "routine_excluded": {
         "purchases": 0,
@@ -1676,49 +1683,6 @@
       },
       "sales_shown_label": "sales are mostly compensation or diversification",
       "window_trades": 8
-    },
-    "JKHY": {
-      "card": false,
-      "cik": "0000779152",
-      "cluster": {
-        "flag": false,
-        "n_distinct_buyers_30d": 0,
-        "window_start": null,
-        "window_end": null,
-        "buyers": [],
-        "rule": "3 or more distinct opportunistic buyers with trade dates spanning at most 30 calendar days"
-      },
-      "counts": {
-        "purchases_90d": {
-          "opportunistic": 0,
-          "routine": 0,
-          "distinct_opportunistic_buyers": 0
-        },
-        "sales_90d": {
-          "opportunistic": 1,
-          "routine": 0,
-          "distinct_opportunistic_sellers": 1
-        }
-      },
-      "roles": [
-        "board"
-      ],
-      "routine_excluded": {
-        "purchases": 0,
-        "sales": 0
-      },
-      "sales_cluster": {
-        "flag": false,
-        "n_distinct_sellers_30d": 1,
-        "window_start": "2026-11-17",
-        "window_end": "2026-11-17",
-        "sellers": [
-          "Swearingen Renee Ann"
-        ],
-        "rule": "3 or more distinct opportunistic sellers with trade dates spanning at most 30 calendar days"
-      },
-      "sales_shown_label": "sales are mostly compensation or diversification",
-      "window_trades": 1
     },
     "LMT": {
       "card": false,
@@ -2466,9 +2430,9 @@
       "sales_shown_label": "sales are mostly compensation or diversification",
       "window_trades": 1
     },
-    "RJF": {
+    "PYPL": {
       "card": false,
-      "cik": "0000720005",
+      "cik": "0001633917",
       "cluster": {
         "flag": false,
         "n_distinct_buyers_30d": 0,
@@ -2484,7 +2448,7 @@
           "distinct_opportunistic_buyers": 0
         },
         "sales_90d": {
-          "opportunistic": 8,
+          "opportunistic": 6,
           "routine": 0,
           "distinct_opportunistic_sellers": 4
         }
@@ -2499,18 +2463,18 @@
       "sales_cluster": {
         "flag": true,
         "n_distinct_sellers_30d": 4,
-        "window_start": "2026-12-02",
-        "window_end": "2026-12-17",
+        "window_start": "2026-11-18",
+        "window_end": "2026-12-03",
         "sellers": [
-          "Campagnoli Vincent",
-          "Haynes Morgan Tarazeta J",
-          "JAMES THOMAS A",
-          "REILLY PAUL C"
+          "Bedi Ratinder Paul Singh",
+          "Keller Frank",
+          "Kereere Suzan",
+          "Natali Chris"
         ],
         "rule": "3 or more distinct opportunistic sellers with trade dates spanning at most 30 calendar days"
       },
       "sales_shown_label": "sales are mostly compensation or diversification",
-      "window_trades": 8
+      "window_trades": 6
     },
     "RTX": {
       "card": false,
@@ -2737,6 +2701,58 @@
     }
   },
   "board": {
+    "ADBE": {
+      "cluster_flag": false,
+      "n_distinct_buyers_30d": 0,
+      "cluster_window": [
+        null,
+        null
+      ],
+      "sales_cluster_flag": false,
+      "counts": {
+        "purchases_90d": {
+          "opportunistic": 0,
+          "routine": 0,
+          "distinct_opportunistic_buyers": 0
+        },
+        "sales_90d": {
+          "opportunistic": 10,
+          "routine": 0,
+          "distinct_opportunistic_sellers": 1
+        }
+      },
+      "routine_excluded": {
+        "purchases": 0,
+        "sales": 0
+      },
+      "held": false
+    },
+    "ADSK": {
+      "cluster_flag": false,
+      "n_distinct_buyers_30d": 0,
+      "cluster_window": [
+        null,
+        null
+      ],
+      "sales_cluster_flag": false,
+      "counts": {
+        "purchases_90d": {
+          "opportunistic": 0,
+          "routine": 0,
+          "distinct_opportunistic_buyers": 0
+        },
+        "sales_90d": {
+          "opportunistic": 0,
+          "routine": 0,
+          "distinct_opportunistic_sellers": 0
+        }
+      },
+      "routine_excluded": {
+        "purchases": 0,
+        "sales": 0
+      },
+      "held": false
+    },
     "ALL": {
       "cluster_flag": false,
       "n_distinct_buyers_30d": 0,
@@ -2893,32 +2909,6 @@
       },
       "held": false
     },
-    "BX": {
-      "cluster_flag": false,
-      "n_distinct_buyers_30d": 0,
-      "cluster_window": [
-        null,
-        null
-      ],
-      "sales_cluster_flag": false,
-      "counts": {
-        "purchases_90d": {
-          "opportunistic": 0,
-          "routine": 3,
-          "distinct_opportunistic_buyers": 0
-        },
-        "sales_90d": {
-          "opportunistic": 0,
-          "routine": 0,
-          "distinct_opportunistic_sellers": 0
-        }
-      },
-      "routine_excluded": {
-        "purchases": 3,
-        "sales": 0
-      },
-      "held": false
-    },
     "CF": {
       "cluster_flag": false,
       "n_distinct_buyers_30d": 0,
@@ -2963,32 +2953,6 @@
           "opportunistic": 4,
           "routine": 0,
           "distinct_opportunistic_sellers": 2
-        }
-      },
-      "routine_excluded": {
-        "purchases": 0,
-        "sales": 0
-      },
-      "held": false
-    },
-    "CTSH": {
-      "cluster_flag": false,
-      "n_distinct_buyers_30d": 0,
-      "cluster_window": [
-        null,
-        null
-      ],
-      "sales_cluster_flag": true,
-      "counts": {
-        "purchases_90d": {
-          "opportunistic": 0,
-          "routine": 0,
-          "distinct_opportunistic_buyers": 0
-        },
-        "sales_90d": {
-          "opportunistic": 5,
-          "routine": 0,
-          "distinct_opportunistic_sellers": 3
         }
       },
       "routine_excluded": {
@@ -3205,6 +3169,32 @@
       },
       "held": true
     },
+    "GOOG": {
+      "cluster_flag": false,
+      "n_distinct_buyers_30d": 0,
+      "cluster_window": [
+        null,
+        null
+      ],
+      "sales_cluster_flag": false,
+      "counts": {
+        "purchases_90d": {
+          "opportunistic": 0,
+          "routine": 0,
+          "distinct_opportunistic_buyers": 0
+        },
+        "sales_90d": {
+          "opportunistic": 2,
+          "routine": 2,
+          "distinct_opportunistic_sellers": 1
+        }
+      },
+      "routine_excluded": {
+        "purchases": 0,
+        "sales": 2
+      },
+      "held": true
+    },
     "HIG": {
       "cluster_flag": false,
       "n_distinct_buyers_30d": 0,
@@ -3353,32 +3343,6 @@
           "opportunistic": 8,
           "routine": 0,
           "distinct_opportunistic_sellers": 5
-        }
-      },
-      "routine_excluded": {
-        "purchases": 0,
-        "sales": 0
-      },
-      "held": false
-    },
-    "JKHY": {
-      "cluster_flag": false,
-      "n_distinct_buyers_30d": 0,
-      "cluster_window": [
-        null,
-        null
-      ],
-      "sales_cluster_flag": false,
-      "counts": {
-        "purchases_90d": {
-          "opportunistic": 0,
-          "routine": 0,
-          "distinct_opportunistic_buyers": 0
-        },
-        "sales_90d": {
-          "opportunistic": 1,
-          "routine": 0,
-          "distinct_opportunistic_sellers": 1
         }
       },
       "routine_excluded": {
@@ -3621,7 +3585,7 @@
       },
       "held": false
     },
-    "RJF": {
+    "PYPL": {
       "cluster_flag": false,
       "n_distinct_buyers_30d": 0,
       "cluster_window": [
@@ -3636,7 +3600,7 @@
           "distinct_opportunistic_buyers": 0
         },
         "sales_90d": {
-          "opportunistic": 8,
+          "opportunistic": 6,
           "routine": 0,
           "distinct_opportunistic_sellers": 4
         }
