@@ -1,41 +1,41 @@
 {
  "schema": 1,
  "cadence": "daily",
- "session_date": "2026-12-18",
- "session": "2026-12-18",
+ "session_date": "2026-12-21",
+ "session": "2026-12-21",
  "seeded_from": "the 56 committed versions of reports/audit_last.txt (2026-09-09..2026-11-03): first_seen is the first session of the unbroken run of reports carrying the check",
  "checks": {
   "book:holdings_age": {
    "severity": "HIGH",
    "first_seen": "2026-10-08",
-   "last_seen": "2026-12-18",
-   "age_sessions": 51,
+   "last_seen": "2026-12-21",
+   "age_sessions": 52,
    "n_lines": 1,
-   "detail": "holdings.json as_of 2026-09-30 is 56 sessions old (>5): confirm or re-export the account",
+   "detail": "holdings.json as_of 2026-09-30 is 57 sessions old (>5): confirm or re-export the account",
    "issue": 52,
    "chronic_flagged": true
   },
   "calendar:treasury_source": {
    "severity": "HIGH",
    "first_seen": "2026-12-17",
-   "last_seen": "2026-12-18",
-   "age_sessions": 2,
+   "last_seen": "2026-12-21",
+   "age_sessions": 3,
    "n_lines": 1,
    "detail": "2 tentative auction(s) past their announcement date and not announced in TA_WS: 2026-12-22 20Y reopening (scheduled announcement 2026-12-17); 2026-12-23 TIPS 5Y reopening (scheduled announcement 2026-12-17)"
   },
   "governance:coverage": {
    "severity": "HIGH",
    "first_seen": "2026-10-07",
-   "last_seen": "2026-12-18",
-   "age_sessions": 52,
+   "last_seen": "2026-12-21",
+   "age_sessions": 53,
    "n_lines": 5,
    "detail": "1_cap_pres: unclassified share 49.5% > 15%"
   },
   "governance:review_overdue": {
    "severity": "HIGH",
    "first_seen": "2026-10-07",
-   "last_seen": "2026-12-18",
-   "age_sessions": 52,
+   "last_seen": "2026-12-21",
+   "age_sessions": 53,
    "n_lines": 7,
    "detail": "visibility override GEV review_by 2026-11-11 passed (decay should be active)",
    "issue": 53,
@@ -44,33 +44,33 @@
   "options:captured_share": {
    "severity": "HIGH",
    "first_seen": "2026-10-07",
-   "last_seen": "2026-12-18",
-   "age_sessions": 52,
+   "last_seen": "2026-12-21",
+   "age_sessions": 53,
    "n_lines": 1,
    "detail": "5 of the last 20 trading days captured (25% < 90%); missing: ['2026-11-23 no_run_in_window', '2026-11-24 no_run_in_window', '2026-11-25 no_run_in_window', '2026-11-27 no_run_in_window', '2026-11-30 no_run_in_window', '2026-12-01 no_run_in_window', '2026-12-02 no_run_in_window', '2026-12-04 no_run_in"
   },
   "options:live_quotes": {
    "severity": "HIGH",
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-18",
-   "age_sessions": 3,
-   "n_lines": 2,
-   "detail": "BMNR: 62% of front-expiry strikes carry live bid-ask quotes (<70%) \u2014 the options column reads impaired"
+   "last_seen": "2026-12-21",
+   "age_sessions": 4,
+   "n_lines": 1,
+   "detail": "BMNR: 69% of front-expiry strikes carry live bid-ask quotes (<70%) \u2014 the options column reads impaired"
   },
   "rates:stale": {
    "severity": "HIGH",
    "first_seen": "2026-12-17",
-   "last_seen": "2026-12-18",
-   "age_sessions": 2,
+   "last_seen": "2026-12-21",
+   "age_sessions": 3,
    "n_lines": 1,
-   "detail": "global-rates series older than their expected lag: ['uk10: 2026-12-16 (2 business days behind 2026-12-18, allowed 1)', 'ca10: 2026-12-16 (2 business days behind 2026-12-18, allowed 1)', 'it10_m: 2026-10-01 (monthly, lag 45 days)', 'oecd_it: 2026-10-01 (monthly, lag 45 days)']",
+   "detail": "global-rates series older than their expected lag: ['uk10: 2026-12-17 (2 business days behind 2026-12-21, allowed 1)', 'uk30: 2026-12-17 (2 business days behind 2026-12-21, allowed 1)', 'it10_m: 2026-10-01 (monthly, lag 45 days)', 'oecd_it: 2026-10-01 (monthly, lag 45 days)']",
    "issue": 72
   },
   "tournament:dead_columns": {
    "severity": "HIGH",
    "first_seen": "2026-10-07",
-   "last_seen": "2026-12-18",
-   "age_sessions": 52,
+   "last_seen": "2026-12-21",
+   "age_sessions": 53,
    "n_lines": 1,
    "detail": "regime_v4_daily.csv: columns empty for last 5+ rows but populated earlier: ['p_7_20_random_forest', 'p_15_40_gradient_boost']",
    "issue": 56,
@@ -79,11 +79,12 @@
   "universe:stale_ticker": {
    "severity": "HIGH",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-18",
-   "age_sessions": 9,
+   "last_seen": "2026-12-21",
+   "age_sessions": 10,
    "n_lines": 1,
-   "detail": "universe names with no price bar in the last five sessions (2026-12-14..2026-12-18): ['AES', 'TECH']",
-   "issue": 60
+   "detail": "universe names with no price bar in the last five sessions (2026-12-15..2026-12-21): ['AES', 'TECH']",
+   "issue": 60,
+   "chronic_flagged": true
   }
  }
 }
