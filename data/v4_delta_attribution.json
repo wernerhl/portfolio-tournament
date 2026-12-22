@@ -1,58 +1,16 @@
 {
-  "as_of": "2026-12-18",
-  "session_date": "2026-12-18",
+  "as_of": "2026-12-21",
+  "session_date": "2026-12-21",
   "cadence": "daily",
-  "prev": "2026-12-17",
-  "raw_score_today": 0.5161,
-  "raw_score_prev": 0.5744,
+  "prev": "2026-12-18",
+  "raw_score_today": 0.5016,
+  "raw_score_prev": 0.5184,
   "model_cols_scored_at": "2026-11-19",
   "model_cols_note": "p_*_logistic_pc / p_*_elastic_net are produced only by the monthly regime_v4_ml run; the nightly rescore preserves them (it used to blank the last 5 rows) \u2014 they advance monthly",
   "p_today": 0.2617,
-  "p_prev": 0.3143,
-  "delta_pp": -5.26,
+  "p_prev": 0.2686,
+  "delta_pp": -0.69,
   "top3": [
-    {
-      "feature": "vix_term",
-      "delta_feature": -0.3563,
-      "contribution_pp": -0.69
-    },
-    {
-      "feature": "skew",
-      "delta_feature": -0.398,
-      "contribution_pp": -0.69
-    },
-    {
-      "feature": "vix",
-      "delta_feature": -0.3034,
-      "contribution_pp": -0.69
-    }
-  ],
-  "all": [
-    {
-      "feature": "vix_term",
-      "delta_feature": -0.3563,
-      "contribution_pp": -0.69
-    },
-    {
-      "feature": "skew",
-      "delta_feature": -0.398,
-      "contribution_pp": -0.69
-    },
-    {
-      "feature": "vix",
-      "delta_feature": -0.3034,
-      "contribution_pp": -0.69
-    },
-    {
-      "feature": "vvix",
-      "delta_feature": -0.1341,
-      "contribution_pp": -0.69
-    },
-    {
-      "feature": "tlt_spx",
-      "delta_feature": -0.0664,
-      "contribution_pp": -0.69
-    },
     {
       "feature": "nfci",
       "delta_feature": -0.0016,
@@ -65,17 +23,54 @@
     },
     {
       "feature": "yield_3m10y",
-      "delta_feature": 0.0008,
+      "delta_feature": 0.0007,
+      "contribution_pp": 0.0
+    }
+  ],
+  "all": [
+    {
+      "feature": "nfci",
+      "delta_feature": -0.0016,
+      "contribution_pp": 0.0
+    },
+    {
+      "feature": "anfci",
+      "delta_feature": -0.0019,
+      "contribution_pp": 0.0
+    },
+    {
+      "feature": "yield_3m10y",
+      "delta_feature": 0.0007,
       "contribution_pp": 0.0
     },
     {
       "feature": "breakeven_5y",
-      "delta_feature": 0.0123,
+      "delta_feature": 0.001,
       "contribution_pp": 0.0
     },
     {
       "feature": "baa_aaa",
       "delta_feature": 0.0021,
+      "contribution_pp": 0.0
+    },
+    {
+      "feature": "vix_term",
+      "delta_feature": 0.0027,
+      "contribution_pp": 0.0
+    },
+    {
+      "feature": "skew",
+      "delta_feature": -0.1809,
+      "contribution_pp": 0.0
+    },
+    {
+      "feature": "vix",
+      "delta_feature": -0.038,
+      "contribution_pp": 0.0
+    },
+    {
+      "feature": "vvix",
+      "delta_feature": -0.0034,
       "contribution_pp": 0.0
     },
     {
@@ -105,22 +100,27 @@
     },
     {
       "feature": "hy_oas",
-      "delta_feature": -0.0008,
+      "delta_feature": -0.001,
       "contribution_pp": 0.0
     },
     {
       "feature": "gold_spx",
-      "delta_feature": -0.0329,
+      "delta_feature": -0.0173,
+      "contribution_pp": 0.0
+    },
+    {
+      "feature": "tlt_spx",
+      "delta_feature": -0.0507,
       "contribution_pp": 0.0
     },
     {
       "feature": "def_cyc",
-      "delta_feature": -0.0363,
+      "delta_feature": -0.0409,
       "contribution_pp": 0.0
     },
     {
       "feature": "dxy",
-      "delta_feature": 0.0003,
+      "delta_feature": -0.0004,
       "contribution_pp": 0.0
     },
     {
@@ -130,20 +130,20 @@
     },
     {
       "feature": "spx_ret_60d",
-      "delta_feature": -0.0184,
+      "delta_feature": -0.0388,
       "contribution_pp": 0.0
     },
     {
       "feature": "spx_drawdown",
-      "delta_feature": -0.0284,
+      "delta_feature": -0.0271,
       "contribution_pp": 0.0
     },
     {
       "feature": "oil_60d_vel",
-      "delta_feature": 0.0156,
+      "delta_feature": 0.0017,
       "contribution_pp": 0.0
     }
   ],
-  "residual_pp": -1.81,
+  "residual_pp": -0.69,
   "method": "finite difference through the isotonic curve, one feature at a time; contributions approximate (isotonic is piecewise-constant) \u2014 residual reported, not hidden"
 }
