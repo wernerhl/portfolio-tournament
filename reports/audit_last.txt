@@ -1,14 +1,17 @@
-last trading session: 2026-12-21
+last trading session: 2026-12-22
+[HIGH    ] tournament:freshness         long_range.json: max date 2026-12-18 is 2 sessions-old vs last session 2026-12-22
 [HIGH    ] tournament:dead_columns      regime_v4_daily.csv: columns empty for last 5+ rows but populated earlier: ['p_7_20_random_forest', 'p_15_40_gradient_boost']
 [HIGH    ] governance:coverage          1_cap_pres: unclassified share 49.5% > 15%
 [HIGH    ] governance:coverage          2_balanced: unclassified share 26.2% > 15%
 [HIGH    ] governance:coverage          3_aggressive: unclassified share 36.5% > 15%
 [HIGH    ] governance:coverage          4_tactical: unclassified share 27.5% > 15%
 [HIGH    ] governance:coverage          5_werner: unclassified share 17.5% > 15%
-[HIGH    ] book:holdings_age            holdings.json as_of 2026-09-30 is 57 sessions old (>5): confirm or re-export the account
-[HIGH    ] options:captured_share       5 of the last 20 trading days captured (25% < 90%); missing: ['2026-11-23 no_run_in_window', '2026-11-24 no_run_in_window', '2026-11-25 no_run_in_window', '2026-11-27 no_run_in_window', '2026-11-30 no_run_in_window', '2026-12-01 no_run_in_window', '2026-12-02 no_run_in_window', '2026-12-04 no_run_in_window']
-[HIGH    ] options:live_quotes          BMNR: 69% of front-expiry strikes carry live bid-ask quotes (<70%) — the options column reads impaired
-[HIGH    ] rates:stale                  global-rates series older than their expected lag: ['uk10: 2026-12-17 (2 business days behind 2026-12-21, allowed 1)', 'uk30: 2026-12-17 (2 business days behind 2026-12-21, allowed 1)', 'it10_m: 2026-10-01 (monthly, lag 45 days)', 'oecd_it: 2026-10-01 (monthly, lag 45 days)']
+[HIGH    ] book:holdings_age            holdings.json as_of 2026-09-30 is 58 sessions old (>5): confirm or re-export the account
+[HIGH    ] options:captured_share       6 of the last 20 trading days captured (30% < 90%); missing: ['2026-11-24 no_run_in_window', '2026-11-25 no_run_in_window', '2026-11-27 no_run_in_window', '2026-11-30 no_run_in_window', '2026-12-01 no_run_in_window', '2026-12-02 no_run_in_window', '2026-12-04 no_run_in_window', '2026-12-07 no_run_in_window']
+[HIGH    ] options:lens_spot_stale      held names whose lens spot is not the last session 2026-12-22: ['AVGO: provider 1-minute tape', 'BMNR: provider 1-minute tape', 'GEV: provider 1-minute tape', 'GOOG: provider 1-minute tape', 'NVDA: provider 1-minute tape']
+[HIGH    ] rates:stale                  global-rates series older than their expected lag: ['uk10: 2026-12-17 (3 business days behind 2026-12-22, allowed 1)', 'uk30: 2026-12-17 (3 business days behind 2026-12-22, allowed 1)', 'ca10: 2026-12-18 (2 business days behind 2026-12-22, allowed 1)', 'it10_m: 2026-10-01 (monthly, lag 45 days)', 'oecd_it: 2026-10-01 (monthly, lag 45 days)']
+[HIGH    ] rates:vintage                no rates vintage for the session 2026-12-22 (latest 2026-12-21)
+[HIGH    ] brief:missing                no brief entry for the last session 2026-12-22 (last: 2026-12-21)
 [HIGH    ] governance:review_overdue    visibility override GEV review_by 2026-11-11 passed (decay should be active)
 [HIGH    ] governance:review_overdue    visibility override GOOG review_by 2026-11-11 passed (decay should be active)
 [HIGH    ] governance:review_overdue    visibility override LMT review_by 2026-11-03 passed (decay should be active)
@@ -36,7 +39,7 @@ last trading session: 2026-12-21
 [INFO    ] analyst:snapshot_index       15 missed day(s) on record: ['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-14']
 [INFO    ] rates:vintage_session        rates vintage 2026-10-06 holds the 2026-10-05 session (erratum erratum-2026-10-06-rates-vintage-1; the file stays as written)
 [INFO    ] universe:index_gap           9 current index members (as of 2026-09-30) not in the universe; listed for the owner, never added by the pipeline: ['BE', 'FDXF', 'FERG', 'FLEX', 'HONA', 'ILMN', 'P', 'Q', 'RDDT']
-[INFO    ] site:session                 live site session 2026-12-18, 65.8 h since its last publish (last session 2026-12-21)
+[INFO    ] site:session                 live site session 2026-12-21, 23.2 h since its last publish (last session 2026-12-22)
 
-38 findings; 0 CRITICAL
-REFEREE COMPLETE: 38 findings; 0 CRITICAL
+41 findings; 0 CRITICAL
+REFEREE COMPLETE: 41 findings; 0 CRITICAL
