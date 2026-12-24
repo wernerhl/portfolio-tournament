@@ -1,8 +1,8 @@
 {
   "cadence": "daily",
-  "session_date": "2026-12-21",
-  "as_of": "2026-12-21",
-  "computed_at": "2026-12-21T22:24:46-05:00",
+  "session_date": "2026-12-23",
+  "as_of": "2026-12-23",
+  "computed_at": "2026-12-24T06:08:46-05:00",
   "color": "RED",
   "rules_fired": [
     {
@@ -13,156 +13,174 @@
     {
       "id": "R6",
       "text": "a held name closes below its Chandelier level and its 200-day average on the same day",
-      "evidence": "below both levels: BMNR"
+      "evidence": "below both levels: NVDA"
     },
     {
-      "id": "Y2",
-      "text": "a high-impact macro release or a held-name earnings release within the next two sessions",
-      "evidence": "PCE 2026-12-23"
+      "id": "Y1",
+      "text": "complacency flag on",
+      "evidence": "SKEW 155 > 140 and VIX 15.7 < 17"
+    },
+    {
+      "id": "Y4",
+      "text": "10-year yield above 5 percent or up more than 15 basis points on the day",
+      "evidence": "10-year 5.02% (2026-12-22)"
     }
   ],
-  "entry_id": "brief-2026-12-21-1",
-  "payload_sha256": "a189f8794c62fd378c2590acb7d6da1be0dfd5f09a47a1e6eb3a751fbb5f9a21",
-  "text": "2026-12-21: S&P 500 +0.66%, VIX 17.0 (-2.2%), SKEW 150.7; regime ELEVATED (R 0.4464); 10-year 4.98%; book +0.43% (AVGO +2.24%); next: GDP 2026-12-23.",
+  "entry_id": "brief-2026-12-23-1",
+  "payload_sha256": "c58794ba2bf1ca0eacc9625313e97d25156b61b9b6147e641e06ec09a7662706",
+  "text": "2026-12-23: S&P 500 +0.82%, VIX 15.68 (-9.6%), SKEW 154.8; regime ELEVATED (R 0.4238); 10-year 5.02%; book +0.73% (NVDA +4.36%); next: NFP 2027-01-01.",
   "text_source": "template",
   "payload": {
-    "session": "2026-12-21",
+    "session": "2026-12-23",
     "indices": {
       "S&P 500": {
-        "close": 7349.16,
-        "change_pct": 0.66
+        "close": 7378.44,
+        "change_pct": 0.82
       },
       "SPY": {
-        "close": 731.48,
-        "change_pct": 0.56
+        "close": 734.44,
+        "change_pct": 0.79
       },
       "QQQ": {
-        "close": 677.99,
-        "change_pct": 0.19
+        "close": 677.26,
+        "change_pct": 1.21
       },
       "IWM": {
-        "close": 267.59,
-        "change_pct": 0.29
+        "close": 266.77,
+        "change_pct": 0.45
       },
       "SMH": {
-        "close": 465.93,
-        "change_pct": -0.73
+        "close": 451.68,
+        "change_pct": 1.76
       }
     },
     "sectors": {
-      "Technology": 0.34,
-      "Financials": 0.46,
-      "Energy": 1.51,
-      "Health care": 0.41,
-      "Industrials": 0.79,
-      "Consumer discretionary": 0.12,
-      "Consumer staples": -1.12,
-      "Utilities": 0.52,
-      "Materials": 0.6,
-      "Real estate": 0.15,
-      "Communication services": 1.42
+      "Technology": 1.26,
+      "Financials": 0.49,
+      "Energy": 0.15,
+      "Health care": 0.68,
+      "Industrials": 1.28,
+      "Consumer discretionary": 0.26,
+      "Consumer staples": 0.47,
+      "Utilities": 0.6,
+      "Materials": 0.86,
+      "Real estate": 0.9,
+      "Communication services": 0.34
     },
     "sectors_weakest": [
       [
-        "Consumer staples",
-        -1.12
+        "Energy",
+        0.15
       ],
       [
         "Consumer discretionary",
-        0.12
+        0.26
       ]
     ],
     "sectors_strongest": [
       [
-        "Energy",
-        1.51
+        "Industrials",
+        1.28
       ],
       [
-        "Communication services",
-        1.42
+        "Technology",
+        1.26
       ]
     ],
     "regime": {
-      "R": 0.4464,
+      "R": 0.4238,
       "label": "ELEVATED",
       "label_basis": "tournament row",
-      "series_date": "2026-12-21",
-      "prev_R": 0.4627,
+      "series_date": "2026-12-23",
+      "prev_R": 0.4519,
       "rising_streak_sessions": 0,
-      "published_R": 0.4464,
+      "published_R": 0.4238,
       "published_label": "ELEVATED"
     },
     "flags": {
-      "complacency": false,
+      "complacency": true,
       "shock": false,
-      "source": "intraday.json (reconciled to the canonical close)",
-      "complacency_reason": null,
+      "source": "recomputed from the canonical closes (intraday.json not reconciled to the session)",
+      "complacency_reason": "SKEW 155 > 140 and VIX 15.7 < 17",
       "shock_reasons": []
     },
     "volatility": {
-      "vix": 17.0,
-      "vix_prev": 17.39,
-      "vix_change_pct": -2.2,
-      "vix3m": 19.89,
-      "skew": 150.7,
-      "vvix": 87.38
+      "vix": 15.68,
+      "vix_prev": 17.35,
+      "vix_change_pct": -9.6,
+      "vix3m": 19.16,
+      "skew": 154.8,
+      "vvix": 81.53
     },
     "rates": {
-      "us10y_pct": 4.98,
-      "us10y_date": "2026-12-18",
-      "us10y_change_bp": -1.0,
-      "us10y_lag_note": "latest FRED observation 2026-12-18 (published with a lag)"
+      "us10y_pct": 5.02,
+      "us10y_date": "2026-12-22",
+      "us10y_change_bp": 0.0,
+      "us10y_lag_note": "latest FRED observation 2026-12-22 (published with a lag)"
     },
     "credit": {
       "ig_state": "wide",
       "hy_state": "wide",
-      "hy_oas_bps": 365.0,
+      "hy_oas_bps": 358.0,
       "ig_oas_bps": 97.0,
-      "as_of": "2026-12-18"
+      "as_of": "2026-12-22"
     },
     "book": {
-      "nav": 219866.0,
-      "nav_prev": 218920.0,
-      "change_pct": 0.43,
-      "change_dollars": 947.0,
+      "nav": 219697.0,
+      "nav_prev": 218105.0,
+      "change_pct": 0.73,
+      "change_dollars": 1592.0,
       "top_contributor": {
-        "ticker": "AVGO",
-        "dollars": 437.0,
-        "change_pct": 2.24
+        "ticker": "NVDA",
+        "dollars": 589.0,
+        "change_pct": 4.36
       },
       "held_moves": [
         {
           "ticker": "GEV",
-          "close": 822.17,
-          "change_pct": 0.55,
-          "dollars": 113.0
+          "close": 814.77,
+          "change_pct": 1.95,
+          "dollars": 389.0
         },
         {
           "ticker": "NVDA",
-          "close": 141.44,
-          "change_pct": 0.16,
-          "dollars": 22.0
+          "close": 140.81,
+          "change_pct": 4.36,
+          "dollars": 589.0
         },
         {
           "ticker": "AVGO",
-          "close": 399.79,
-          "change_pct": 2.24,
-          "dollars": 437.0
+          "close": 399.65,
+          "change_pct": 2.75,
+          "dollars": 535.0
         },
         {
           "ticker": "GOOG",
-          "close": 285.87,
-          "change_pct": 2.61,
-          "dollars": 363.0
+          "close": 285.5,
+          "change_pct": -0.18,
+          "dollars": -26.0
         },
         {
           "ticker": "BMNR",
-          "close": 12.73,
-          "change_pct": 0.47,
-          "dollars": 12.0
+          "close": 13.25,
+          "change_pct": 4.08,
+          "dollars": 104.0
         }
       ],
-      "moves_over_3pct": [],
+      "moves_over_3pct": [
+        {
+          "ticker": "NVDA",
+          "close": 140.81,
+          "change_pct": 4.36,
+          "dollars": 589.0
+        },
+        {
+          "ticker": "BMNR",
+          "close": 13.25,
+          "change_pct": 4.08,
+          "dollars": 104.0
+        }
+      ],
       "holdings_as_of": "2026-09-30",
       "cash": 148317.0,
       "note": "current holdings on the session's closes; cash unchanged; a holdings change inside the day is not modelled"
@@ -170,103 +188,122 @@
     "held_levels": [
       {
         "ticker": "GEV",
-        "close": 822.17,
-        "ma200": 942.7,
-        "ma200_dist_pct": -12.79,
-        "chandelier": 739.97,
+        "close": 814.77,
+        "ma200": 942.75,
+        "ma200_dist_pct": -13.58,
+        "chandelier": 748.29,
         "chandelier_source": "OHLC (provider)",
         "below_chandelier": false,
         "below_ma200": true,
-        "prev_close": 817.66,
+        "prev_close": 799.2,
         "rulebook_trailing_level": 1033.88
       },
       {
         "ticker": "NVDA",
-        "close": 141.44,
-        "ma200": 198.54,
-        "ma200_dist_pct": -28.76,
-        "chandelier": 139.21,
+        "close": 140.81,
+        "ma200": 198.11,
+        "ma200_dist_pct": -28.92,
+        "chandelier": 141.75,
         "chandelier_source": "OHLC (provider)",
-        "below_chandelier": false,
+        "below_chandelier": true,
         "below_ma200": true,
-        "prev_close": 141.22,
+        "prev_close": 134.93,
         "rulebook_trailing_level": 196.18
       },
       {
         "ticker": "AVGO",
-        "close": 399.79,
-        "ma200": 368.23,
-        "ma200_dist_pct": 8.57,
-        "chandelier": 344.54,
+        "close": 399.65,
+        "ma200": 368.87,
+        "ma200_dist_pct": 8.34,
+        "chandelier": 348.91,
         "chandelier_source": "OHLC (provider)",
         "below_chandelier": false,
         "below_ma200": false,
-        "prev_close": 391.05,
+        "prev_close": 388.94,
         "rulebook_trailing_level": 423.78
       },
       {
         "ticker": "GOOG",
-        "close": 285.87,
-        "ma200": 331.23,
-        "ma200_dist_pct": -13.69,
-        "chandelier": 265.64,
+        "close": 285.5,
+        "ma200": 331.09,
+        "ma200_dist_pct": -13.77,
+        "chandelier": 270.08,
         "chandelier_source": "OHLC (provider)",
         "below_chandelier": false,
         "below_ma200": true,
-        "prev_close": 278.61,
+        "prev_close": 286.02,
         "rulebook_trailing_level": 351.16
       },
       {
         "ticker": "BMNR",
-        "close": 12.73,
-        "ma200": 19.47,
-        "ma200_dist_pct": -34.62,
-        "chandelier": 13.12,
+        "close": 13.25,
+        "ma200": 19.4,
+        "ma200_dist_pct": -31.72,
+        "chandelier": 12.58,
         "chandelier_source": "OHLC (provider)",
-        "below_chandelier": true,
+        "below_chandelier": false,
         "below_ma200": true,
-        "prev_close": 12.67,
+        "prev_close": 12.73,
         "rulebook_trailing_level": 29.35
       }
     ],
-    "releases_today": [],
+    "releases_today": [
+      {
+        "type": "GDP",
+        "name": "GDP, 3rd Quarter 2026 (Third Estimate)",
+        "impact": "medium",
+        "time_et": "08:30",
+        "print": {
+          "value": 4.3,
+          "unit": "%",
+          "period": "2026-07-01"
+        },
+        "print_note": "FRED at run time"
+      },
+      {
+        "type": "PCE",
+        "name": "Personal Income and Outlays, November 2026",
+        "impact": "high",
+        "time_et": "08:30",
+        "print": {
+          "value": 0.06,
+          "unit": "% m/m",
+          "period": "2026-11-01"
+        },
+        "print_note": "FRED at run time"
+      }
+    ],
     "upcoming_two_sessions": {
       "sessions": [
-        "2026-12-22",
-        "2026-12-23"
+        "2026-12-24",
+        "2026-12-28"
       ],
-      "high_impact_macro": [
-        {
-          "date": "2026-12-23",
-          "type": "PCE",
-          "name": "Personal Income and Outlays, November 2026"
-        }
-      ],
+      "high_impact_macro": [],
       "held_earnings": []
     },
     "next_events": [
-      {
-        "date": "2026-12-23",
-        "type": "GDP",
-        "label": "GDP",
-        "name": "GDP, 3rd Quarter 2026 (Third Estimate)",
-        "impact": "medium",
-        "ticker": null
-      },
-      {
-        "date": "2026-12-23",
-        "type": "PCE",
-        "label": "PCE",
-        "name": "Personal Income and Outlays, November 2026",
-        "impact": "high",
-        "ticker": null
-      },
       {
         "date": "2027-01-01",
         "type": "NFP",
         "label": "NFP",
         "name": "Nonfarm Payrolls",
         "impact": "high",
+        "ticker": null
+      },
+      {
+        "date": "2027-01-04",
+        "type": "ISM_MFG",
+        "label": "ISM mfg",
+        "name": "ISM Manufacturing PMI",
+        "impact": "medium",
+        "ticker": null
+      },
+      {
+        "date": "2027-01-06",
+        "type": "ISM_SVC",
+        "label": "ISM svc",
+        "name": "ISM Services PMI",
+        "impact": "medium",
         "ticker": null
       }
     ],
@@ -294,20 +331,29 @@
       "SPY"
     ],
     "notes": [
-      "10-year yield: latest FRED observation 2026-12-18 (published with a lag)"
+      "10-year yield: latest FRED observation 2026-12-22 (published with a lag)"
     ],
     "entry_state_changes": [
       {
-        "ticker": "HAS",
-        "from": "WATCH",
-        "to": "READY",
-        "reason": "a passing trend gate",
+        "ticker": "AMP",
+        "from": "READY",
+        "to": "AVOID",
+        "reason": "trend gate failed: below the 200-day average with negative 12-month momentum",
         "groups": [
           "board"
         ]
       },
       {
-        "ticker": "NOC",
+        "ticker": "HAS",
+        "from": "READY",
+        "to": "WATCH",
+        "reason": "capped by the long-term ceiling at 126.07 until a close above it",
+        "groups": [
+          "board"
+        ]
+      },
+      {
+        "ticker": "JKHY",
         "from": "AVOID",
         "to": "READY",
         "reason": "a passing trend gate",
@@ -316,7 +362,7 @@
         ]
       },
       {
-        "ticker": "TPR",
+        "ticker": "NEM",
         "from": "READY",
         "to": "AVOID",
         "reason": "trend gate failed: below the 200-day average with negative 12-month momentum",
@@ -328,29 +374,29 @@
     "entry_state_label": "DIAGNOSTIC",
     "global_rates": {
       "us10": {
-        "value": 4.98,
-        "date": "2026-12-18",
-        "chg_1d_pp": -0.01
+        "value": 5.02,
+        "date": "2026-12-22",
+        "chg_1d_pp": 0.0
       },
       "us_real10": {
-        "value": 2.84,
-        "date": "2026-12-18"
+        "value": 2.86,
+        "date": "2026-12-22"
       },
       "us_breakeven10": {
-        "value": 2.15,
-        "date": "2026-12-21"
+        "value": 2.17,
+        "date": "2026-12-23"
       },
       "us_term_premium_kw": {
-        "value": 0.8474,
-        "date": "2026-12-11"
+        "value": 0.8779,
+        "date": "2026-12-18"
       },
       "japan10": {
-        "value": 2.744,
-        "date": "2026-12-21"
+        "value": 2.774,
+        "date": "2026-12-23"
       },
       "brent": {
-        "value": 88.49,
-        "date": "2026-12-21",
+        "value": 88.33,
+        "date": "2026-12-24",
         "label": "front-month future (price provider), same-day value"
       },
       "weak_auctions_today": []
