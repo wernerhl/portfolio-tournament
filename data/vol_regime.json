@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-24T11:00:16.080121",
-  "as_of": "2026-12-23",
-  "session_date": "2026-12-23",
+  "updated": "2026-12-25T11:08:44.518444",
+  "as_of": "2026-12-24",
+  "session_date": "2026-12-24",
   "cadence": "daily",
-  "tradable_at": "2026-12-24",
+  "tradable_at": "2026-12-25",
   "history_backfill": [
     {
       "d": "2026-07-20",
@@ -670,6 +670,12 @@
       "state": "deep_contango",
       "spread": -3.48,
       "source": "cboe"
+    },
+    {
+      "d": "2026-12-24",
+      "state": "deep_contango",
+      "spread": -3.89,
+      "source": "cboe"
     }
   ],
   "backfill_note": "2026-07-20 onward recomputed from the repaired canonical closes (Cboe official history overlaid on vol_indicators); source recorded per day",
@@ -690,10 +696,10 @@
     "futures_spread_status": "not_run (CBOE VX1/VX2 EOD settlements not sourced)"
   },
   "state": "deep_contango",
-  "state_age": 1,
-  "spread": -3.48,
-  "delta_spread": -0.7,
-  "sigma_threshold": 0.908,
+  "state_age": 2,
+  "spread": -3.89,
+  "delta_spread": -0.41,
+  "sigma_threshold": 0.853,
   "trigger_fired": false,
   "entry": {
     "current_entry_dspread": -0.7,
@@ -761,30 +767,28 @@
     }
   },
   "curve": {
-    "spot_vix": 15.68,
-    "vix1d": 12.42,
-    "vix3m": 19.16,
-    "spread_spot_3m": -3.48,
+    "spot_vix": 14.82,
+    "vix1d": 11.19,
+    "vix3m": 18.71,
+    "spread_spot_3m": -3.89,
     "headline_spread": "spot \u2212 3M (VIX \u2212 VIX3M); 1-day VIX1D is event-vol context, plotted but NOT in the spread definition."
   },
   "next_event": {
-    "date": "2026-12-24",
+    "date": "2026-12-31",
     "types": [
       "CLAIMS"
     ],
-    "sessions_away": 1
+    "sessions_away": 5
   },
   "event_today": [
-    "GDP",
-    "PCE"
+    "CLAIMS"
   ],
   "conditioning": {
     "event_flag": true,
     "event_types": [
-      "GDP",
-      "PCE"
+      "CLAIMS"
     ],
-    "delta_2y_bps": 0.8,
+    "delta_2y_bps": 0.6,
     "delta_2y_source": "ZT 2Y futures, prior settle \u2192 current (spans 08:30 ET release)",
     "delta_2y_fred_t1": null,
     "front_end_repriced": false,
@@ -796,11 +800,11 @@
     "primary_reversion": "n/a",
     "equity_drag": false,
     "equity_drag_inputs": {
-      "smh_1d_return": 0.018,
-      "breadth_delta_pp": 4.71,
+      "smh_1d_return": -0.007,
+      "breadth_delta_pp": 6.4,
       "breadth_holds": true,
-      "breadth_delta_sigma_1y_pp": 5.271,
-      "breadth_z": 0.89,
+      "breadth_delta_sigma_1y_pp": 5.286,
+      "breadth_z": 1.21,
       "rule": "breadth holds when \u0394breadth \u2265 \u2212k\u03c3 of 1y daily \u0394 distribution (k = 1.0)"
     }
   },
@@ -812,14 +816,14 @@
   "validation": {
     "today_excluded": true,
     "walk_forward": {
-      "today_excluded_from_metrics": "2026-12-23",
+      "today_excluded_from_metrics": "2026-12-24",
       "all_triggers_reversion": {
-        "n": 808,
-        "n_reverted": 694,
-        "hit_rate": 0.8589108910891089,
+        "n": 809,
+        "n_reverted": 695,
+        "hit_rate": 0.8590852904820766,
         "wilson_95ci": [
-          0.8332059350858093,
-          0.881219144880529
+          0.8334087233444868,
+          0.881367685736938
         ],
         "horizon_sessions": 10,
         "threshold_sigma": 0.5,
@@ -827,12 +831,12 @@
         "small_n_caveat": null
       },
       "event_day_only_reversion": {
-        "n": 32,
-        "n_reverted": 29,
-        "hit_rate": 0.90625,
+        "n": 33,
+        "n_reverted": 30,
+        "hit_rate": 0.9090909090909091,
         "wilson_95ci": [
-          0.7578150066422116,
-          0.9675990373736805
+          0.7642705646564897,
+          0.968596628950737
         ],
         "horizon_sessions": 10,
         "threshold_sigma": 0.5,
@@ -846,11 +850,6 @@
     "canonical_close_check": "PASS"
   },
   "history_recent": [
-    {
-      "d": "2025-12-23",
-      "state": "deep_contango",
-      "spread": -3.84
-    },
     {
       "d": "2025-12-24",
       "state": "deep_contango",
@@ -2105,6 +2104,11 @@
       "d": "2026-12-23",
       "state": "deep_contango",
       "spread": -3.48
+    },
+    {
+      "d": "2026-12-24",
+      "state": "deep_contango",
+      "spread": -3.89
     }
   ],
   "past_spikes": [
