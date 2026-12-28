@@ -1,7 +1,7 @@
 {
  "cadence": "intraday",
- "as_of": "2026-12-24",
- "fetched_at": "2026-12-25T06:16:52-05:00",
+ "as_of": "2026-12-28",
+ "fetched_at": "2026-12-28T18:40:06-05:00",
  "window_hours": 24,
  "stored_days": 7,
  "rule": "primary sources first: Tier 1 = the issuer's own release (Fed, BEA, BLS, Census, DOL, SEC EDGAR filings, company investor relations); Tier 2 = secondary headline feeds, labeled; bodies never stored; summaries system-written",
@@ -57,41 +57,459 @@
   ]
  },
  "sources_status": {
-  "fed_press": "ok n=1 (parsed 20)",
-  "fed_speeches": "ok n=1 (parsed 15)",
+  "fed_press": "ok n=0 (parsed 20)",
+  "fed_speeches": "ok n=0 (parsed 15)",
   "bea": "ok n=2 (parsed 52)",
   "bea_release_day": "skipped: primary feed ok",
   "bls_release_day": "ok n=0 (constructed 0)",
-  "census": "ok n=0 (parsed 18)",
+  "census": "ok n=2 (parsed 18)",
   "dol": "ok n=1 (parsed 10)",
-  "edgar": "ok n=50 (parsed 43 names)",
+  "edgar": "ok n=46 (parsed 43 names)",
   "ir_avgo": "failed: HTTPError: HTTP Error 403: Forbidden",
   "ir_nvda": "ok n=0 (parsed 20)",
-  "ir_gev": "ok n=1 (parsed 20)",
+  "ir_gev": "ok n=0 (parsed 20)",
   "ir_goog": "skipped: no feed found (checked 2026-09-30)",
   "ir_bmnr": "skipped: no feed found (checked 2026-09-30)",
   "ir_mu": "skipped: blocked: 403 to automated clients (checked 2026-09-30)",
   "ir_anet": "skipped: blocked: 403 to automated clients (checked 2026-09-30)",
-  "yahoo_headlines:GEV": "ok n=4 (parsed 10)",
-  "yahoo_headlines:NVDA": "ok n=3 (parsed 10)",
-  "yahoo_headlines:AVGO": "ok n=7 (parsed 10)",
-  "yahoo_headlines:GOOG": "ok n=5 (parsed 10)",
+  "yahoo_headlines:GEV": "ok n=6 (parsed 10)",
+  "yahoo_headlines:NVDA": "ok n=5 (parsed 10)",
+  "yahoo_headlines:AVGO": "ok n=4 (parsed 10)",
+  "yahoo_headlines:GOOG": "ok n=1 (parsed 10)",
   "yahoo_headlines:BMNR": "ok n=9 (parsed 10)"
  },
  "excluded": {
   "vocabulary_rule": 0,
   "directive_rule": 0,
-  "irrelevant": 29,
-  "out_of_window": 29899,
+  "irrelevant": 34,
+  "out_of_window": 29907,
   "unparseable": 0
  },
  "counts": {
-  "items": 222,
-  "tier1": 70,
-  "tier2": 152,
-  "last24h": 34
+  "items": 173,
+  "tier1": 53,
+  "tier2": 120,
+  "last24h": 24
  },
  "items": [
+  {
+   "id": "a31289d0b730c2460a385c32c10006f204f99659",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by INTUIT INC.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/896878/000162828026081334/xslF345X06/wk-form4_1798500669.xml",
+   "timestamp": "2026-12-28T18:31:13-05:00",
+   "tickers": [
+    "INTU"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-28 · FORM 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "2c93c8328fdf5aaba70bb39f780e0b75ea2a50b6",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by NVIDIA CORP",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000121988826000004/xslF345X06/wk-form4_1798494426.xml",
+   "timestamp": "2026-12-28T16:47:09-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-28 · FORM 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "d4cf92351bf22e8f274406e85a6c7dfa90ab6e9b",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by NVIDIA CORP",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119764926000017/xslF345X06/wk-form4_1798494380.xml",
+   "timestamp": "2026-12-28T16:46:23-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-28 · FORM 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "53cf1c8249e2f58cd2a91e99fb6a2f3fd3ee948c",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Nvidia, TSMC flat as Taiwan 'just became a riskier bet' for the AI boom",
+   "source": "Yahoo Finance Video",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/video/nvidia-tsmc-flat-as-taiwan-just-became-a-riskier-bet-for-the-ai-boom-211619804.html",
+   "timestamp": "2026-12-28T16:16:19-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "ec8a927221dd5ed35b04163843623d35a18c1c0a",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by HERSHEY CO",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/47111/000095014226003361/xslF345X06/es260870869_4-hsy.xml",
+   "timestamp": "2026-12-28T16:04:38-05:00",
+   "tickers": [
+    "HSY"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-28 · OWNERSHIP DOCUMENT",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "68bb7f35d356df74ec353cbf077c8942d7f5a776",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Google's Gemini Crackdown Reveals a Bigger Threat",
+   "source": "GuruFocus.com",
+   "source_id": "yahoo_headlines:GOOG",
+   "url": "https://finance.yahoo.com/technology/ai/articles/googles-gemini-crackdown-reveals-bigger-203255324.html",
+   "timestamp": "2026-12-28T15:32:55-05:00",
+   "tickers": [
+    "GOOG"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · GuruFocus.com · about GOOG",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "8dbef191ebee9f37645414d0155e09bca6de4814",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "What Does Broadcom (AVGO) Joining AI Infrastructure Talks Mean As Debt Risk Rises?",
+   "source": "Simply Wall St.",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://finance.yahoo.com/technology/ai/articles/does-broadcom-avgo-joining-ai-200740597.html",
+   "timestamp": "2026-12-28T15:07:40-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Simply Wall St. · about AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "a1fc8e9dc1d9c69d95bd67910e21611812c0ae8b",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Prediction: A $10,000 Investment in Broadcom Stock Will Be Worth This Much by Year-End 2027",
+   "source": "Motley Fool",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://www.fool.com/investing/2026/12/28/prediction-a-usd10-000-investment-in-broadcom-stock-will-be-worth-this-much-by-year-end-2027/",
+   "timestamp": "2026-12-28T13:50:02-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Motley Fool · about AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "a9d862c6b483254f68afb8377641104729c5dfbb",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Is Broadcom Stock a Buy Right Now?",
+   "source": "Motley Fool",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://www.fool.com/investing/2026/12/28/is-broadcom-stock-a-buy-right-now/",
+   "timestamp": "2026-12-28T13:35:02-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Motley Fool · about AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "6d78f3b9b6ff440d20b6e675102a8432b157859f",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Nvidia Out-Earned Micron and Broadcom Combined in Free Cash Flow. Memory’s Boom Still Trails Nvidia’s",
+   "source": "TIKR",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://www.tikr.com/blog/nvidia-out-earned-micron-and-broadcom-combined-in-free-cash-flow-memorys-boom-still-trails-nvidias?ref=yahoofinance&tlnk=yf-261228-xwx6jgqh",
+   "timestamp": "2026-12-28T13:26:18-05:00",
+   "tickers": [
+    "AVGO",
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · TIKR · about AVGO, NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "2adb56fdfb28124a5ce861357317cad13e735277",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Musk: AI’s Limiting Factor Is “Fundamentally Electric Power.” That’s Good News for GE Vernova",
+   "source": "TIKR",
+   "source_id": "yahoo_headlines:GEV",
+   "url": "https://www.tikr.com/blog/musk-ais-limiting-factor-is-fundamentally-electric-power-thats-good-news-for-ge-vernova?ref=yahoofinance&tlnk=yf-261228-8cqcjq7h",
+   "timestamp": "2026-12-28T13:06:27-05:00",
+   "tickers": [
+    "GEV"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · TIKR · about GEV",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "cdd81628e144754ae2eaae5b09be80ba27738f64",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Anthropic, Nvidia soar — but OpenAI growth stalls and AI risk warnings mount",
+   "source": "Yahoo Finance Video",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/video/anthropic-nvidia-soar--but-openai-growth-stalls-and-ai-risk-warnings-mount-171822045.html",
+   "timestamp": "2026-12-28T12:18:22-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "7aebd4fad3c6c455d85ef4bbc05ec189bec5114e",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Why Nvidia, Intel, and crypto stocks are sliding as chip standoff 'gets ugly'",
+   "source": "Yahoo Finance Video",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/video/why-nvidia-intel-and-crypto-stocks-are-sliding-as-chip-standoff-gets-ugly-165821284.html",
+   "timestamp": "2026-12-28T11:58:21-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "bde33c3fed732c5965d54b851c4b16829fb07820",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Why 2028 GOP hopefuls are 'going after Nvidia' over China chip sales",
+   "source": "Yahoo Finance Video",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/video/why-2028-gop-hopefuls-are-going-after-nvidia-over-china-chip-sales-161529844.html",
+   "timestamp": "2026-12-28T11:15:29-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "934f525489906450ac5fd83d6f023b0af7873261",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Singapore charges Megaspeed over Nvidia chips: Why this probe 'will continue to unravel' in Congress",
+   "source": "Yahoo Finance Video",
+   "source_id": "yahoo_headlines:NVDA",
+   "url": "https://finance.yahoo.com/video/singapore-charges-megaspeed-over-nvidia-chips-why-this-probe-will-continue-to-unravel-in-congress-160157936.html",
+   "timestamp": "2026-12-28T11:01:57-05:00",
+   "tickers": [
+    "NVDA"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "28501c830d2203e1ce7fa1e54b5a8feb77c911ff",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "How Investors Are Reacting To GE Vernova Stock As Backlog Grows",
+   "source": "Simply Wall St.",
+   "source_id": "yahoo_headlines:GEV",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/investors-reacting-ge-vernova-stock-150924930.html",
+   "timestamp": "2026-12-28T10:09:24-05:00",
+   "tickers": [
+    "GEV"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Simply Wall St. · about GEV",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "3d9a2a46cab39b115da53d33c477e0293e40ad55",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Bitmine Buys Back $27 Million of Its Stock After Tom Lee Calls an End to ETH Purchases",
+   "source": "Unchained",
+   "source_id": "yahoo_headlines:BMNR",
+   "url": "https://unchainedcrypto.com/bitmine-buys-back-27-million-of-its-stock-after-tom-lee-calls-an-end-to-eth-purchases/",
+   "timestamp": "2026-12-28T10:00:02-05:00",
+   "tickers": [
+    "BMNR"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Unchained · about BMNR",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "6e6f860f121c9f1520c403c76c3303b49dfb6712",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "How Far Can GE Vernova Stock Fall?",
+   "source": "Trefis",
+   "source_id": "yahoo_headlines:GEV",
+   "url": "https://www.trefis.com/stock/gev/articles/639148/how-far-can-ge-vernova-stock-fall/2026-12-28",
+   "timestamp": "2026-12-28T09:30:37-05:00",
+   "tickers": [
+    "GEV"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Trefis · about GEV",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "d01d7399c0801329b05fe0be33a26501119c9945",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Is Bitmine Done Buying Ethereum? Holiday Pause or the End of the Bid",
+   "source": "BeInCrypto",
+   "source_id": "yahoo_headlines:BMNR",
+   "url": "https://beincrypto.com/is-bitmine-done-buying-ethereum/",
+   "timestamp": "2026-12-28T09:16:56-05:00",
+   "tickers": [
+    "BMNR"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · BeInCrypto · about BMNR",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "b619811fcdc1d05cfbf4829f02a1c321109786c1",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "8-K filed by BITMINE IMMERSION TECHNOLOGIES, INC.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226058342/form8-k.htm",
+   "timestamp": "2026-12-28T08:45:19-05:00",
+   "tickers": [
+    "BMNR"
+   ],
+   "topics": [],
+   "summary": "EDGAR 8-K · filed 2026-12-28 · 8-K",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "5b834063e909716a40c5e7be83baa81be47507e8",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Advance Retail Inventories",
+   "source": "Census Bureau economic indicator",
+   "source_id": "census",
+   "url": "https://www.census.gov/econ/indicators/index.html",
+   "timestamp": "2026-12-28T08:30:00-05:00",
+   "tickers": [],
+   "topics": [
+    "RETAIL",
+    "TRADE"
+   ],
+   "summary": "Tier 1 · Census Bureau economic indicator · topics: RETAIL",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "40dcc72dc844b4ca8803c94d9d2da848cdbbc8a8",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "GEV vs. DUK: Which Stock Offers a Stronger Investment Opportunity?",
+   "source": "Zacks",
+   "source_id": "yahoo_headlines:GEV",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/gev-vs-duk-stock-offers-132300780.html",
+   "timestamp": "2026-12-28T08:23:00-05:00",
+   "tickers": [
+    "GEV"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Zacks · about GEV",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "9533cc7df668c7eda3a6e9cd0ba998eede01e620",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "The Zacks Analyst Blog Highlights GE Vernova, Vertiv and Powell",
+   "source": "Zacks",
+   "source_id": "yahoo_headlines:GEV",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-ge-061400303.html",
+   "timestamp": "2026-12-28T01:14:00-05:00",
+   "tickers": [
+    "GEV"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Zacks · about GEV",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "571dfe1fe5bd994ae626a162b58e592f06bb6c48",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "GE Vernova Has Gas Turbine Reservations Through 2032. Is That a Moat or a Risk Heading Into 2027?",
+   "source": "Motley Fool",
+   "source_id": "yahoo_headlines:GEV",
+   "url": "https://www.fool.com/investing/2026/12/27/ge-vernova-has-gas-turbine-reservations-through-2032-is-that-a-moat-or-a-risk-heading-into-2027/",
+   "timestamp": "2026-12-27T20:35:01-05:00",
+   "tickers": [
+    "GEV"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Motley Fool · about GEV",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "47da20d37c69896c9e33f984869ae489356d2178",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Bitmine Is Done Buying Ethereum. That's Why I'm Not Buying Bitmine.",
+   "source": "Motley Fool",
+   "source_id": "yahoo_headlines:BMNR",
+   "url": "https://www.fool.com/investing/2026/12/26/bitmine-is-done-buying-ethereum-that-s-why-i-m-not-buying-bitmine/",
+   "timestamp": "2026-12-26T08:28:02-05:00",
+   "tickers": [
+    "BMNR"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Motley Fool · about BMNR",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "e341ec5c507783abdcb4dc6b119bf44ea4a17c03",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Christmas carols played on live TV as BMNR chairman explains his paycheck",
+   "source": "TheStreet",
+   "source_id": "yahoo_headlines:BMNR",
+   "url": "https://www.thestreet.com/crypto/markets/christmas-carols-played-on-live-tv-as-bmnr-chairman-explains-his-paycheck",
+   "timestamp": "2026-12-25T11:00:00-05:00",
+   "tickers": [
+    "BMNR"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · TheStreet · about BMNR",
+   "disclosure_lag_label": null
+  },
   {
    "id": "d1c3c7af492fafaa40d468d3d7b5ebe46ea0d6f4",
    "tier": 2,
@@ -2456,1282 +2874,69 @@
    "topics": [],
    "summary": "EDGAR 4 · filed 2026-12-21 · FORM 4",
    "disclosure_lag_label": null
-  },
-  {
-   "id": "8fa445a5796a14d26ba2eed268e87466f6312c6e",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by CHEVRON CORP",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000229/xslF345X06/form4.xml",
-   "timestamp": "2026-12-21T18:25:15-05:00",
-   "tickers": [
-    "CVX"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-21 · PRIMARY DOCUMENT",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "7491a8d53068270fdeed0099f335b2aea26c255d",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by CHEVRON CORP",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000226/xslF345X06/form4.xml",
-   "timestamp": "2026-12-21T18:21:10-05:00",
-   "tickers": [
-    "CVX"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-21 · PRIMARY DOCUMENT",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "b9a864829472e8cfe281987fcea83bf618da3b7f",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by CHEVRON CORP",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000224/xslF345X06/form4.xml",
-   "timestamp": "2026-12-21T18:17:01-05:00",
-   "tickers": [
-    "CVX"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-21 · PRIMARY DOCUMENT",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "029aca581eb65b7dfbcf04fc1b3895a18878d7a0",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by CHEVRON CORP",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000222/xslF345X06/form4.xml",
-   "timestamp": "2026-12-21T18:12:09-05:00",
-   "tickers": [
-    "CVX"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-21 · PRIMARY DOCUMENT",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "7a3d84f5b0cdca6de5d601f0b1e522893f7da5df",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by CHEVRON CORP",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000220/xslF345X06/form4.xml",
-   "timestamp": "2026-12-21T18:08:26-05:00",
-   "tickers": [
-    "CVX"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-21 · PRIMARY DOCUMENT",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "89e3c0c9509bc66c3a95d8c7390be343a433a026",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by CHEVRON CORP",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000218/xslF345X06/form4.xml",
-   "timestamp": "2026-12-21T17:50:35-05:00",
-   "tickers": [
-    "CVX"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-21 · PRIMARY DOCUMENT",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "e9b376b5dea17e67c8dbf86af0d15f171c11a1e1",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "8-K filed by Diamondback Energy, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1539838/000110465926139738/tm2632337d4_8k.htm",
-   "timestamp": "2026-12-21T17:50:29-05:00",
-   "tickers": [
-    "FANG"
-   ],
-   "topics": [],
-   "summary": "EDGAR 8-K · filed 2026-12-22 · FORM 8-K",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "cd6ef8cf7bbdf6f91ad3cb677709f4dd37c12954",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by CHEVRON CORP",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000217/xslF345X06/form4.xml",
-   "timestamp": "2026-12-21T17:48:43-05:00",
-   "tickers": [
-    "CVX"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-21 · PRIMARY DOCUMENT",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "a2a57121d0f0bd98ce31ba966fbabc3725101a9a",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by CHEVRON CORP",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000216/xslF345X06/form4.xml",
-   "timestamp": "2026-12-21T17:47:33-05:00",
-   "tickers": [
-    "CVX"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-21 · PRIMARY DOCUMENT",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "c24a73e2f4b4142822e14574ada47d3ea52af3fe",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by CHEVRON CORP",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000215/xslF345X06/form4.xml",
-   "timestamp": "2026-12-21T17:46:22-05:00",
-   "tickers": [
-    "CVX"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-21 · PRIMARY DOCUMENT",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "f65a6a68e39afff53547da3f2896c7f96e184e52",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Stock Market Today, Dec. 21: Google Parent Alphabet Rises on Praise for Gemini Helium AI Model",
-   "source": "Motley Fool",
-   "source_id": "yahoo_headlines:GOOG",
-   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-today-dec-21-google-parent-alphabet-rises-on-praise-for-gemini-helium-ai-model/",
-   "timestamp": "2026-12-21T17:20:15-05:00",
-   "tickers": [
-    "GOOG"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Motley Fool · about GOOG",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "15fef38124789959c05e9cbefa0631062633bcb9",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "8-K filed by Diamondback Energy, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1539838/000110465926139714/tm2632337d3_8k.htm",
-   "timestamp": "2026-12-21T17:14:17-05:00",
-   "tickers": [
-    "FANG"
-   ],
-   "topics": [],
-   "summary": "EDGAR 8-K · filed 2026-12-21 · FORM 8-K",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "4d4ccaf14bbd2ac332000a8d2db47abef46b3043",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Gene Munster Is Now 'Cautiously Optimistic' About Google After Move to Restrict Muse and Grok",
-   "source": "Benzinga",
-   "source_id": "yahoo_headlines:GOOG",
-   "url": "https://finance.yahoo.com/technology/ai/articles/gene-munster-now-cautiously-optimistic-213004556.html",
-   "timestamp": "2026-12-21T16:30:04-05:00",
-   "tickers": [
-    "GOOG"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Benzinga · about GOOG",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "65efe363d421dd7b26eeccf4e99c018d7bd40c13",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by Zoetis Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1555280/000162828026080682/xslF345X06/wk-form4_1797888442.xml",
-   "timestamp": "2026-12-21T16:27:25-05:00",
-   "tickers": [
-    "ZTS"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-21 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "2f7231bdee7dc9e8b62660028af7b9f36dff43cc",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Wall St closes higher for fourth straight day as Alphabet, Meta climb",
-   "source": "Reuters",
-   "source_id": "yahoo_headlines:GOOG",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-100-futures-hit-five-125245389.html",
-   "timestamp": "2026-12-21T16:24:36-05:00",
-   "tickers": [
-    "GOOG"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Reuters · about GOOG",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "66290336a73e6bd970cb2a133b1bf846dff4e0d3",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by HERSHEY CO",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/47111/000095014226003348/xslF345X06/es260868999_4-hsy.xml",
-   "timestamp": "2026-12-21T16:03:26-05:00",
-   "tickers": [
-    "HSY"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-21 · OWNERSHIP DOCUMENT",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "d531088ef6edefd4ac85b6922a00bd5f12b56f1f",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule…",
-   "source": "Federal Reserve Board press release",
-   "source_id": "fed_press",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
-   "timestamp": "2026-12-21T16:00:00-05:00",
-   "tickers": [],
-   "topics": [],
-   "summary": "Tier 1 · Federal Reserve Board press release · Banking and Consumer Regulatory Policy · topics: none",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "3d9bc98918101e2c6bb75bb0aa7433268f243dce",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Sundar Pichai's Alphabet Just Got Hit With a $1 Billion FTC Penalty. Should Shareholders Be Worried?",
-   "source": "Motley Fool",
-   "source_id": "yahoo_headlines:GOOG",
-   "url": "https://www.fool.com/investing/2026/12/21/sundar-pichai-alphabet-hit-with-usd1-billion-ftc-penalty-shareholders-worried/",
-   "timestamp": "2026-12-21T15:35:02-05:00",
-   "tickers": [
-    "GOOG"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Motley Fool · about GOOG",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "180e3fdc585f45fdc4225f2e8febebedeedfa590",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Nvidia CEO Jensen Huang apologizes again, says he's 'all in' with year-end message to employees",
-   "source": "Yahoo Finance",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://finance.yahoo.com/technology/article/nvidia-ceo-jensen-huang-apologizes-again-says-hes-all-in-with-year-end-message-to-employees-200618536.html",
-   "timestamp": "2026-12-21T15:06:18-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Yahoo Finance · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "8b695d44ec0152fa1f46e7df89308b504245d188",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Broadcom (AVGO) Is Growing Faster than Ever, and I Think the Stock Has Room to Run",
-   "source": "TipRanks",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-growing-faster-ever-195700430.html",
-   "timestamp": "2026-12-21T14:57:00-05:00",
-   "tickers": [
-    "AVGO"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · TipRanks · about AVGO",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "5ca8b1c9b580408e8a1478812d0b43007c672a3a",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Nvidia vs. Broadcom: Which Is the Better AI Chip Stock for 2027?",
-   "source": "Motley Fool",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://www.fool.com/investing/2026/12/21/nvidia-vs-broadcom-which-is-the-better-ai-chip-stock-for-2027/",
-   "timestamp": "2026-12-21T13:12:59-05:00",
-   "tickers": [
-    "AVGO",
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Motley Fool · about AVGO, NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "8fe299a2620f6eebc6da8aeb6f4acdd970762827",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Broadcom (AVGO) Owners Voted Against Pay. What Happened Next?",
-   "source": "Insider Monkey",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-owners-voted-against-171558381.html",
-   "timestamp": "2026-12-21T12:15:58-05:00",
-   "tickers": [
-    "AVGO"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Insider Monkey · about AVGO",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "766da1af5d8408ada2f80952110449fe7aed1c4c",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Nvidia stock faces 'a lot of headwinds' heading into 2027, tech investor Dan Niles says",
-   "source": "Yahoo Finance",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://finance.yahoo.com/technology/article/nvidia-stock-faces-a-lot-of-headwinds-heading-into-2027-tech-investor-dan-niles-says-165508348.html",
-   "timestamp": "2026-12-21T11:55:08-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Yahoo Finance · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "ce01c30bdc15663e81d144fc981eecd860230152",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Bitmine Crosses 5% of ETH Supply as Price Gains Outpace Its Weekly Buying",
-   "source": "Unchained",
-   "source_id": "yahoo_headlines:BMNR",
-   "url": "https://unchainedcrypto.com/bitmine-crosses-5-of-eth-supply-as-price-gains-outpace-its-weekly-buying/",
-   "timestamp": "2026-12-21T11:45:12-05:00",
-   "tickers": [
-    "BMNR"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Unchained · about BMNR",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "00918bc9040e6463448a724bf9826a98c27f75db",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Bitmine Hits ‘Alchemy Of 5%’ Goal: Tom Lee Claims BMNR Plays ‘An Important Leadership Role’ In Ethereum",
-   "source": "Stocktwits",
-   "source_id": "yahoo_headlines:BMNR",
-   "url": "https://stocktwits.com/news-articles/markets/equity/bitmine-hits-alchemy-of-5-goal-tom-lee-claims-bmnr-plays-an-important-leadership-role-in-ethereum/cNdQfr9RaEP",
-   "timestamp": "2026-12-21T10:25:07-05:00",
-   "tickers": [
-    "BMNR"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Stocktwits · about BMNR",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "65d7989cca31170419a378b4950d5ab3b3e08bfe",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "AI Power Stocks Are Roaring Back. GE Vernova Is Still 30% Off Its High",
-   "source": "24/7 Wall St.",
-   "source_id": "yahoo_headlines:GEV",
-   "url": "https://247wallst.com/investing/2026/12/21/ai-power-stocks-are-roaring-back-ge-vernova-is-still-30-off-its-high/",
-   "timestamp": "2026-12-21T10:23:28-05:00",
-   "tickers": [
-    "GEV"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · 24/7 Wall St. · about GEV",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "d024872e5ff0e2b20f0b7abcf41e1a61bd966c43",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Ways to survive the AI trade in 2027, catalysts to Nvidia rally",
-   "source": "Yahoo Finance Video",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://finance.yahoo.com/video/ways-to-survive-the-ai-trade-in-2027-catalysts-to-nvidia-rally-150432878.html",
-   "timestamp": "2026-12-21T10:04:32-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "71182cfad45222cb8ce50b0ab7fe4b895ba3f885",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Dan Niles is skipping Nvidia for 2027: 'I don't want headwinds'",
-   "source": "Yahoo Finance Video",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://finance.yahoo.com/video/dan-niles-is-skipping-nvidia-for-2027-i-dont-want-headwinds-145758501.html",
-   "timestamp": "2026-12-21T09:57:58-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "9d18fdef4c7f3e44881ef7b6c516ad27e2eaa8d5",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "GE Vernova Signs Agreement to Deploy SF6-Free Technology Across Poland’s Power Grid",
-   "source": "GE Vernova investor relations",
-   "source_id": "ir_gev",
-   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-signs-agreement-deploy-sf6-free-technology-across-polands-power-grid",
-   "timestamp": "2026-12-21T09:57:22-05:00",
-   "tickers": [
-    "GEV"
-   ],
-   "topics": [],
-   "summary": "Tier 1 · issuer press release · GEV · GE Vernova investor relations",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "b0216ee97bf44b4285b37dcc0cbadeeda13d611b",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Six catalysts contributing to Nvidia's latest stock rally",
-   "source": "Yahoo Finance Video",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://finance.yahoo.com/video/six-catalysts-contributing-to-nvidias-latest-stock-rally-144510412.html",
-   "timestamp": "2026-12-21T09:45:10-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "deced6544d936803534a308cd4fdce6ab74c5c8e",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Futures up as Nvidia and Alphabet fuel rally, OpenAI stops training of experimental model",
-   "source": "Yahoo Finance Video",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://finance.yahoo.com/video/futures-up-as-nvidia-and-alphabet-fuel-rally-openai-stops-training-of-experimental-model-143949397.html",
-   "timestamp": "2026-12-21T09:39:49-05:00",
-   "tickers": [
-    "NVDA",
-    "GOOG"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA, GOOG",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "ba3a395dcd973fa711cb47bb1d6df6d70112e709",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Bitmine Hits Goal Of Owning 5% Of Ethereum’s Circulating Supply",
-   "source": "CryptoProwl",
-   "source_id": "yahoo_headlines:BMNR",
-   "url": "https://www.cryptoprowl.com/releases/bitmine-hits-goal-of-owning-5-of-ethereums-circulating-supply-8466",
-   "timestamp": "2026-12-21T09:34:00-05:00",
-   "tickers": [
-    "BMNR"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · CryptoProwl · about BMNR",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "705c6bfd0c58bf7ca12f5ffd025ef955c830be37",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Tom Lee's Bitmine Hits 5% of Ethereum Supply With Latest ETH Purchase",
-   "source": "decrypt",
-   "source_id": "yahoo_headlines:BMNR",
-   "url": "https://decrypt.co/385574/tom-lees-bitmine-hits-5-of-ethereum-supply-with-latest-eth-purchase",
-   "timestamp": "2026-12-21T09:28:41-05:00",
-   "tickers": [
-    "BMNR"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · decrypt · about BMNR",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "006497c26d4c1850ba3fa3f2b5606ace265e29f8",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "BitMine Holds 5% of All Ethereum After Record 17-Month Buying Spree",
-   "source": "BeInCrypto",
-   "source_id": "yahoo_headlines:BMNR",
-   "url": "https://beincrypto.com/bitmine-immersion-5-percent-ethereum-supply/",
-   "timestamp": "2026-12-21T09:23:51-05:00",
-   "tickers": [
-    "BMNR"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · BeInCrypto · about BMNR",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "f06203a141f2a2919374f2b5e06fb6d376f4a38d",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Broadcom stock wavers after report reveals deeper financial ties to OpenAI",
-   "source": "Yahoo Finance",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://finance.yahoo.com/markets/stocks/article/broadcom-stock-wavers-after-report-reveals-deeper-financial-ties-to-openai-140544391.html",
-   "timestamp": "2026-12-21T09:05:44-05:00",
-   "tickers": [
-    "AVGO"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Yahoo Finance · about AVGO",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "e3bd6a6565bd24bc247d6a335b5455431822a628",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Futures rise as Nvidia and Alphabet fuel Tech rally",
-   "source": "Yahoo Finance Video",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://finance.yahoo.com/video/futures-rise-as-nvidia-and-alphabet-fuel-tech-rally-135543929.html",
-   "timestamp": "2026-12-21T08:55:43-05:00",
-   "tickers": [
-    "NVDA",
-    "GOOG"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA, GOOG",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "b304bbe2238f0f9da7c7bb5fa5d417f7b0c5db85",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "8-K filed by BITMINE IMMERSION TECHNOLOGIES, INC.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226057580/form8-k.htm",
-   "timestamp": "2026-12-21T08:45:21-05:00",
-   "tickers": [
-    "BMNR"
-   ],
-   "topics": [],
-   "summary": "EDGAR 8-K · filed 2026-12-21 · 8-K",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "2e3758e7b52829a846fe2df635cf52bdfe24beda",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Nvidia's $952 billion day leads the year that rewrote the record book for one-day stock swings: Chart of the Day",
-   "source": "Yahoo Finance",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://finance.yahoo.com/markets/article/nvidias-952-billion-day-leads-the-year-that-rewrote-the-record-book-for-one-day-stock-swings-chart-of-the-day-133011498.html",
-   "timestamp": "2026-12-21T08:30:11-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Yahoo Finance · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "e902af7df6ea15abdecd4f322c4351551638bbd5",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "GE Vernova Doubled Its Dividend—And That's Not the Only Reason to Be Bullish",
-   "source": "MarketBeat",
-   "source_id": "yahoo_headlines:GEV",
-   "url": "https://www.marketbeat.com/articles/ge-vernova-doubled-its-dividendand-thats-not-the-only-reason-to-be-bullish/",
-   "timestamp": "2026-12-20T09:40:00-05:00",
-   "tickers": [
-    "GEV"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · MarketBeat · about GEV",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "efddda1564647ef3242a17bbfaa4c26bbf62ae7f",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Bitmine Is Down 57% in a Year. Tom Lee Says the Selloff Is “Largely Behind Us.” Time to Load Up?",
-   "source": "TIKR",
-   "source_id": "yahoo_headlines:BMNR",
-   "url": "https://www.tikr.com/blog/bitmine-is-down-60-in-a-year-tom-lee-says-the-selloff-is-largely-behind-us-time-to-load-up?ref=yahoofinance&tlnk=yf-261219-2c7h8wf7",
-   "timestamp": "2026-12-19T16:36:16-05:00",
-   "tickers": [
-    "BMNR"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · TIKR · about BMNR",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "950607ade3fab0645b5050543b2669b08d0b8176",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Nvidia Shock Has Investors Looking At Okta Datadog And MongoDB Stock",
-   "source": "Simply Wall St.",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-shock-investors-looking-okta-071106617.html",
-   "timestamp": "2026-12-19T02:11:06-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Simply Wall St. · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "9d5ef5ad6401146de08ecaecaf9305a03b6a5a33",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "‘Not True’: Elon Musk Shuts Down Report of SpaceX-Broadcom AI Chip Deal",
-   "source": "Benzinga",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://finance.yahoo.com/technology/ai/articles/not-true-elon-musk-shuts-043004049.html",
-   "timestamp": "2026-12-18T23:30:04-05:00",
-   "tickers": [
-    "AVGO"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Benzinga · about AVGO",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "1fdfe121a81010e70cff4e8f221515e850b9eec2",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Alphabet (GOOGL) Is Being Sued By Four States Over Advanced AI Development",
-   "source": "Simply Wall St.",
-   "source_id": "yahoo_headlines:GOOG",
-   "url": "https://finance.yahoo.com/technology/ai/articles/alphabet-googl-being-sued-four-011555996.html",
-   "timestamp": "2026-12-18T20:15:55-05:00",
-   "tickers": [
-    "GOOG"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Simply Wall St. · about GOOG",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "01a9610fc7c6bf4b15546460782bb008c6e49bf7",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Forget Nvidia: SpaceX Has More to Lose From Anthropic’s Possible $17 Billion Chip Borrowing",
-   "source": "TIKR",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://www.tikr.com/blog/forget-nvidia-spacex-has-more-to-lose-from-anthropics-possible-17-billion-chip-borrowing?ref=yahoofinance&tlnk=yf-261218-85x4ccw8",
-   "timestamp": "2026-12-18T17:48:36-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · TIKR · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "dc74d5047ec8f42c70f984db32171890a578b499",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Stock Market Today, Dec. 18: Broadcom Stock Shrugs Off Elon Musk's SpaceX Denial and Micron's Earnings Sell-Off",
-   "source": "Motley Fool",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-broadcom-stock-shrugs-off-elon-musk-s-spacex-denial-and-micron-s-earnings-sell-off/",
-   "timestamp": "2026-12-18T17:23:29-05:00",
-   "tickers": [
-    "AVGO"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Motley Fool · about AVGO",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "078c71db773bc2bbcb7608a5e8788a0a902b24b3",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by EBAY INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1065088/000106508826000265/xslF345X06/form4.xml",
-   "timestamp": "2026-12-18T16:56:29-05:00",
-   "tickers": [
-    "EBAY"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-18 · PRIMARY DOCUMENT",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "e04f318b2453500c209aefdf5032a1081e6bdd39",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by EBAY INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1065088/000106508826000263/xslF345X06/form4.xml",
-   "timestamp": "2026-12-18T16:54:25-05:00",
-   "tickers": [
-    "EBAY"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-18 · PRIMARY DOCUMENT",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "b5c13f5b84a46b327c97047428074819a8adb661",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Nvidia’s Pricing Power Is “Shrinking Before Our Eyes,” Investors Expect. AMD and Broadcom Get the Opening",
-   "source": "TIKR",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://www.tikr.com/blog/nvidias-pricing-power-is-shrinking-before-our-eyes-investors-expect-amd-and-broadcom-get-the-opening?ref=yahoofinance&tlnk=yf-261218-hfph6rrw",
-   "timestamp": "2026-12-18T16:50:22-05:00",
-   "tickers": [
-    "AVGO",
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · TIKR · about AVGO, NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "33d31b8f825e440ad77612ac458e07be656f51ac",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by EBAY INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1065088/000106508826000261/xslF345X06/form4.xml",
-   "timestamp": "2026-12-18T16:49:45-05:00",
-   "tickers": [
-    "EBAY"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-18 · PRIMARY DOCUMENT",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "a9b3775e32cfdc813d96f64b5e82dc9c698c50f3",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Nvidia board talked to administration on Huang return day after removal: NYT",
-   "source": "Yahoo Finance Video",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://finance.yahoo.com/video/nvidia-board-talked-to-administration-on-huang-return-day-after-removal-nyt-213710445.html",
-   "timestamp": "2026-12-18T16:37:10-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Yahoo Finance Video · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "f5b23f9302e51e7ac7234ec575abbb3aecd35d7e",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "8-K filed by DoorDash, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000073/dash-20261215.htm",
-   "timestamp": "2026-12-18T16:27:31-05:00",
-   "tickers": [
-    "DASH"
-   ],
-   "topics": [],
-   "summary": "EDGAR 8-K · filed 2026-12-18 · 8-K",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "55d9272b129906b8159bcbe7059d2fef6e9966a8",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by HONEYWELL INTERNATIONAL INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/773840/000149014626000007/xslF345X06/wk-form4_1797628462.xml",
-   "timestamp": "2026-12-18T16:14:25-05:00",
-   "tickers": [
-    "HON"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-18 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "5077063830a0646a53467cc544f8836a49f9f17a",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "“I’m Taking the Under” on $1.6 Trillion of AI Capex, Says Marathon’s CEO. Nvidia Has the Most to Lose",
-   "source": "TIKR",
-   "source_id": "yahoo_headlines:GOOG",
-   "url": "https://www.tikr.com/blog/im-taking-the-under-on-1-6-trillion-of-ai-capex-says-marathons-ceo-nvidia-has-the-most-to-lose?ref=yahoofinance&tlnk=yf-261218-gwcpcq56",
-   "timestamp": "2026-12-18T16:12:43-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · TIKR · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "17903d470c015e4d85b72117dbde892fdabe84f1",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Broadcom vs. SK hynix: Two AI Powerhouses, but One Looks Like a Bargain for 2027",
-   "source": "Motley Fool",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://www.fool.com/coverage/better-buy/2026/12/18/broadcom-vs-sk-hynix-two-ai-powerhouses-but-one-looks-like-a-bargain-for-2027/",
-   "timestamp": "2026-12-18T15:05:02-05:00",
-   "tickers": [
-    "AVGO"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Motley Fool · about AVGO",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "866bffef6b9cccf3d9486b077cc4cc3e3a9473ea",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "What Explains The Move In Broadcom Stock?",
-   "source": "Trefis",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://www.trefis.com/stock/avgo/articles/636742/what-explains-the-move-in-broadcom-stock/2026-12-18",
-   "timestamp": "2026-12-18T14:50:51-05:00",
-   "tickers": [
-    "AVGO"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Trefis · about AVGO",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "ef7ad72085f0d8ee50a00ccfe215e098224c060a",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by JACK HENRY & ASSOCIATES INC",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/779152/000077915226000143/xslF345X06/wk-form4_1797619069.xml",
-   "timestamp": "2026-12-18T13:37:52-05:00",
-   "tickers": [
-    "JKHY"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-18 · FORM 4",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "f87817428c41c307ff9e49e50cbbdbbbc354b8f3",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Nvidia, AI and Other Tech Stocks Pop as Dow Soars 1,000 Points",
-   "source": "First for Money",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://firstformoney.com/nvidia-ai-and-other-tech-stocks-pop-as-dow-soars-1000-points/",
-   "timestamp": "2026-12-18T13:29:28-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · First for Money · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "0381d03e949ca92ce02bdefddf515c5a1112dff8",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Nvidia “Has Now Been Removed From the Broader Semi-Trade,” per Ted Mortonson. Its Troubles Won’t Sink Broadcom and AMD",
-   "source": "TIKR",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://www.tikr.com/blog/nvidia-has-now-been-removed-from-the-broader-semi-trade-per-ted-mortonson-its-troubles-wont-sink-broadcom-and-amd?ref=yahoofinance&tlnk=yf-261218-23m64ffg",
-   "timestamp": "2026-12-18T13:25:00-05:00",
-   "tickers": [
-    "AVGO",
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · TIKR · about AVGO, NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "7f1627cff308ecfc67be942c11762d1afe623bbf",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Nvidia CEO Jensen Huang Has Had 3 Congressional Hearings in December. Here's What Investors Should Know.",
-   "source": "Motley Fool",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://www.fool.com/investing/2026/12/18/nvidia-ceo-jensen-huang-congressional-hearings-december-what-investors-should-know/",
-   "timestamp": "2026-12-18T13:21:02-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Motley Fool · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "8954c5fdb2a3726271d8df455522635b5ac0f72b",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Broadcom CEO Delivers Fresh Challenge to Nvidia as Custom AI Chips Gain Ground",
-   "source": "GuruFocus.com",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-ceo-delivers-fresh-challenge-181656356.html",
-   "timestamp": "2026-12-18T13:16:56-05:00",
-   "tickers": [
-    "AVGO",
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · GuruFocus.com · about AVGO, NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "8de3c4f4467c2bdf2fdcfde5270910e106a001e6",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Letter raises questions about when Nvidia board decided to bring back Jensen Huang as CEO: Report",
-   "source": "Yahoo Finance",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://finance.yahoo.com/technology/article/letter-raises-questions-about-when-nvidia-board-decided-to-bring-back-jensen-huang-as-ceo-report-181307711.html",
-   "timestamp": "2026-12-18T13:13:07-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Yahoo Finance · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "51064d60c21f3c7f8ea4280ad1e1e8c7d415e2dc",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Letter raises questions about when Nvidia board decided to bring back Jensen Huang as CEO",
-   "source": "Yahoo Finance",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://finance.yahoo.com/technology/article/letter-raises-questions-about-when-nvidia-board-decided-to-bring-back-jensen-huang-as-ceo-215251935.html",
-   "timestamp": "2026-12-18T13:13:07-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Yahoo Finance · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "eb98f9cbc385accdbe3da044b60e485115d2900d",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Broadcom (AVGO) Stock May Be 28% Below Fair Value After Raised AI Outlook",
-   "source": "Simply Wall St.",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-stock-may-28-180933185.html",
-   "timestamp": "2026-12-18T13:09:33-05:00",
-   "tickers": [
-    "AVGO"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Simply Wall St. · about AVGO",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "3cc496164aad69b35ac15fb9b68cac30729341be",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Reddit (RDDT) Valuation Back In Focus As Google Data Deal Nears Final 120 Days",
-   "source": "Simply Wall St.",
-   "source_id": "yahoo_headlines:GOOG",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/reddit-rddt-valuation-back-focus-180823755.html",
-   "timestamp": "2026-12-18T13:08:23-05:00",
-   "tickers": [
-    "GOOG"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Simply Wall St. · about GOOG",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "c40b8df415d250b83658cf1319e39c181a2087b9",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Google reverses major AI policy in $1 billion settlement",
-   "source": "TheStreet",
-   "source_id": "yahoo_headlines:GOOG",
-   "url": "https://www.thestreet.com/latest-news/google-reverses-major-ai-policy-in-1-billion-settlement",
-   "timestamp": "2026-12-18T12:33:00-05:00",
-   "tickers": [
-    "GOOG"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · TheStreet · about GOOG",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "83fe1e57b49fc38d70748eecb2620e673a7b30cf",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Opinion: Consumers “Are the Winners of AI,” Not Shareholders, per Scott Galloway. So Where Does That Leave Microsoft and Alphabet?",
-   "source": "TIKR",
-   "source_id": "yahoo_headlines:GOOG",
-   "url": "https://www.tikr.com/blog/opinion-consumers-are-the-winners-of-ai-not-shareholders-per-scott-galloway-so-where-does-that-leave-microsoft-and-alphabet?ref=yahoofinance&tlnk=yf-261218-47fqhghx",
-   "timestamp": "2026-12-18T12:25:49-05:00",
-   "tickers": [
-    "GOOG",
-    "MSFT"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · TIKR · about GOOG, MSFT",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "160b3cf665aa54cf6c71fc1c6165845a507ba270",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Google Launches Gemini Helium As A Lower-Cost AI Model Amid Pricing War With OpenAI, Anthropic",
-   "source": "Stocktwits",
-   "source_id": "yahoo_headlines:GOOG",
-   "url": "https://stocktwits.com/news-articles/markets/equity/google-launches-gemini-helium-as-a-lower-cost-ai-model-amid-pricing-war-with-open-ai-anthropic/cNdduIkRa5k",
-   "timestamp": "2026-12-18T12:12:53-05:00",
-   "tickers": [
-    "GOOG"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Stocktwits · about GOOG",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "bb61dbc1c972337be58c55b08939830979c66592",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Elon Musk Says “Not True” on SpaceX AI Chip Deal With Broadcom. Wall Street Has Good Reason to Think Otherwise.",
-   "source": "24/7 Wall St.",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://247wallst.com/investing/2026/12/18/elon-musk-says-not-true-on-spacex-ai-chip-deal-with-broadcom-wall-street-has-good-reason-to-think-otherwise/",
-   "timestamp": "2026-12-18T11:37:31-05:00",
-   "tickers": [
-    "AVGO"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · 24/7 Wall St. · about AVGO",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "d5d572e570280556ab12099863cec38f26d97e7f",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Bowman, Opening Remarks",
-   "source": "Federal Reserve speech",
-   "source_id": "fed_speeches",
-   "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261218a.htm",
-   "timestamp": "2026-12-18T11:00:00-05:00",
-   "tickers": [],
-   "topics": [],
-   "summary": "Tier 1 · Federal Reserve speech · Speech · topics: none",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "fc29b1fbfa9ebedc7147c71f9bed598c970e267e",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Google rolls out a faster, cheaper Gemini model as the AI race shifts to price",
-   "source": "Yahoo Finance",
-   "source_id": "yahoo_headlines:GOOG",
-   "url": "https://finance.yahoo.com/technology/article/google-rolls-out-a-faster-cheaper-gemini-model-as-the-ai-race-shifts-to-price-160000046.html",
-   "timestamp": "2026-12-18T11:00:00-05:00",
-   "tickers": [
-    "GOOG"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Yahoo Finance · about GOOG",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "009f6428e4fbaf0834ea23e59e6a0a2586ab3bee",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Nvidia reportedly upping chip compliance controls amid smuggling scandal",
-   "source": "Yahoo Finance",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://finance.yahoo.com/technology/article/nvidia-reportedly-upping-chip-compliance-controls-amid-smuggling-scandal-152203156.html",
-   "timestamp": "2026-12-18T10:22:03-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Yahoo Finance · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "c438612496a87fd0bad81da01534f30dc4d48e79",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "GE Vernova, GE Aerospace, and GE HealthCare: One Spinoff Left the Others Behind",
-   "source": "24/7 Wall St.",
-   "source_id": "yahoo_headlines:GEV",
-   "url": "https://247wallst.com/investing/2026/12/18/ge-vernova-ge-aerospace-and-ge-healthcare-one-spinoff-left-the-others-behind/",
-   "timestamp": "2026-12-18T10:10:34-05:00",
-   "tickers": [
-    "GEV"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · 24/7 Wall St. · about GEV",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "52fa6255a4309cd83a4f27e67484ad7d273785ff",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Bull of the Day: GE Vernova (GEV)",
-   "source": "Zacks",
-   "source_id": "yahoo_headlines:GEV",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/bull-day-ge-vernova-gev-145500306.html",
-   "timestamp": "2026-12-18T09:55:00-05:00",
-   "tickers": [
-    "GEV"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Zacks · about GEV",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "81161b3935fec18e6f527599c75ea638ca97a12f",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Micron's disappointing guidance drags down Nvidia, Sandisk, and other chip stocks",
-   "source": "Yahoo Finance",
-   "source_id": "yahoo_headlines:NVDA",
-   "url": "https://finance.yahoo.com/markets/article/nvidia-leads-chip-stocks-lower-as-micron-guidance-dissapoints-135518820.html",
-   "timestamp": "2026-12-18T08:55:18-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Yahoo Finance · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "33f6f57183e842ec0712e457c62aef906acdcf5e",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "GE Vernova Has Tumbled Since June: Why Bank of America Still Sees 63% Upside",
-   "source": "TIKR",
-   "source_id": "yahoo_headlines:GEV",
-   "url": "https://www.tikr.com/blog/ge-vernova-stock-bank-of-america-1310-price-target?ref=yahoofinance&tlnk=yf-261218-x2xfhvv5",
-   "timestamp": "2026-12-18T08:08:40-05:00",
-   "tickers": [
-    "GEV"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · TIKR · about GEV",
-   "disclosure_lag_label": null
   }
  ],
  "per_name": {
   "GEV": [
-   "322ec4874325d5af5733fae0f2cd1452d8f4f8b8",
-   "cff88801c197e1534681935845711aa8ccbe15ae",
-   "a26ecb4015b06cabf5e458a11fa3f7ee859545a4",
-   "020a2649328afba686c3f479155a40bbee17179b",
-   "dc729fc12c37faa3f6977769d30a140ede65e471"
+   "2adb56fdfb28124a5ce861357317cad13e735277",
+   "28501c830d2203e1ce7fa1e54b5a8feb77c911ff",
+   "6e6f860f121c9f1520c403c76c3303b49dfb6712",
+   "40dcc72dc844b4ca8803c94d9d2da848cdbbc8a8",
+   "9533cc7df668c7eda3a6e9cd0ba998eede01e620"
   ],
   "NVDA": [
-   "d1c3c7af492fafaa40d468d3d7b5ebe46ea0d6f4",
-   "df00b1ae3667081f559772878068707446a8b3b4",
-   "bf8b066e77b4eaf45f497193db661795b968db96",
-   "fc3ac024d56f950f0b759a6f47bace041836bcd6",
-   "3615580ee3d51704e23940186d6ec9cda586b43e"
+   "2c93c8328fdf5aaba70bb39f780e0b75ea2a50b6",
+   "d4cf92351bf22e8f274406e85a6c7dfa90ab6e9b",
+   "53cf1c8249e2f58cd2a91e99fb6a2f3fd3ee948c",
+   "6d78f3b9b6ff440d20b6e675102a8432b157859f",
+   "cdd81628e144754ae2eaae5b09be80ba27738f64"
   ],
   "AVGO": [
-   "3615580ee3d51704e23940186d6ec9cda586b43e",
-   "f9953afab9085320152866b9e0fe1211f67045e6",
-   "2a725111be6284333e0e6d3f005968c5dd18ddd1",
-   "9d0bf2134503415a27c80acdd02da4f0a1b4252a",
-   "74a86aa7eb7e12589a6a0db48ae41f3dae03a9ae"
+   "8dbef191ebee9f37645414d0155e09bca6de4814",
+   "a1fc8e9dc1d9c69d95bd67910e21611812c0ae8b",
+   "a9d862c6b483254f68afb8377641104729c5dfbb",
+   "6d78f3b9b6ff440d20b6e675102a8432b157859f",
+   "3615580ee3d51704e23940186d6ec9cda586b43e"
   ],
   "GOOG": [
+   "68bb7f35d356df74ec353cbf077c8942d7f5a776",
    "df00b1ae3667081f559772878068707446a8b3b4",
    "9e18f24644b1182456aaee06f5f531cdb25869b8",
    "299b7029786f560d572456d29141f32f8f8ac3bc",
-   "c67b714466d76721d5032c03c3a4b9b9f753ea2e",
-   "8c45677a5ea180ff37138ec7121a3d5960d87715"
+   "c67b714466d76721d5032c03c3a4b9b9f753ea2e"
   ],
   "BMNR": [
-   "7d1ddda11d31ca08ea48b1aed206696a9b2cdfd4",
-   "6b682cead0672e281785a1fc0bc301b1bbb874a9",
-   "d767ef9f6e2b64b0c51ab663238d2223a2e9781d",
-   "656acf218a170f6ed0d99238450f2f25e5bb19d2",
-   "f5257bb448ca3563f88820c8ff37c2b4c374d795"
+   "3d9a2a46cab39b115da53d33c477e0293e40ad55",
+   "d01d7399c0801329b05fe0be33a26501119c9945",
+   "b619811fcdc1d05cfbf4829f02a1c321109786c1",
+   "47da20d37c69896c9e33f984869ae489356d2178",
+   "e341ec5c507783abdcb4dc6b119bf44ea4a17c03"
   ]
  },
  "last24h": [
-  "d1c3c7af492fafaa40d468d3d7b5ebe46ea0d6f4",
-  "df00b1ae3667081f559772878068707446a8b3b4",
-  "bf8b066e77b4eaf45f497193db661795b968db96",
-  "fc3ac024d56f950f0b759a6f47bace041836bcd6",
-  "3615580ee3d51704e23940186d6ec9cda586b43e",
-  "9e18f24644b1182456aaee06f5f531cdb25869b8",
-  "299b7029786f560d572456d29141f32f8f8ac3bc",
-  "7d1ddda11d31ca08ea48b1aed206696a9b2cdfd4",
-  "f9953afab9085320152866b9e0fe1211f67045e6",
-  "8553bd69d08904890ce162527ea6b093b60895a6",
-  "6b682cead0672e281785a1fc0bc301b1bbb874a9",
-  "c67b714466d76721d5032c03c3a4b9b9f753ea2e",
-  "8c45677a5ea180ff37138ec7121a3d5960d87715",
-  "2a725111be6284333e0e6d3f005968c5dd18ddd1",
-  "28212a61e1a51cd78fba4935d4ca95daf88fb5e7",
-  "751b76584cfe0b712b19e1f2c058627cb281910b",
-  "3db24627e9b083ed8bd40bc7caadf44c7baca832",
-  "c345966a771bd4f2cf18fc726fc9a4dcca6b481e",
-  "f8446ad77d4022776edb9ca5356280ba60201a41",
-  "da57fcfd7ecf03b8a9d7ba8ad4b568d26f76a5b6",
-  "9d0bf2134503415a27c80acdd02da4f0a1b4252a",
-  "74a86aa7eb7e12589a6a0db48ae41f3dae03a9ae",
-  "4d1b14266ebf78125a6b6c062e4b3886354cf15f",
-  "715b97aec4cfa77150d184e7e515a96b15c3280e",
-  "8e2f9cffe4c1ba471e38fb2ed4c1a489fbd5880a",
-  "c024211f89d4cee357119b95ba211bf09d54538b",
-  "1d529eacd3b1699018f6350eece015d318c603ee",
-  "2424f952a5c4949f9e6fb28aa5c93eb5670f20c7",
-  "322ec4874325d5af5733fae0f2cd1452d8f4f8b8",
-  "cff88801c197e1534681935845711aa8ccbe15ae",
-  "0cfe00b71e7ae8292ff36e6d3e30f70b952e07eb",
-  "aba7de9817a5519886015300db720a96cb6c8e60",
-  "348d80e0ccf83fc346d41edfb86bf1c96705aa4d",
-  "fccdab9302ba63d291fa51202fe03ca43eddb848"
+  "a31289d0b730c2460a385c32c10006f204f99659",
+  "2c93c8328fdf5aaba70bb39f780e0b75ea2a50b6",
+  "d4cf92351bf22e8f274406e85a6c7dfa90ab6e9b",
+  "ec8a927221dd5ed35b04163843623d35a18c1c0a",
+  "b619811fcdc1d05cfbf4829f02a1c321109786c1",
+  "5b834063e909716a40c5e7be83baa81be47507e8",
+  "53cf1c8249e2f58cd2a91e99fb6a2f3fd3ee948c",
+  "68bb7f35d356df74ec353cbf077c8942d7f5a776",
+  "8dbef191ebee9f37645414d0155e09bca6de4814",
+  "a1fc8e9dc1d9c69d95bd67910e21611812c0ae8b",
+  "a9d862c6b483254f68afb8377641104729c5dfbb",
+  "6d78f3b9b6ff440d20b6e675102a8432b157859f",
+  "2adb56fdfb28124a5ce861357317cad13e735277",
+  "cdd81628e144754ae2eaae5b09be80ba27738f64",
+  "7aebd4fad3c6c455d85ef4bbc05ec189bec5114e",
+  "bde33c3fed732c5965d54b851c4b16829fb07820",
+  "934f525489906450ac5fd83d6f023b0af7873261",
+  "28501c830d2203e1ce7fa1e54b5a8feb77c911ff",
+  "3d9a2a46cab39b115da53d33c477e0293e40ad55",
+  "6e6f860f121c9f1520c403c76c3303b49dfb6712",
+  "d01d7399c0801329b05fe0be33a26501119c9945",
+  "40dcc72dc844b4ca8803c94d9d2da848cdbbc8a8",
+  "9533cc7df668c7eda3a6e9cd0ba998eede01e620",
+  "571dfe1fe5bd994ae626a162b58e592f06bb6c48"
  ]
 }
