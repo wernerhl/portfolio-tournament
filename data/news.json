@@ -1,7 +1,7 @@
 {
  "cadence": "intraday",
  "as_of": "2026-12-28",
- "fetched_at": "2026-12-28T18:40:06-05:00",
+ "fetched_at": "2026-12-28T23:27:02-05:00",
  "window_hours": 24,
  "stored_days": 7,
  "rule": "primary sources first: Tier 1 = the issuer's own release (Fed, BEA, BLS, Census, DOL, SEC EDGAR filings, company investor relations); Tier 2 = secondary headline feeds, labeled; bodies never stored; summaries system-written",
@@ -15,45 +15,45 @@
   ],
   "top40": [
    "APA",
-   "ADBE",
    "ADSK",
+   "ADBE",
    "NEM",
-   "IT",
    "CF",
-   "GEV",
+   "IT",
    "AMP",
-   "INTU",
-   "EXPE",
-   "ESTC",
-   "HAS",
-   "NOC",
    "WDAY",
+   "EXPE",
    "OXY",
-   "AON",
-   "BMY",
-   "RJF",
-   "BX",
-   "EOG",
-   "AXP",
-   "HSY",
-   "HIG",
-   "LMT",
-   "EXE",
-   "PAYX",
-   "PFG",
+   "NOC",
+   "HAS",
+   "HON",
+   "GEV",
    "GOOG",
-   "JKHY",
-   "COP",
-   "FANG",
-   "META",
-   "EQT",
-   "CEG",
-   "TPR",
-   "EBAY",
-   "FDS",
-   "SCHW",
+   "BX",
+   "RJF",
    "ZTS",
-   "MMM"
+   "BMY",
+   "ESTC",
+   "AON",
+   "EOG",
+   "DASH",
+   "AXP",
+   "HIG",
+   "EXE",
+   "FANG",
+   "MCO",
+   "PFG",
+   "AAPL",
+   "INTU",
+   "META",
+   "JKHY",
+   "CEG",
+   "LMT",
+   "EQT",
+   "MSFT",
+   "COP",
+   "SCHW",
+   "HSY"
   ]
  },
  "sources_status": {
@@ -64,7 +64,7 @@
   "bls_release_day": "ok n=0 (constructed 0)",
   "census": "ok n=2 (parsed 18)",
   "dol": "ok n=1 (parsed 10)",
-  "edgar": "ok n=46 (parsed 43 names)",
+  "edgar": "ok n=42 (parsed 43 names)",
   "ir_avgo": "failed: HTTPError: HTTP Error 403: Forbidden",
   "ir_nvda": "ok n=0 (parsed 20)",
   "ir_gev": "ok n=0 (parsed 20)",
@@ -74,24 +74,40 @@
   "ir_anet": "skipped: blocked: 403 to automated clients (checked 2026-09-30)",
   "yahoo_headlines:GEV": "ok n=6 (parsed 10)",
   "yahoo_headlines:NVDA": "ok n=5 (parsed 10)",
-  "yahoo_headlines:AVGO": "ok n=4 (parsed 10)",
-  "yahoo_headlines:GOOG": "ok n=1 (parsed 10)",
+  "yahoo_headlines:AVGO": "ok n=6 (parsed 10)",
+  "yahoo_headlines:GOOG": "ok n=3 (parsed 10)",
   "yahoo_headlines:BMNR": "ok n=9 (parsed 10)"
  },
  "excluded": {
   "vocabulary_rule": 0,
   "directive_rule": 0,
-  "irrelevant": 34,
-  "out_of_window": 29907,
+  "irrelevant": 30,
+  "out_of_window": 29930,
   "unparseable": 0
  },
  "counts": {
   "items": 173,
-  "tier1": 53,
-  "tier2": 120,
-  "last24h": 24
+  "tier1": 52,
+  "tier2": 121,
+  "last24h": 27
  },
  "items": [
+  {
+   "id": "5b31ab49b1456577e8c0e950c593e38ec4a494ab",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Alphabet’s Waymo Robotaxis Get Green Light In Pennsylvania Ahead Of Tesla Or Zoox",
+   "source": "Stocktwits",
+   "source_id": "yahoo_headlines:GOOG",
+   "url": "https://stocktwits.com/news-articles/markets/equity/alphabet-s-waymo-robotaxis-get-green-light-in-pennsylvania-ahead-of-tesla-or-zoox/cNdwBv4Raaj",
+   "timestamp": "2026-12-28T19:23:21-05:00",
+   "tickers": [
+    "GOOG"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Stocktwits · about GOOG",
+   "disclosure_lag_label": null
+  },
   {
    "id": "a31289d0b730c2460a385c32c10006f204f99659",
    "tier": 1,
@@ -173,6 +189,38 @@
    "disclosure_lag_label": null
   },
   {
+   "id": "51094d6c77db4e5c89baabb673c2a72e7883c036",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Apple Stock (AAPL): A Premium Business Worth a Premium Price",
+   "source": "TipRanks",
+   "source_id": "yahoo_headlines:GOOG",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/apple-stock-aapl-premium-business-204900254.html",
+   "timestamp": "2026-12-28T15:49:00-05:00",
+   "tickers": [
+    "AAPL"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · TipRanks · about AAPL",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "ffbda0146288a5e5c4c699e534ce7a0059841965",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Dear Broadcom Stock Fans, Mark Your Calendars for January 1",
+   "source": "Barchart",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://www.barchart.com/story/news/9457541/dear-broadcom-stock-fans-mark-your-calendars-for-january-1",
+   "timestamp": "2026-12-28T15:44:51-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Barchart · about AVGO",
+   "disclosure_lag_label": null
+  },
+  {
    "id": "68bb7f35d356df74ec353cbf077c8942d7f5a776",
    "tier": 2,
    "tier_label": "secondary",
@@ -202,6 +250,22 @@
    ],
    "topics": [],
    "summary": "Tier 2 headline · Simply Wall St. · about AVGO",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "2a2ff7675235f7d8644df749ef815e4ed8a856e3",
+   "tier": 2,
+   "tier_label": "secondary",
+   "headline": "Broadcom Stock Is Soaring. Here’s How High It Can Go in 2027.",
+   "source": "Barchart",
+   "source_id": "yahoo_headlines:AVGO",
+   "url": "https://www.barchart.com/story/news/9456811/broadcom-stock-is-soaring-heres-how-high-it-can-go-in-2027",
+   "timestamp": "2026-12-28T14:17:02-05:00",
+   "tickers": [
+    "AVGO"
+   ],
+   "topics": [],
+   "summary": "Tier 2 headline · Barchart · about AVGO",
    "disclosure_lag_label": null
   },
   {
@@ -1360,6 +1424,22 @@
    "timestamp": "2026-12-23T18:33:59-05:00",
    "tickers": [
     "AVGO"
+   ],
+   "topics": [],
+   "summary": "EDGAR 4 · filed 2026-12-23 · FORM 4",
+   "disclosure_lag_label": null
+  },
+  {
+   "id": "b18df024af2f146b629f108139fed83f5b67b8b5",
+   "tier": 1,
+   "tier_label": "primary",
+   "headline": "Form 4 filed by Apple Inc.",
+   "source": "SEC EDGAR filing",
+   "source_id": "edgar",
+   "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126049485/xslF345X06/form4.xml",
+   "timestamp": "2026-12-23T18:31:00-05:00",
+   "tickers": [
+    "AAPL"
    ],
    "topics": [],
    "summary": "EDGAR 4 · filed 2026-12-23 · FORM 4",
@@ -2793,87 +2873,6 @@
    "topics": [],
    "summary": "Tier 2 headline · Cryptonews · about BMNR",
    "disclosure_lag_label": null
-  },
-  {
-   "id": "4644448881756863197235fc25ef5c874f93ff3b",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Trump Says Alabama, Louisiana and West Virginia “Want Your Business, Now.” Can Red States Keep Nvidia’s Buyers Building?",
-   "source": "TIKR",
-   "source_id": "yahoo_headlines:GEV",
-   "url": "https://www.tikr.com/blog/trump-says-alabama-louisiana-and-west-virginia-want-your-business-now-can-red-states-keep-nvidias-buyers-building?ref=yahoofinance&tlnk=yf-261222-fwgffmp5",
-   "timestamp": "2026-12-21T23:12:52-05:00",
-   "tickers": [
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · TIKR · about NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "80aa03924c048faf8482be38e151b04304c4b34e",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Broadcom To Lead The Next Big Wave Of AI Chips After Nvidia, Says Morningstar — Here Are 4 Other Stock Picks For 2027",
-   "source": "Stocktwits",
-   "source_id": "yahoo_headlines:AVGO",
-   "url": "https://stocktwits.com/news-articles/markets/equity/2027-stocks-to-watch-avgo-lhx-clx-lpla-dvn-morningstar/cNdWCu6RaEo",
-   "timestamp": "2026-12-21T21:15:43-05:00",
-   "tickers": [
-    "AVGO",
-    "NVDA"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Stocktwits · about AVGO, NVDA",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "8023c7a8598f393644fbafe42f13eb80d4750200",
-   "tier": 2,
-   "tier_label": "secondary",
-   "headline": "Is Alphabet Stock a Buy After Google's Gemini Tied Claude Opus on an AI Test at About a Third of the Cost?",
-   "source": "Motley Fool",
-   "source_id": "yahoo_headlines:GOOG",
-   "url": "https://www.fool.com/investing/2026/12/21/is-alphabet-stock-a-buy-after-google-s-gemini-tied-claude-opus-on-an-ai-test-at-about-a-third-of-the-cost/",
-   "timestamp": "2026-12-21T20:43:02-05:00",
-   "tickers": [
-    "GOOG"
-   ],
-   "topics": [],
-   "summary": "Tier 2 headline · Motley Fool · about GOOG",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "5f9ab0575110a3b5ef2fb80dc988d37960c7a63a",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "8-K filed by SMITH A O CORP",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/91142/000009114226000111/aos-20261221.htm",
-   "timestamp": "2026-12-21T19:48:31-05:00",
-   "tickers": [
-    "AOS"
-   ],
-   "topics": [],
-   "summary": "EDGAR 8-K · filed 2026-12-22 · 8-K",
-   "disclosure_lag_label": null
-  },
-  {
-   "id": "6889bfac004147d76bb19cb2b072d166809a9e79",
-   "tier": 1,
-   "tier_label": "primary",
-   "headline": "Form 4 filed by Workday, Inc.",
-   "source": "SEC EDGAR filing",
-   "source_id": "edgar",
-   "url": "https://www.sec.gov/Archives/edgar/data/1327811/000093807126000077/xslF345X06/wk-form4_1797898653.xml",
-   "timestamp": "2026-12-21T19:17:36-05:00",
-   "tickers": [
-    "WDAY"
-   ],
-   "topics": [],
-   "summary": "EDGAR 4 · filed 2026-12-21 · FORM 4",
-   "disclosure_lag_label": null
   }
  ],
  "per_name": {
@@ -2892,18 +2891,18 @@
    "cdd81628e144754ae2eaae5b09be80ba27738f64"
   ],
   "AVGO": [
+   "ffbda0146288a5e5c4c699e534ce7a0059841965",
    "8dbef191ebee9f37645414d0155e09bca6de4814",
+   "2a2ff7675235f7d8644df749ef815e4ed8a856e3",
    "a1fc8e9dc1d9c69d95bd67910e21611812c0ae8b",
-   "a9d862c6b483254f68afb8377641104729c5dfbb",
-   "6d78f3b9b6ff440d20b6e675102a8432b157859f",
-   "3615580ee3d51704e23940186d6ec9cda586b43e"
+   "a9d862c6b483254f68afb8377641104729c5dfbb"
   ],
   "GOOG": [
+   "5b31ab49b1456577e8c0e950c593e38ec4a494ab",
    "68bb7f35d356df74ec353cbf077c8942d7f5a776",
    "df00b1ae3667081f559772878068707446a8b3b4",
    "9e18f24644b1182456aaee06f5f531cdb25869b8",
-   "299b7029786f560d572456d29141f32f8f8ac3bc",
-   "c67b714466d76721d5032c03c3a4b9b9f753ea2e"
+   "299b7029786f560d572456d29141f32f8f8ac3bc"
   ],
   "BMNR": [
    "3d9a2a46cab39b115da53d33c477e0293e40ad55",
@@ -2920,9 +2919,13 @@
   "ec8a927221dd5ed35b04163843623d35a18c1c0a",
   "b619811fcdc1d05cfbf4829f02a1c321109786c1",
   "5b834063e909716a40c5e7be83baa81be47507e8",
+  "5b31ab49b1456577e8c0e950c593e38ec4a494ab",
   "53cf1c8249e2f58cd2a91e99fb6a2f3fd3ee948c",
+  "51094d6c77db4e5c89baabb673c2a72e7883c036",
+  "ffbda0146288a5e5c4c699e534ce7a0059841965",
   "68bb7f35d356df74ec353cbf077c8942d7f5a776",
   "8dbef191ebee9f37645414d0155e09bca6de4814",
+  "2a2ff7675235f7d8644df749ef815e4ed8a856e3",
   "a1fc8e9dc1d9c69d95bd67910e21611812c0ae8b",
   "a9d862c6b483254f68afb8377641104729c5dfbb",
   "6d78f3b9b6ff440d20b6e675102a8432b157859f",
@@ -2936,7 +2939,6 @@
   "6e6f860f121c9f1520c403c76c3303b49dfb6712",
   "d01d7399c0801329b05fe0be33a26501119c9945",
   "40dcc72dc844b4ca8803c94d9d2da848cdbbc8a8",
-  "9533cc7df668c7eda3a6e9cd0ba998eede01e620",
-  "571dfe1fe5bd994ae626a162b58e592f06bb6c48"
+  "9533cc7df668c7eda3a6e9cd0ba998eede01e620"
  ]
 }
