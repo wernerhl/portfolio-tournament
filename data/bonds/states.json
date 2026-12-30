@@ -1,12 +1,12 @@
 {
-  "cadence": "daily",
-  "mode": "close",
-  "intraday": false,
-  "intraday_as_of": null,
-  "intraday_note": null,
+  "cadence": "intraday",
+  "mode": "intraday",
+  "intraday": true,
+  "intraday_as_of": "2026-12-30T15:33:18-05:00",
+  "intraday_note": "intraday: the book-integration figures (NAV, the conditional message, the whole-portfolio stress) are on the live tape; the curve, credit and breakeven states are the daily FRED vintage and do not move intraday",
   "session_date": "2026-12-29",
   "as_of": "2026-12-30",
-  "computed_at": "2026-12-30T11:24:45+00:00",
+  "computed_at": "2026-12-30T15:33:18-05:00",
   "vintage": {
     "store": "revised (as-published latest; point-in-time overlay rebuilds on the vintage workflow)",
     "fred_through": "2026-12-29",
@@ -348,7 +348,7 @@
           "ticker": "SHY",
           "asset_class": "treasury",
           "role": "1-3y Treasury",
-          "correlation_to_book": -0.295,
+          "correlation_to_book": -0.2953,
           "curve_implied_yield_pct": 4.839,
           "real_yield_pct": null,
           "pickup_bp": 33.9,
@@ -362,7 +362,7 @@
           "ticker": "TIP",
           "asset_class": "tips",
           "role": "TIPS (inflation-linked Treasury)",
-          "correlation_to_book": -0.2945,
+          "correlation_to_book": -0.2948,
           "curve_implied_yield_pct": null,
           "real_yield_pct": 2.77,
           "pickup_bp": null,
@@ -376,7 +376,7 @@
           "ticker": "IEF",
           "asset_class": "treasury",
           "role": "7-10y Treasury",
-          "correlation_to_book": -0.2842,
+          "correlation_to_book": -0.2845,
           "curve_implied_yield_pct": 4.987,
           "real_yield_pct": null,
           "pickup_bp": 48.7,
@@ -390,7 +390,7 @@
           "ticker": "GOVT",
           "asset_class": "treasury",
           "role": "broad Treasury",
-          "correlation_to_book": -0.2803,
+          "correlation_to_book": -0.2806,
           "curve_implied_yield_pct": 4.952,
           "real_yield_pct": null,
           "pickup_bp": 45.2,
@@ -418,7 +418,7 @@
           "ticker": "BND",
           "asset_class": "aggregate",
           "role": "US aggregate",
-          "correlation_to_book": -0.2294,
+          "correlation_to_book": -0.2296,
           "curve_implied_yield_pct": null,
           "real_yield_pct": null,
           "pickup_bp": null,
@@ -432,7 +432,7 @@
           "ticker": "SHV",
           "asset_class": "bills",
           "role": "0-1y Treasury bills (cash proxy)",
-          "correlation_to_book": -0.2217,
+          "correlation_to_book": -0.2219,
           "curve_implied_yield_pct": 4.513,
           "real_yield_pct": null,
           "pickup_bp": 1.3,
@@ -446,7 +446,7 @@
           "ticker": "TLT",
           "asset_class": "treasury",
           "role": "20y+ Treasury",
-          "correlation_to_book": -0.2207,
+          "correlation_to_book": -0.221,
           "curve_implied_yield_pct": 5.452,
           "real_yield_pct": null,
           "pickup_bp": 95.2,
@@ -460,7 +460,7 @@
           "ticker": "AGG",
           "asset_class": "aggregate",
           "role": "US aggregate",
-          "correlation_to_book": -0.1904,
+          "correlation_to_book": -0.1907,
           "curve_implied_yield_pct": null,
           "real_yield_pct": null,
           "pickup_bp": null,
@@ -474,7 +474,7 @@
           "ticker": "MBB",
           "asset_class": "agency_mbs",
           "role": "agency mortgage-backed",
-          "correlation_to_book": -0.1733,
+          "correlation_to_book": -0.1735,
           "curve_implied_yield_pct": null,
           "real_yield_pct": null,
           "pickup_bp": null,
@@ -488,7 +488,7 @@
           "ticker": "VCIT",
           "asset_class": "ig_credit",
           "role": "intermediate investment-grade corporate",
-          "correlation_to_book": -0.1454,
+          "correlation_to_book": -0.1455,
           "curve_implied_yield_pct": 6.11,
           "real_yield_pct": null,
           "pickup_bp": 161.0,
@@ -502,7 +502,7 @@
           "ticker": "MUB",
           "asset_class": "municipal",
           "role": "municipal (tax-exempt)",
-          "correlation_to_book": -0.0741,
+          "correlation_to_book": -0.0745,
           "curve_implied_yield_pct": null,
           "real_yield_pct": null,
           "pickup_bp": null,
@@ -516,7 +516,7 @@
           "ticker": "LQD",
           "asset_class": "ig_credit",
           "role": "broad investment-grade corporate",
-          "correlation_to_book": -0.0459,
+          "correlation_to_book": -0.0461,
           "curve_implied_yield_pct": 6.283,
           "real_yield_pct": null,
           "pickup_bp": 178.3,
@@ -530,7 +530,7 @@
           "ticker": "EMB",
           "asset_class": "em_sovereign",
           "role": "emerging-market USD sovereign",
-          "correlation_to_book": 0.2885,
+          "correlation_to_book": 0.2882,
           "curve_implied_yield_pct": null,
           "real_yield_pct": null,
           "pickup_bp": null,
@@ -586,7 +586,7 @@
           "ticker": "BKLN",
           "asset_class": "bank_loans",
           "role": "senior bank loans (floating rate)",
-          "correlation_to_book": 0.5448,
+          "correlation_to_book": 0.5445,
           "curve_implied_yield_pct": null,
           "real_yield_pct": null,
           "pickup_bp": null,
@@ -602,30 +602,30 @@
       "fires": false,
       "top_name": {
         "ticker": "GEV",
-        "risk_share": 0.312677,
-        "share_nav": 0.092335
+        "risk_share": 0.315355,
+        "share_nav": 0.092071
       },
       "threshold": 0.4,
-      "book_vol_with_cash": 0.1351,
+      "book_vol_with_cash": 0.1337,
       "reference_stress": {
         "id": "spy_-20",
-        "loss": -28036.71,
-        "share_nav": -0.128
+        "loss": -27621.92,
+        "share_nav": -0.1266
       },
       "add_fraction_of_nav": 0.1,
-      "add_dollars": 21911.88,
+      "add_dollars": 21817.55,
       "representative_diversifier": "IEF",
-      "book_vol_with_representative": 0.1341,
+      "book_vol_with_representative": 0.1327,
       "trim_comparison": {
         "action": "halve GEV to cash",
-        "spy20_loss": -24376.2,
-        "spy20_share_nav": -0.1112,
+        "spy20_loss": -23987.6,
+        "spy20_share_nav": -0.1099,
         "improvement_vs_current_share": 0.0167
       },
       "marginal": [
         {
           "ticker": "SHV",
-          "d_vol": 0.0004,
+          "d_vol": 0.0005,
           "beta_spy": -0.003,
           "d_stress_spy20_share": 0.0001
         },
@@ -740,30 +740,30 @@
         {
           "id": "smh_-30",
           "label": "Semiconductors (SMH) \u221230%",
-          "loss": -14714.76,
-          "share_nav": -0.0672,
-          "share_equity": -0.2078
+          "loss": -14502.17,
+          "share_nav": -0.0665,
+          "share_equity": -0.2076
         },
         {
           "id": "spy_-20",
           "label": "Market (SPY) \u221220%",
-          "loss": -28036.71,
-          "share_nav": -0.128,
-          "share_equity": -0.396
+          "loss": -27621.92,
+          "share_nav": -0.1266,
+          "share_equity": -0.3954
         },
         {
           "id": "spy_-34",
           "label": "Market (SPY) \u221234%, 2020-scale",
-          "loss": -47662.4,
-          "share_nav": -0.2175,
-          "share_equity": -0.6732
+          "loss": -46957.26,
+          "share_nav": -0.2152,
+          "share_equity": -0.6722
         },
         {
           "id": "ai_infra_-30",
           "label": "AI infrastructure basket \u221230%",
-          "loss": -16779.52,
-          "share_nav": -0.0766,
-          "share_equity": -0.237
+          "loss": -16538.24,
+          "share_nav": -0.0758,
+          "share_equity": -0.2367
         },
         {
           "id": "memory_-40",
@@ -775,9 +775,9 @@
         {
           "id": "bmnr_0",
           "label": "BMNR to zero",
-          "loss": -2550.9,
+          "loss": -2520.94,
           "share_nav": -0.0116,
-          "share_equity": -0.036
+          "share_equity": -0.0361
         }
       ],
       "fixed_income": {
