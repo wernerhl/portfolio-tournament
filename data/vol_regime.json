@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-31T11:37:36.896227",
-  "as_of": "2026-12-30",
-  "session_date": "2026-12-30",
+  "updated": "2027-01-01T11:52:38.116594",
+  "as_of": "2026-12-31",
+  "session_date": "2026-12-31",
   "cadence": "daily",
-  "tradable_at": "2026-12-31",
+  "tradable_at": "2027-01-01",
   "history_backfill": [
     {
       "d": "2026-07-20",
@@ -694,6 +694,12 @@
       "state": "contango",
       "spread": -2.3,
       "source": "cboe"
+    },
+    {
+      "d": "2026-12-31",
+      "state": "contango",
+      "spread": -2.11,
+      "source": "cboe"
     }
   ],
   "backfill_note": "2026-07-20 onward recomputed from the repaired canonical closes (Cboe official history overlaid on vol_indicators); source recorded per day",
@@ -714,10 +720,10 @@
     "futures_spread_status": "not_run (CBOE VX1/VX2 EOD settlements not sourced)"
   },
   "state": "contango",
-  "state_age": 3,
-  "spread": -2.3,
-  "delta_spread": 0.6,
-  "sigma_threshold": 0.776,
+  "state_age": 4,
+  "spread": -2.11,
+  "delta_spread": 0.19,
+  "sigma_threshold": 0.773,
   "trigger_fired": false,
   "entry": {
     "current_entry_dspread": 1.07,
@@ -785,28 +791,32 @@
     }
   },
   "curve": {
-    "spot_vix": 16.82,
-    "vix1d": 14.69,
-    "vix3m": 19.12,
-    "spread_spot_3m": -2.3,
+    "spot_vix": 17.69,
+    "vix1d": 17.07,
+    "vix3m": 19.8,
+    "spread_spot_3m": -2.11,
     "headline_spread": "spot \u2212 3M (VIX \u2212 VIX3M); 1-day VIX1D is event-vol context, plotted but NOT in the spread definition."
   },
   "next_event": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "types": [
-      "CLAIMS"
+      "NFP"
     ],
     "sessions_away": 1
   },
-  "event_today": [],
+  "event_today": [
+    "CLAIMS"
+  ],
   "conditioning": {
-    "event_flag": false,
-    "event_types": [],
-    "delta_2y_bps": -3.0,
+    "event_flag": true,
+    "event_types": [
+      "CLAIMS"
+    ],
+    "delta_2y_bps": 11.0,
     "delta_2y_source": "SHY 2Y ETF, prior close \u2192 current (cruder duration proxy)",
     "delta_2y_fred_t1": null,
-    "front_end_repriced": false,
-    "held_close_proxy": 0.18,
+    "front_end_repriced": true,
+    "held_close_proxy": 0.25,
     "held_close": false
   },
   "attribution": {
@@ -814,11 +824,11 @@
     "primary_reversion": "n/a",
     "equity_drag": false,
     "equity_drag_inputs": {
-      "smh_1d_return": -0.016,
-      "breadth_delta_pp": -8.1,
-      "breadth_holds": false,
-      "breadth_delta_sigma_1y_pp": 5.311,
-      "breadth_z": -1.52,
+      "smh_1d_return": -0.014,
+      "breadth_delta_pp": -5.27,
+      "breadth_holds": true,
+      "breadth_delta_sigma_1y_pp": 5.319,
+      "breadth_z": -0.99,
       "rule": "breadth holds when \u0394breadth \u2265 \u2212k\u03c3 of 1y daily \u0394 distribution (k = 1.0)"
     }
   },
@@ -830,7 +840,7 @@
   "validation": {
     "today_excluded": true,
     "walk_forward": {
-      "today_excluded_from_metrics": "2026-12-30",
+      "today_excluded_from_metrics": "2026-12-31",
       "all_triggers_reversion": {
         "n": 809,
         "n_reverted": 695,
@@ -864,11 +874,6 @@
     "canonical_close_check": "PASS"
   },
   "history_recent": [
-    {
-      "d": "2025-12-30",
-      "state": "deep_contango",
-      "spread": -3.44
-    },
     {
       "d": "2025-12-31",
       "state": "deep_contango",
@@ -2123,6 +2128,11 @@
       "d": "2026-12-30",
       "state": "contango",
       "spread": -2.3
+    },
+    {
+      "d": "2026-12-31",
+      "state": "contango",
+      "spread": -2.11
     }
   ],
   "past_spikes": [
